@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.contract.purchase-order-proposal.final-quotation",
+  "sourceRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+  "targetRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+  "label": "接受终版报价",
+  "sourceCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

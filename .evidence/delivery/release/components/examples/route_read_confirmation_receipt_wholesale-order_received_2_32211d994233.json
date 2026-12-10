@@ -1,0 +1,31 @@
+{
+  "summary": "wholesale-order#received",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/purchase-orders/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/receipt-requests/{receiptRequestId}",
+          "name": "request.receipt",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/receipt-confirmations/{receiptConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-04-03T09:00:00Z",
+    "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-72-65-63-65-69-76-65-64"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "sign-from-proposal.cartContractPurchaseOrder",
+  "tier": "smoke",
+  "dependsOn": [
+    "proposeProposalCart"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "cart-checkout",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 3,
+    "stepRef": "cart-checkout#sign",
+    "bruFile": "00-smoke/flow-001/003-sign.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "operation": ".evidence/delivery/release/paths/carts--cartId--purchase-orders.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_purchase-order.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "operation": ".evidence/delivery/release/paths/purchase-orders--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_purchase-order.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+      ],
+      "variationPointIds": [
+        "vp.channel.44964faf-c639-59ad-aab2-ce8728a5f56f.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+    "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+    "purpose": "sign",
+    "allowedRoles": [
+      "2d4845b0-fda5-59af-8691-7f710791e112"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "selected_skus",
+        "reason": "service-value"
+      },
+      {
+        "name": "basket_total_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+        ],
+        "entityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2"
+    ],
+    "causalPredecessors": [
+      "854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+    ],
+    "capabilities": [],
+    "channelBasisRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+    "inheritedFields": [
+      {
+        "name": "selected_skus",
+        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "attribute": "selected_skus"
+      },
+      {
+        "name": "basket_total_minor",
+        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "attribute": "basket_total_minor"
+      }
+    ],
+    "readAllowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:proposal",
+      "ev:subject",
+      "ev:request-payment",
+      "ev:child-payment",
+      "ev:child-receipt",
+      "ev:child-shipment",
+      "ev:request-receipt",
+      "ev:request-shipment"
+    ],
+    "targetSlices": [
+      "requestRequestPayment",
+      "requestRequestReceipt",
+      "requestRequestShipment"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-cart.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-sign.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-cart.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-sign.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "cart-checkout__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/cart-checkout__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "c7ba9636-e235-5ef9-b04e-7f0214558855",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__http__sign__route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated",
+        "folder": "30-derived-neg/cart-checkout__http__sign__route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__sign__route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__sign__input-forbidden-field-basket_total_minor",
+        "folder": "30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-basket_total_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "basket_total_minor",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-basket_total_minor --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__sign__input-forbidden-field-selected_skus",
+        "folder": "30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-selected_skus",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "selected_skus",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-selected_skus --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__sign__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-signed_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "signed_at",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-signed_at --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

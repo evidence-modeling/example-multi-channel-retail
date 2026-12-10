@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.proposal.final-quotation-rfp.counter-inquiry",
+  "sourceRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+  "targetRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+  "label": "回应还价单",
+  "sourceCardinality": {
+    "min": 1,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

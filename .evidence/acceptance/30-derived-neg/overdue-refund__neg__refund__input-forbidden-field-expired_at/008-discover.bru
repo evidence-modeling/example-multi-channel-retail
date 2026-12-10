@@ -1,0 +1,87 @@
+meta {
+  name: wholesale-order#sign#discover
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  address_74_8: req.getUrl()
+  address_74_8_1: res.body?._links?.["ev:sign-purchase-order"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  const value = bru.getVar("address_74_7_1");
+  const templated = false;
+  let href = value;
+  if (typeof href !== "string" || !href) throw new Error("Missing Location target");
+  if (templated) {
+    const parameters = {"finalQuotationId":"capture_74_7_1"};
+    href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
+      const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
+      if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
+      return encodeURIComponent(value);
+    });
+  }
+  const base = bru.getVar("address_74_7");
+  const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
+  if (!origin) throw new Error("Missing upstream request URL");
+  if (/^https?:\/\//i.test(href)) req.setUrl(href);
+  else if (href.startsWith("//")) req.setUrl(origin.split(":")[0] + ":" + href);
+  else if (href.startsWith("/")) req.setUrl(origin + href);
+  else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
+  else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+  const originOf = value => /^https?:\/\/[^/\s?#]+/i.exec(value)?.[0].toLowerCase();
+  if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept"]);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:rfp", function () {
+    const value = res.body?._links?.["ev:rfp"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:sign-purchase-order", function () {
+    const value = res.body?._links?.["ev:sign-purchase-order"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

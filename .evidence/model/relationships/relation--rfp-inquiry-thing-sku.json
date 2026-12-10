@@ -1,0 +1,12 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.rfp.inquiry-thing.sku",
+  "sourceRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+  "targetRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+  "label": "选购目录商品",
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

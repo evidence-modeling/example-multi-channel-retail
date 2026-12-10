@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "category": "role",
+  "kind": "party",
+  "id": "59a508ab-7eb2-532e-996f-6de929a06d52",
+  "key": "role.merchant",
+  "name": "Merchant",
+  "label": "销售方",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a"
+}

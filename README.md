@@ -1,0 +1,22 @@
+# 多渠道零售：购物车与企业采购
+
+两个前期渠道共享一个采购订单合同，随后走付款、发货和签收；发货逾期时可请求退款。
+
+- **线上组合下单**：`POST /carts` 通过 `sku_ids` 选取一个或多个目录商品。组合定价能力计算成交额，两件及以上九折。签约从购物车带出选品和成交额。
+- **企业采购**：首轮询价 → 首轮报价 → 还价 → 终版报价。买方沿 HAL 操作进入 `/initial-quotations/{initialQuotationId}/counter-inquiries` 提交还价，最后接受终版报价。签约从所选协商链带出商品和成交单价；覆盖已议定单价会返回 `422 input.forbiddenField`。
+- **退款分支**：`overdue-refund` 从企业采购故事的发货请求分叉。逾期后申请退款并记录退款确认。
+
+商品目录和参与方属于领域上下文，仅投影内部 GET。模型还保留独立直签入口；该入口的条款由调用方提供。
+
+从仓库根目录运行：
+
+```sh
+pnpm evidence check --workspace examples/multi-channel-retail --scope 10fbc096-7fb0-5f67-8234-98460e7b119a
+pnpm evidence story --workspace examples/multi-channel-retail --flow wholesale-order
+pnpm evidence export --workspace examples/multi-channel-retail --verify
+pnpm example:multi-channel-retail:accept
+```
+
+`accept` 在随机本地端口启动零依赖 Node.js 参考服务，对生成的正向故事和派生负向用例执行黑盒验收。也可运行 `pnpm example:multi-channel-retail:server` 单独启动；参考服务的角色头只是本地测试用的身份代理，不用于生产鉴权。
+
+[故事报告](.evidence/stories/story.md) · [OpenAPI](.evidence/delivery/release/openapi.json) · [验收套件](.evidence/acceptance/evidence-acceptance.json)

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.proposal.initial-quotation-rfp.inquiry",
+  "sourceRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+  "targetRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+  "label": "回应首轮询价",
+  "sourceCardinality": {
+    "min": 1,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

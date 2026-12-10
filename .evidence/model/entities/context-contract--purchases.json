@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "category": "context",
+  "kind": "contract",
+  "id": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "key": "context.purchases",
+  "name": "Purchases",
+  "label": "采购订单",
+  "rootRefs": ["9eb1434d-9d8d-5b54-8fb7-931fe424b16c"]
+}

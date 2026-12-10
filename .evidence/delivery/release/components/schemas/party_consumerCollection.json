@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_embedded": {
+      "additionalProperties": false,
+      "properties": {
+        "ev:consumers": {
+          "items": {
+            "$ref": "./party_consumerSummary.json"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ev:consumers"
+      ],
+      "type": "object"
+    },
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "total": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "_links",
+    "_embedded",
+    "total"
+  ],
+  "type": "object"
+}

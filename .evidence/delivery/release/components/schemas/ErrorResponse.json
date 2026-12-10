@@ -1,0 +1,43 @@
+{
+  "properties": {
+    "capabilityRef": {
+      "additionalProperties": false,
+      "properties": {
+        "errorCode": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "roleRef": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "roleRef",
+        "operation"
+      ],
+      "type": "object"
+    },
+    "code": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "failedRuleRef": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code"
+  ],
+  "type": "object"
+}

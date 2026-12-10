@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "requestRequestPayment",
+  "tier": "smoke",
+  "dependsOn": [
+    "sign-from-proposal.cartContractPurchaseOrder"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "cart-checkout",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 5,
+    "stepRef": "cart-checkout#pay",
+    "bruFile": "00-smoke/flow-001/005-pay.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "operation": ".evidence/delivery/release/paths/purchase-orders--contractId--payment.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_payment.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "operation": ".evidence/delivery/release/paths/payment-requests--paymentRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_payment.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.payment-deadline",
+        "file": ".evidence/model/rules/rule--request-payment-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+    "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+    "purpose": "request",
+    "allowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+        ],
+        "entityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    ],
+    "causalPredecessors": [
+      "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-payment",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationPayment"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-cart.bru",
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-sign.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-pay.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-cart.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-sign.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-pay.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "cart-checkout__neg__pay__auth-forbidden-role",
+        "folder": "30-derived-neg/cart-checkout__neg__pay__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#pay",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__pay__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__http__pay__route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated",
+        "folder": "30-derived-neg/cart-checkout__http__pay__route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#pay",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__pay__route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__pay__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/cart-checkout__neg__pay__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#pay",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__pay__input-forbidden-field-expired_at --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__pay__state-duplicate-singleton",
+        "folder": "30-derived-neg/cart-checkout__neg__pay__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#pay",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__pay__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

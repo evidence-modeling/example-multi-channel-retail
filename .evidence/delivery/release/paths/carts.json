@@ -1,0 +1,154 @@
+{
+  "post": {
+    "operationId": "proposeProposalCart",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_propose_proposal_cart_cart-checkout_cart_1": {
+              "$ref": "../components/examples/route_propose_proposal_cart_cart-checkout_cart_1_cdb8fd009ab1.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "sku_ids": {
+                "description": "商品规格的实例 ID",
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "sku_ids"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_propose_proposal_cart_cart-checkout_cart_1": {
+                "$ref": "../components/examples/route_propose_proposal_cart_cart-checkout_cart_1_3cfe744c2176.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/proposal_cart.json"
+            }
+          }
+        },
+        "description": "发起购物车组合报价",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      },
+      "502": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "能力提供方返回不符合契约的结果"
+      },
+      "503": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "能力服务暂时不可用"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起购物车组合报价",
+    "tags": [
+      "flow:pre_contract"
+    ]
+  }
+}

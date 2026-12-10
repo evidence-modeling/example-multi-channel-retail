@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.confirmation.shipment-request.shipment",
+  "sourceRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+  "targetRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+  "label": "证明义务已履行",
+  "sourceCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

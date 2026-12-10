@@ -1,0 +1,29 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "id": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+  "key": "confirmation.payment",
+  "name": "Payment Receipt",
+  "label": "支付货款凭证",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    }
+  ],
+  "responsibleRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+}

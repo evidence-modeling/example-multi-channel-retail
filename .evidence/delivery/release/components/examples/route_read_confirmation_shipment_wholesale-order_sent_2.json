@@ -1,0 +1,20 @@
+{
+  "summary": "wholesale-order#sent",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/shipment-confirmations/{shipmentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-04-03T09:00:00Z",
+    "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-73-65-6e-74"
+  }
+}

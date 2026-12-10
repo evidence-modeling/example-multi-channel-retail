@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.shipment-overdue",
+  "kind": "breach",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "约定时间届满仍未发货",
+  "description": "约定时间届满仍未发货",
+  "expression": "asOf > request.expired_at",
+  "bindings": {
+    "asOf": {
+      "type": "timestamp"
+    },
+    "request": {
+      "ref": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+    }
+  },
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_deadline",
+    "subjectRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+  }
+}

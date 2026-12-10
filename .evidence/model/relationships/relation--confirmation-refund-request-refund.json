@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.confirmation.refund-request.refund",
+  "sourceRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+  "targetRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+  "label": "证明义务已履行",
+  "sourceCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

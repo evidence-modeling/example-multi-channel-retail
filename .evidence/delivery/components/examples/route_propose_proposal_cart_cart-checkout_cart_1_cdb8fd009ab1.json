@@ -1,0 +1,9 @@
+{
+  "summary": "cart-checkout#cart",
+  "value": {
+    "sku_ids": [
+      "tea",
+      "cup"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+meta {
+  name: cart-checkout__neg__sign__input-forbidden-field-selected_skus#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/carts/{{capture_20_1_1}}/purchase-orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 2d4845b0-fda5-59af-8691-7f710791e112
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "selected_skus": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

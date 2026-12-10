@@ -1,0 +1,20 @@
+{
+  "summary": "wholesale-order#sign",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/purchase-orders/{contractId}",
+        "templated": true
+      }
+    },
+    "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-73-69-67-6e",
+    "signed_at": "2026-04-03T09:00:00Z"
+  }
+}

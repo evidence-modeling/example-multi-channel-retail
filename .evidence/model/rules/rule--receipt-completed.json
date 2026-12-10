@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.receipt-completed",
+  "kind": "completion",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "签收已在约定窗口内完成",
+  "description": "签收已在约定窗口内完成",
+  "expression": "result.confirmed_at <= request.expired_at",
+  "bindings": {
+    "result": {
+      "ref": "3768b04f-29a2-5e02-bd05-c8297ccec28b"
+    },
+    "request": {
+      "ref": "6a2fe91f-5d04-55bb-9639-48addee84653"
+    }
+  },
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+    "requestRef": "6a2fe91f-5d04-55bb-9639-48addee84653"
+  }
+}

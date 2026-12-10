@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "kind": "plays_role",
+  "id": "relation.party.brand-role.online-merchant",
+  "sourceRef": "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+  "targetRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
+  "label": "扮演"
+}

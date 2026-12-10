@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "proposeProposalInitialQuotation",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpInquiry"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "wholesale-order",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 3,
+    "stepRef": "wholesale-order#initial",
+    "bruFile": "10-happy-path/flow-001/003-initial.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--initial-quotations.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_initial-quotation.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "operation": ".evidence/delivery/release/paths/initial-quotations--initialQuotationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_initial-quotation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.initial-quotation-deadline",
+        "file": ".evidence/model/rules/rule--proposal-initial-quotation-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.129be43c-84c6-58d5-8472-bec9a0383c60",
+        "seam.pre_contract.bc73858b-3167-5fbc-ac3b-826934247dd2"
+      ],
+      "variationPointIds": [
+        "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+    "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+    "purpose": "propose",
+    "allowedRoles": [
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "129be43c-84c6-58d5-8472-bec9a0383c60"
+    ],
+    "causalPredecessors": [
+      "129be43c-84c6-58d5-8472-bec9a0383c60"
+    ],
+    "capabilities": [],
+    "channelBasisRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+    "readAllowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:rfp",
+      "ev:rfps",
+      "ev:open-counter-inquiry"
+    ],
+    "targetSlices": [
+      "openRfpCounterInquiry"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-inquire.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-initial.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-initial.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "wholesale-order__neg__initial__auth-forbidden-role",
+        "folder": "30-derived-neg/wholesale-order__neg__initial__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "6963f9e2-5109-5870-830b-d00525570fed",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#initial",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__initial__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__http__initial__route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2__auth-unauthenticated",
+        "folder": "30-derived-neg/wholesale-order__http__initial__route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#initial",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__http__initial__route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__initial__input-missing-required-unit_price_minor",
+        "folder": "30-derived-neg/wholesale-order__neg__initial__input-missing-required-unit_price_minor",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "unit_price_minor",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#initial",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__initial__input-missing-required-unit_price_minor --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__initial__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/wholesale-order__neg__initial__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#initial",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__initial__input-forbidden-field-expired_at --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

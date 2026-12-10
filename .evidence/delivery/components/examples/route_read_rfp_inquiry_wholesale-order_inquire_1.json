@@ -1,0 +1,24 @@
+{
+  "summary": "wholesale-order#inquire",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/inquiries/{inquiryId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-04-04T09:00:00Z",
+    "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-69-6e-71-75-69-72-65",
+    "quantity": 50,
+    "sku": "tea",
+    "sku_id": "tea",
+    "started_at": "2026-04-03T09:00:00Z"
+  }
+}

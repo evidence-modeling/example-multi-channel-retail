@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "kind": "plays_role",
+  "id": "relation.party.consumer-role.shopper",
+  "sourceRef": "ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+  "targetRef": "2d4845b0-fda5-59af-8691-7f710791e112",
+  "label": "扮演"
+}

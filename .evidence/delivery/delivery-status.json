@@ -1,0 +1,81 @@
+{
+  "issues": [
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "message": "角色「采购方」虽有权执行 /inquiries，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "129be43c-84c6-58d5-8472-bec9a0383c60"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "message": "角色「采购方」虽有权执行 /initial-quotations/{initialQuotationId}/counter-inquiries，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "3b63de4b-407e-58f0-9fa3-2e898837437c"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.6a2fe91f-5d04-55bb-9639-48addee84653",
+      "message": "角色「销售方」虽有权执行 /purchase-orders/{contractId}/receipt，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "6a2fe91f-5d04-55bb-9639-48addee84653"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "message": "角色「销售方」虽有权执行 /carts，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
+      "message": "角色「采购方」虽有权执行 /purchase-orders/{contractId}/shipment/compensations/refund，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9842b2e5-eaba-5f34-b864-95d82149f293"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "message": "角色「采购方」虽有权执行 /carts/{cartId}/purchase-orders，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "message": "角色「采购方」虽有权执行 /final-quotations/{finalQuotationId}/purchase-orders，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "message": "角色「销售方」虽有权执行 /inquiries/{inquiryId}/initial-quotations，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "bc73858b-3167-5fbc-ac3b-826934247dd2"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "message": "角色「销售方」虽有权执行 /purchase-orders/{contractId}/payment，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.caed3679-0cee-53a5-a97b-08410f5abe32",
+      "message": "角色「销售方」虽有权执行 /counter-inquiries/{inquiryId}/final-quotations，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "caed3679-0cee-53a5-a97b-08410f5abe32"
+    }
+  ],
+  "mode": "draft",
+  "modelDigest": "sha256:4d0c7907c6f2e29e1ec09dd08233c672e95fc01abd8ad3b41f268562bcd07428",
+  "modelId": "multi-channel-retail",
+  "releaseAuthorized": false,
+  "schemaVersion": 2,
+  "sourceKey": "../model",
+  "status": "synced"
+}

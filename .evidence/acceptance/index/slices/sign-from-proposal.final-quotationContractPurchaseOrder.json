@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "sign-from-proposal.final-quotationContractPurchaseOrder",
+  "tier": "happy",
+  "dependsOn": [
+    "proposeProposalFinalQuotation"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "wholesale-order",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 9,
+    "stepRef": "wholesale-order#sign",
+    "bruFile": "10-happy-path/flow-001/009-sign.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "operation": ".evidence/delivery/release/paths/final-quotations--finalQuotationId--purchase-orders.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_purchase-order.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "operation": ".evidence/delivery/release/paths/purchase-orders--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_purchase-order.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.3b63de4b-407e-58f0-9fa3-2e898837437c"
+      ],
+      "variationPointIds": [
+        "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+    "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+    "purpose": "sign",
+    "allowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "sku",
+        "reason": "service-value"
+      },
+      {
+        "name": "unit_price_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "caed3679-0cee-53a5-a97b-08410f5abe32"
+        ],
+        "entityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2"
+    ],
+    "causalPredecessors": [
+      "caed3679-0cee-53a5-a97b-08410f5abe32"
+    ],
+    "capabilities": [],
+    "channelBasisRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+    "inheritedFields": [
+      {
+        "name": "sku",
+        "entityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+        "attribute": "sku"
+      },
+      {
+        "name": "unit_price_minor",
+        "entityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+        "attribute": "unit_price_minor"
+      }
+    ],
+    "readAllowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:proposal",
+      "ev:subject",
+      "ev:request-payment",
+      "ev:child-payment",
+      "ev:child-receipt",
+      "ev:child-shipment",
+      "ev:request-receipt",
+      "ev:request-shipment"
+    ],
+    "targetSlices": [
+      "requestRequestPayment",
+      "requestRequestReceipt",
+      "requestRequestShipment"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-inquire.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-initial.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-counter.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-final.bru",
+      "10-happy-path/flow-001/008-discover.bru",
+      "10-happy-path/flow-001/009-sign.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-initial.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-counter.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-final.bru 10-happy-path/flow-001/008-discover.bru 10-happy-path/flow-001/009-sign.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "wholesale-order__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/wholesale-order__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#sign",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__sign__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__http__sign__route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated",
+        "folder": "30-derived-neg/wholesale-order__http__sign__route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#sign",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__http__sign__route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__sign__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/wholesale-order__neg__sign__input-forbidden-field-signed_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "signed_at",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#sign",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__sign__input-forbidden-field-signed_at --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__sign__input-forbidden-field-sku",
+        "folder": "30-derived-neg/wholesale-order__neg__sign__input-forbidden-field-sku",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "sku",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#sign",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__sign__input-forbidden-field-sku --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__sign__input-forbidden-field-unit_price_minor",
+        "folder": "30-derived-neg/wholesale-order__neg__sign__input-forbidden-field-unit_price_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "unit_price_minor",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#sign",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__sign__input-forbidden-field-unit_price_minor --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

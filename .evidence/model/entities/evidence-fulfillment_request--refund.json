@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "id": "9842b2e5-eaba-5f34-b864-95d82149f293",
+  "key": "request.refund",
+  "name": "Refund Request",
+  "label": "逾期退款请求",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.refund-deadline"
+    }
+  ],
+  "responsibleRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+  "fulfillmentAction": "退回已收货款"
+}

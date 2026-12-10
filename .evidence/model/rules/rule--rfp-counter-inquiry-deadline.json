@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.rfp.counter-inquiry-deadline",
+  "kind": "derivation",
+  "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "label": "发起后有效二十四小时",
+  "description": "发起后有效二十四小时",
+  "expression": "self.started_at + duration(\"24h\")",
+  "bindings": {
+    "self": {
+      "ref": "3b63de4b-407e-58f0-9fa3-2e898837437c"
+    }
+  },
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+    "attribute": "expired_at"
+  }
+}

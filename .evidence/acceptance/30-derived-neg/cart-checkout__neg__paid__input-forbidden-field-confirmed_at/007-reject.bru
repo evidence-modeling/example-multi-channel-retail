@@ -1,0 +1,35 @@
+meta {
+  name: cart-checkout__neg__paid__input-forbidden-field-confirmed_at#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/purchase-orders/{{capture_40_3_1}}/payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "confirmed_at": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

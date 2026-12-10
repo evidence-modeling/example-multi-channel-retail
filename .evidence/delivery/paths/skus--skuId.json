@@ -1,0 +1,129 @@
+{
+  "get": {
+    "operationId": "readThingSku",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "skuId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "description": "如果当前表示的 ETag 匹配，则返回 304。",
+        "in": "header",
+        "name": "If-None-Match",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read_thing_sku_cart-checkout_cup_2": {
+                "$ref": "../components/examples/route_read_thing_sku_cart-checkout_cup_2_7512359ee8e5.json"
+              },
+              "route_read_thing_sku_cart-checkout_tea_1": {
+                "$ref": "../components/examples/route_read_thing_sku_cart-checkout_tea_1_d730dea8238e.json"
+              },
+              "route_read_thing_sku_wholesale-order_tea_3": {
+                "$ref": "../components/examples/route_read_thing_sku_wholesale-order_tea_3_70a2047ce2d2.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/thing_sku.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "304": {
+        "description": "表示未修改；不返回响应体",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

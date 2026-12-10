@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "id": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+  "key": "request.shipment",
+  "name": "Shipment Request",
+  "label": "发货请求",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.shipment-deadline"
+    }
+  ],
+  "responsibleRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+  "fulfillmentAction": "按约发货"
+}

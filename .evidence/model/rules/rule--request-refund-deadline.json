@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.refund-deadline",
+  "kind": "derivation",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "发起后有效二十四小时",
+  "description": "发起后有效二十四小时",
+  "expression": "self.started_at + duration(\"24h\")",
+  "bindings": {
+    "self": {
+      "ref": "9842b2e5-eaba-5f34-b864-95d82149f293"
+    }
+  },
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/initial-quotations/{initialQuotationId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-04-04T09:00:00Z",
+      "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-69-6e-69-74-69-61-6c",
+      "started_at": "2026-04-03T09:00:00Z",
+      "unit_price_minor": 1100
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "unit_price_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "首轮单价（分）"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "unit_price_minor",
+    "_links"
+  ],
+  "type": "object"
+}

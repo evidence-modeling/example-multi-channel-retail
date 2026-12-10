@@ -1,0 +1,253 @@
+{
+  "get": {
+    "operationId": "read-from-proposal.final-quotationContractPurchaseOrder",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "finalQuotationId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read-from-proposal_final-quotation_contract_purchase-order_cart-checkout_sign_1": {
+                "$ref": "../components/examples/route_read-from-proposal_final-quotation_contract_purchase-order_cart-checkout_sign_1_a6af0016413a.json"
+              },
+              "route_read-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_2": {
+                "$ref": "../components/examples/route_read-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_2_98cadf9d5252.json"
+              }
+            },
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "_links": {
+                  "$ref": "../components/schemas/HALLinks.json"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "_links"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  },
+  "post": {
+    "operationId": "sign-from-proposal.final-quotationContractPurchaseOrder",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "finalQuotationId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_5ebc04381675.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "basket_total_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "组合成交额（分）"
+              },
+              "selected_skus": {
+                "description": "选购商品",
+                "items": {},
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_2a3b87935f4d.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_purchase-order.json"
+            }
+          }
+        },
+        "description": "接受终版报价并签署采购订单合同",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "接受终版报价并签署采购订单合同",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

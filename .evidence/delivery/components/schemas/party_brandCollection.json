@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_embedded": {
+      "additionalProperties": false,
+      "properties": {
+        "ev:brands": {
+          "items": {
+            "$ref": "./party_brandSummary.json"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ev:brands"
+      ],
+      "type": "object"
+    },
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "total": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "_links",
+    "_embedded",
+    "total"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "id": "6a2fe91f-5d04-55bb-9639-48addee84653",
+  "key": "request.receipt",
+  "name": "Receipt Request",
+  "label": "签收请求",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.receipt-deadline"
+    }
+  ],
+  "responsibleRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+  "fulfillmentAction": "确认收到商品"
+}

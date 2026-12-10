@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.proposal.cart-deadline",
+  "kind": "derivation",
+  "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+  "label": "发起后有效二十四小时",
+  "description": "发起后有效二十四小时",
+  "expression": "self.started_at + duration(\"24h\")",
+  "bindings": {
+    "self": {
+      "ref": "854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+    }
+  },
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+    "attribute": "expired_at"
+  }
+}

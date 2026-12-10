@@ -1,0 +1,9 @@
+{
+  "type": "fm_model",
+  "schemaVersion": "12.0",
+  "id": "multi-channel-retail",
+  "name": "多渠道零售",
+  "version": "1.0.0",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": ["10fbc096-7fb0-5f67-8234-98460e7b119a"]
+}

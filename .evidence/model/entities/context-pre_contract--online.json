@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "category": "context",
+  "kind": "pre_contract",
+  "id": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+  "key": "context.online",
+  "name": "Online Basket",
+  "label": "线上组合下单",
+  "rootRefs": ["854e7e15-5c7a-541d-843d-4cb5d68a42ab"]
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "confirmConfirmationRefund",
+  "tier": "happy",
+  "dependsOn": [
+    "branch-relation.request.refund-request.shipmentRequestRefund"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "overdue-refund",
+    "flowFolder": "10-happy-path/flow-002",
+    "stepSeq": 20,
+    "stepRef": "overdue-refund#refunded",
+    "bruFile": "10-happy-path/flow-002/020-refunded.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "operation": ".evidence/delivery/release/paths/refund-requests--refundRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_refund.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "operation": ".evidence/delivery/release/paths/refund-confirmations--refundConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_refund.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.refund-completed",
+        "file": ".evidence/model/rules/rule--refund-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.9842b2e5-eaba-5f34-b864-95d82149f293"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+    "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+    "purpose": "confirm",
+    "allowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "9842b2e5-eaba-5f34-b864-95d82149f293"
+        ],
+        "entityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    ],
+    "causalPredecessors": [
+      "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:request"
+    ],
+    "targetSlices": []
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-002",
+    "prefixFiles": [
+      "10-happy-path/flow-002/001-inquire.bru",
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-initial.bru",
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-counter.bru",
+      "10-happy-path/flow-002/006-discover.bru",
+      "10-happy-path/flow-002/007-final.bru",
+      "10-happy-path/flow-002/008-discover.bru",
+      "10-happy-path/flow-002/009-sign.bru",
+      "10-happy-path/flow-002/010-discover.bru",
+      "10-happy-path/flow-002/011-pay.bru",
+      "10-happy-path/flow-002/012-discover.bru",
+      "10-happy-path/flow-002/013-paid.bru",
+      "10-happy-path/flow-002/014-pay.bru",
+      "10-happy-path/flow-002/015-ship.bru",
+      "10-happy-path/flow-002/016-discover.bru",
+      "10-happy-path/flow-002/017-refund.bru",
+      "10-happy-path/flow-002/018-remedies.bru",
+      "10-happy-path/flow-002/019-discover.bru",
+      "10-happy-path/flow-002/020-refunded.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-inquire.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-initial.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-counter.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-final.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-sign.bru 10-happy-path/flow-002/010-discover.bru 10-happy-path/flow-002/011-pay.bru 10-happy-path/flow-002/012-discover.bru 10-happy-path/flow-002/013-paid.bru 10-happy-path/flow-002/014-pay.bru 10-happy-path/flow-002/015-ship.bru 10-happy-path/flow-002/016-discover.bru 10-happy-path/flow-002/017-refund.bru 10-happy-path/flow-002/018-remedies.bru 10-happy-path/flow-002/019-discover.bru 10-happy-path/flow-002/020-refunded.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "overdue-refund__neg__refunded__auth-forbidden-role",
+        "folder": "30-derived-neg/overdue-refund__neg__refunded__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+        "sourceFlowId": "overdue-refund",
+        "sourceStepRef": "overdue-refund#refunded",
+        "stepCount": 20,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/overdue-refund__neg__refunded__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "overdue-refund__http__refunded__route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83__auth-unauthenticated",
+        "folder": "30-derived-neg/overdue-refund__http__refunded__route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "sourceFlowId": "overdue-refund",
+        "sourceStepRef": "overdue-refund#refunded",
+        "stepCount": 20,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/overdue-refund__http__refunded__route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "overdue-refund__neg__refunded__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/overdue-refund__neg__refunded__input-forbidden-field-confirmed_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "confirmed_at",
+        "sourceFlowId": "overdue-refund",
+        "sourceStepRef": "overdue-refund#refunded",
+        "stepCount": 20,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/overdue-refund__neg__refunded__input-forbidden-field-confirmed_at --env test --bail)"
+      },
+      {
+        "id": "overdue-refund__neg__refunded__state-duplicate-singleton",
+        "folder": "30-derived-neg/overdue-refund__neg__refunded__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "sourceFlowId": "overdue-refund",
+        "sourceStepRef": "overdue-refund#refunded",
+        "stepCount": 21,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/overdue-refund__neg__refunded__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

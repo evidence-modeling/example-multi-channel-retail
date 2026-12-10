@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.receipt-deadline",
+  "kind": "derivation",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "发起后有效二十四小时",
+  "description": "发起后有效二十四小时",
+  "expression": "self.started_at + duration(\"24h\")",
+  "bindings": {
+    "self": {
+      "ref": "6a2fe91f-5d04-55bb-9639-48addee84653"
+    }
+  },
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+    "attribute": "expired_at"
+  }
+}

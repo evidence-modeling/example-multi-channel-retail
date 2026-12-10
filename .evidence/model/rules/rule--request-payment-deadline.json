@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.payment-deadline",
+  "kind": "derivation",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "发起后有效二十四小时",
+  "description": "发起后有效二十四小时",
+  "expression": "self.started_at + duration(\"24h\")",
+  "bindings": {
+    "self": {
+      "ref": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+    }
+  },
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+    "attribute": "expired_at"
+  }
+}

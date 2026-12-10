@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.proposal.final-quotation-deadline",
+  "kind": "derivation",
+  "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "label": "发起后有效二十四小时",
+  "description": "发起后有效二十四小时",
+  "expression": "self.started_at + duration(\"24h\")",
+  "bindings": {
+    "self": {
+      "ref": "caed3679-0cee-53a5-a97b-08410f5abe32"
+    }
+  },
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+    "attribute": "expired_at"
+  }
+}

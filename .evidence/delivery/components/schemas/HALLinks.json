@@ -1,0 +1,65 @@
+{
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "$ref": "./HALLink.json"
+      },
+      {
+        "items": {
+          "$ref": "./HALLink.json"
+        },
+        "type": "array"
+      }
+    ]
+  },
+  "properties": {
+    "curies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "enum": [
+              true
+            ],
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href",
+          "templated",
+          "name"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "self": {
+      "$ref": "./HALLink.json"
+    }
+  },
+  "required": [
+    "self"
+  ],
+  "type": "object"
+}

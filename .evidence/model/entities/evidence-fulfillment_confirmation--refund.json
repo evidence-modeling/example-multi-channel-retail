@@ -1,0 +1,29 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "id": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+  "key": "confirmation.refund",
+  "name": "Refund Receipt",
+  "label": "逾期退款凭证",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    }
+  ],
+  "responsibleRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
+}

@@ -1,0 +1,20 @@
+{
+  "summary": "cart-checkout#sent",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/shipment-confirmations/{shipmentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-04-03T09:00:00Z",
+    "id": "story-63-61-72-74-2d-63-68-65-63-6b-6f-75-74-23-73-65-6e-74"
+  }
+}

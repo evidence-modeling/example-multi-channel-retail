@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "openRfpCounterInquiry",
+  "tier": "happy",
+  "dependsOn": [
+    "proposeProposalInitialQuotation"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "wholesale-order",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 5,
+    "stepRef": "wholesale-order#counter",
+    "bruFile": "10-happy-path/flow-001/005-counter.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "operation": ".evidence/delivery/release/paths/initial-quotations--initialQuotationId--counter-inquiries.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_counter-inquiry.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "operation": ".evidence/delivery/release/paths/counter-inquiries--inquiryId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_counter-inquiry.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.counter-inquiry-deadline",
+        "file": ".evidence/model/rules/rule--rfp-counter-inquiry-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.3b63de4b-407e-58f0-9fa3-2e898837437c",
+        "seam.pre_contract.bc73858b-3167-5fbc-ac3b-826934247dd2"
+      ],
+      "variationPointIds": [
+        "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+    "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+    "purpose": "open",
+    "allowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "bc73858b-3167-5fbc-ac3b-826934247dd2"
+    ],
+    "causalPredecessors": [
+      "bc73858b-3167-5fbc-ac3b-826934247dd2"
+    ],
+    "capabilities": [],
+    "channelBasisRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+    "readAllowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:proposal",
+      "ev:proposals",
+      "ev:propose-final-quotation"
+    ],
+    "targetSlices": [
+      "proposeProposalFinalQuotation"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-inquire.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-initial.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-counter.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-initial.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-counter.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "wholesale-order__neg__counter__auth-forbidden-role",
+        "folder": "30-derived-neg/wholesale-order__neg__counter__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#counter",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__counter__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__http__counter__route.open.3b63de4b-407e-58f0-9fa3-2e898837437c__auth-unauthenticated",
+        "folder": "30-derived-neg/wholesale-order__http__counter__route.open.3b63de4b-407e-58f0-9fa3-2e898837437c__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#counter",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__http__counter__route.open.3b63de4b-407e-58f0-9fa3-2e898837437c__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__counter__input-missing-required-unit_price_minor",
+        "folder": "30-derived-neg/wholesale-order__neg__counter__input-missing-required-unit_price_minor",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "unit_price_minor",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#counter",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__counter__input-missing-required-unit_price_minor --env test --bail)"
+      },
+      {
+        "id": "wholesale-order__neg__counter__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/wholesale-order__neg__counter__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "wholesale-order",
+        "sourceStepRef": "wholesale-order#counter",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__counter__input-forbidden-field-expired_at --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

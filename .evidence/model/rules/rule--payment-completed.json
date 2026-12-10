@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.payment-completed",
+  "kind": "completion",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "支付货款已在约定窗口内完成",
+  "description": "支付货款已在约定窗口内完成",
+  "expression": "result.confirmed_at <= request.expired_at",
+  "bindings": {
+    "result": {
+      "ref": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313"
+    },
+    "request": {
+      "ref": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+    }
+  },
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+    "requestRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+  }
+}

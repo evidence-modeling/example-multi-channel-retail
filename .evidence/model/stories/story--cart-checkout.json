@@ -1,0 +1,132 @@
+{
+  "type": "story",
+  "id": "cart-checkout",
+  "title": "消费者选购两件商品并签约",
+  "primaryContextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "kind": "primary",
+  "fixtures": [
+    {
+      "id": "tea",
+      "workObjectRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "values": {
+        "id": "tea",
+        "name": "绿茶",
+        "price_minor": 1200
+      }
+    },
+    {
+      "id": "cup",
+      "workObjectRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "values": {
+        "id": "cup",
+        "name": "茶杯",
+        "price_minor": 800
+      }
+    }
+  ],
+  "steps": [
+    {
+      "sequence": 1,
+      "id": "cart",
+      "actorRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
+      "activity": "核定组合价",
+      "workObjectRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "basedOn": ["tea", "cup"],
+      "values": {
+        "sku_ids": ["tea", "cup"],
+        "selected_skus": ["tea", "cup"],
+        "basket_total_minor": 1800,
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 2,
+      "id": "sign",
+      "actorRef": "2d4845b0-fda5-59af-8691-7f710791e112",
+      "activity": "接受组合报价并签约",
+      "workObjectRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "basedOn": ["cart"],
+      "values": {
+        "signed_at": "2026-04-03T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 3,
+      "id": "pay",
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "activity": "请支付",
+      "workObjectRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "basedOn": ["sign"],
+      "values": {
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 4,
+      "id": "paid",
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "activity": "确认支付",
+      "workObjectRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "basedOn": ["pay"],
+      "values": {
+        "confirmed_at": "2026-04-03T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 5,
+      "id": "ship",
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "activity": "要求发货",
+      "workObjectRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "basedOn": ["sign", "paid"],
+      "values": {
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 6,
+      "id": "sent",
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "activity": "确认发货",
+      "workObjectRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "basedOn": ["ship"],
+      "values": {
+        "confirmed_at": "2026-04-03T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 7,
+      "id": "receive",
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "activity": "请签收",
+      "workObjectRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "basedOn": ["sign", "sent"],
+      "values": {
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 8,
+      "id": "received",
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "activity": "确认收货",
+      "workObjectRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "basedOn": ["receive"],
+      "values": {
+        "confirmed_at": "2026-04-03T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    }
+  ]
+}

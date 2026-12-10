@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "货号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "name": {
+      "description": "商品名称",
+      "readOnly": true,
+      "type": "string"
+    },
+    "price_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "目录单价（分）",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "_links",
+    "id"
+  ],
+  "type": "object"
+}

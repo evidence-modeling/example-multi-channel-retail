@@ -1,0 +1,121 @@
+{
+  "get": {
+    "operationId": "listThingSku",
+    "parameters": [
+      {
+        "description": "如果当前表示的 ETag 匹配，则返回 304。",
+        "in": "header",
+        "name": "If-None-Match",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_list_thing_sku_cart-checkout_cup_2": {
+                "$ref": "../components/examples/route_list_thing_sku_cart-checkout_cup_2_22c7b0dbc1f4.json"
+              },
+              "route_list_thing_sku_cart-checkout_tea_1": {
+                "$ref": "../components/examples/route_list_thing_sku_cart-checkout_tea_1_a317fb4c3f4a.json"
+              },
+              "route_list_thing_sku_wholesale-order_tea_3": {
+                "$ref": "../components/examples/route_list_thing_sku_wholesale-order_tea_3_2365c0956190.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/thing_skuCollection.json"
+            }
+          }
+        },
+        "description": "读取资源集合",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "304": {
+        "description": "表示未修改；不返回响应体",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源集合",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

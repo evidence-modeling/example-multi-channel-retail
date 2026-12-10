@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.refund-completed",
+  "kind": "completion",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "逾期退款已在约定窗口内完成",
+  "description": "逾期退款已在约定窗口内完成",
+  "expression": "result.confirmed_at <= request.expired_at",
+  "bindings": {
+    "result": {
+      "ref": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83"
+    },
+    "request": {
+      "ref": "9842b2e5-eaba-5f34-b864-95d82149f293"
+    }
+  },
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+    "requestRef": "9842b2e5-eaba-5f34-b864-95d82149f293"
+  }
+}

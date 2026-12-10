@@ -1,0 +1,46 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "rfp",
+  "id": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+  "key": "rfp.counter-inquiry",
+  "name": "Counter Inquiry",
+  "label": "还价单",
+  "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.rfp.counter-inquiry-deadline"
+    },
+    {
+      "name": "unit_price_minor",
+      "label": "还价单价（分）",
+      "meaning": "还价单价（分）",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "responsibleRoleRef": "6963f9e2-5109-5870-830b-d00525570fed"
+}

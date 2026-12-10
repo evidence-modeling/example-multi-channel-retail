@@ -1,0 +1,33 @@
+meta {
+  name: wholesale-order__neg__initial__input-missing-required-unit_price_minor#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/inquiries/{{capture_18_1_1}}/initial-quotations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

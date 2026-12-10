@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "selectedOptionalRouteIds": [
+    "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+    "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+    "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+    "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+    "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+    "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+    "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+    "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443"
+  ]
+}

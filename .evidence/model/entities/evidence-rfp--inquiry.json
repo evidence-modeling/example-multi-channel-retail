@@ -1,0 +1,54 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "rfp",
+  "id": "129be43c-84c6-58d5-8472-bec9a0383c60",
+  "key": "rfp.inquiry",
+  "name": "Wholesale Inquiry",
+  "label": "首轮询价",
+  "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.rfp.inquiry-deadline"
+    },
+    {
+      "name": "quantity",
+      "label": "询价数量",
+      "meaning": "询价数量",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "sku",
+      "label": "询价商品",
+      "meaning": "询价商品",
+      "valueType": "id",
+      "required": true
+    }
+  ],
+  "responsibleRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
+  "entryPlacement": "top_level"
+}

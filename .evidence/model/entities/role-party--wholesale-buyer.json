@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "category": "role",
+  "kind": "party",
+  "id": "6963f9e2-5109-5870-830b-d00525570fed",
+  "key": "role.wholesale-buyer",
+  "name": "Buyer",
+  "label": "采购方",
+  "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e"
+}

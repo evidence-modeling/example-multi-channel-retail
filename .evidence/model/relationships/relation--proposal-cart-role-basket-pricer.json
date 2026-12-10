@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.proposal.cart-role.basket-pricer",
+  "sourceRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+  "targetRef": "57e29081-f427-52f2-859a-32ed4604f371",
+  "label": "核定组合价"
+}

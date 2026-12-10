@@ -1,0 +1,65 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "proposal",
+  "id": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+  "key": "proposal.cart",
+  "name": "Shopping Cart",
+  "label": "购物车组合报价",
+  "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.proposal.cart-deadline"
+    },
+    {
+      "name": "selected_skus",
+      "label": "选购商品",
+      "meaning": "选购商品",
+      "valueType": "list",
+      "required": true,
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "57e29081-f427-52f2-859a-32ed4604f371",
+        "operation": "price_basket",
+        "output": "selected_skus"
+      }
+    },
+    {
+      "name": "basket_total_minor",
+      "label": "组合成交额（分）",
+      "meaning": "组合成交额（分）",
+      "valueType": "int",
+      "required": true,
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "57e29081-f427-52f2-859a-32ed4604f371",
+        "operation": "price_basket",
+        "output": "basket_total_minor"
+      }
+    }
+  ],
+  "responsibleRoleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855"
+}

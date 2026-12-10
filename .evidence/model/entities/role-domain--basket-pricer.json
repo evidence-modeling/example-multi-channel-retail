@@ -1,0 +1,44 @@
+{
+  "type": "entity",
+  "category": "role",
+  "kind": "domain",
+  "id": "57e29081-f427-52f2-859a-32ed4604f371",
+  "key": "role.basket-pricer",
+  "name": "Basket Pricer",
+  "label": "组合定价器",
+  "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+  "capabilities": [
+    {
+      "name": "price_basket",
+      "label": "核定组合价",
+      "description": "按目录计价，两件及以上时九折。",
+      "inputs": [
+        {
+          "name": "sku_ids",
+          "label": "商品列表",
+          "meaning": "商品列表",
+          "valueType": "list",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "selected_skus",
+          "label": "选购商品",
+          "meaning": "选购商品",
+          "valueType": "list",
+          "required": true
+        },
+        {
+          "name": "basket_total_minor",
+          "label": "组合成交额（分）",
+          "meaning": "组合成交额（分）",
+          "valueType": "int",
+          "required": true
+        }
+      ],
+      "errors": [],
+      "idempotency": "natural-key"
+    }
+  ]
+}

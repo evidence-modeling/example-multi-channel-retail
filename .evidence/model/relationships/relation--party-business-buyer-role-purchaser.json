@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "kind": "plays_role",
+  "id": "relation.party.business-buyer-role.purchaser",
+  "sourceRef": "ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+  "targetRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+  "label": "扮演"
+}

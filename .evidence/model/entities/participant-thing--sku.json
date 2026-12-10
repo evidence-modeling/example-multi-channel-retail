@@ -1,0 +1,33 @@
+{
+  "type": "entity",
+  "category": "participant",
+  "kind": "thing",
+  "id": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+  "key": "thing.sku",
+  "name": "Catalog SKU",
+  "label": "商品规格",
+  "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "货号",
+      "meaning": "货号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "name",
+      "label": "商品名称",
+      "meaning": "商品名称",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "price_minor",
+      "label": "目录单价（分）",
+      "meaning": "目录单价（分）",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+meta {
+  name: wholesale-order__neg__inquire__input-missing-required-quantity#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/inquiries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "sku": "tea",
+    "sku_id": "tea"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

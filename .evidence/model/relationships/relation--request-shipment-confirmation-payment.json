@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.request.shipment-confirmation.payment",
+  "sourceRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+  "targetRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+  "label": "上一项履约已经确认"
+}

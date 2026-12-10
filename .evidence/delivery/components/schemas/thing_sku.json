@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/skus/{skuId}",
+          "templated": true
+        }
+      },
+      "id": "tea",
+      "name": "绿茶",
+      "price_minor": 1200
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/skus/{skuId}",
+          "templated": true
+        }
+      },
+      "id": "cup",
+      "name": "茶杯",
+      "price_minor": 800
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/skus/{skuId}",
+          "templated": true
+        }
+      },
+      "id": "tea",
+      "name": "绿茶",
+      "price_minor": 1200
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "货号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "name": {
+      "description": "商品名称",
+      "readOnly": true,
+      "type": "string"
+    },
+    "price_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "目录单价（分）",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "price_minor",
+    "_links"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "category": "participant",
+  "kind": "party",
+  "id": "ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+  "key": "party.consumer",
+  "name": "Consumer",
+  "label": "消费者",
+  "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "登记编号",
+      "meaning": "登记编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "name",
+      "label": "登记名称",
+      "meaning": "登记名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

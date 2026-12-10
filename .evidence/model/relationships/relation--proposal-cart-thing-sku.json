@@ -1,0 +1,12 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.proposal.cart-thing.sku",
+  "sourceRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+  "targetRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+  "label": "选购目录商品",
+  "targetCardinality": {
+    "min": 1,
+    "max": "many"
+  }
+}

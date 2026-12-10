@@ -1,0 +1,637 @@
+{
+  "components": {
+    "examples": {
+      "route_branch-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_e1771c8381c9": {
+        "$ref": "./components/examples/route_branch-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_e1771c8381c9.json"
+      },
+      "route_branch-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_edb5815a6ba7": {
+        "$ref": "./components/examples/route_branch-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_edb5815a6ba7.json"
+      },
+      "route_confirm_confirmation_payment_cart-checkout_paid_1_02914a4875f8": {
+        "$ref": "./components/examples/route_confirm_confirmation_payment_cart-checkout_paid_1_02914a4875f8.json"
+      },
+      "route_confirm_confirmation_payment_cart-checkout_paid_1_a22d01f75ca2": {
+        "$ref": "./components/examples/route_confirm_confirmation_payment_cart-checkout_paid_1_a22d01f75ca2.json"
+      },
+      "route_confirm_confirmation_payment_wholesale-order_paid_2_2223e36511fc": {
+        "$ref": "./components/examples/route_confirm_confirmation_payment_wholesale-order_paid_2_2223e36511fc.json"
+      },
+      "route_confirm_confirmation_payment_wholesale-order_paid_2_77788e4421cf": {
+        "$ref": "./components/examples/route_confirm_confirmation_payment_wholesale-order_paid_2_77788e4421cf.json"
+      },
+      "route_confirm_confirmation_receipt_cart-checkout_received_1_c5fabfd286de": {
+        "$ref": "./components/examples/route_confirm_confirmation_receipt_cart-checkout_received_1_c5fabfd286de.json"
+      },
+      "route_confirm_confirmation_receipt_cart-checkout_received_1_ffc4d8548ad9": {
+        "$ref": "./components/examples/route_confirm_confirmation_receipt_cart-checkout_received_1_ffc4d8548ad9.json"
+      },
+      "route_confirm_confirmation_receipt_wholesale-order_received_2_ab667d5e83dc": {
+        "$ref": "./components/examples/route_confirm_confirmation_receipt_wholesale-order_received_2_ab667d5e83dc.json"
+      },
+      "route_confirm_confirmation_receipt_wholesale-order_received_2_e94ffc54d3b7": {
+        "$ref": "./components/examples/route_confirm_confirmation_receipt_wholesale-order_received_2_e94ffc54d3b7.json"
+      },
+      "route_confirm_confirmation_refund_overdue-refund_refunded_1_049a1a796923": {
+        "$ref": "./components/examples/route_confirm_confirmation_refund_overdue-refund_refunded_1_049a1a796923.json"
+      },
+      "route_confirm_confirmation_refund_overdue-refund_refunded_1_cc1e6b6c827b": {
+        "$ref": "./components/examples/route_confirm_confirmation_refund_overdue-refund_refunded_1_cc1e6b6c827b.json"
+      },
+      "route_confirm_confirmation_shipment_cart-checkout_sent_1_423f8caa83e4": {
+        "$ref": "./components/examples/route_confirm_confirmation_shipment_cart-checkout_sent_1_423f8caa83e4.json"
+      },
+      "route_confirm_confirmation_shipment_cart-checkout_sent_1_c9dd5d922f17": {
+        "$ref": "./components/examples/route_confirm_confirmation_shipment_cart-checkout_sent_1_c9dd5d922f17.json"
+      },
+      "route_confirm_confirmation_shipment_wholesale-order_sent_2_436b5ae73da3": {
+        "$ref": "./components/examples/route_confirm_confirmation_shipment_wholesale-order_sent_2_436b5ae73da3.json"
+      },
+      "route_confirm_confirmation_shipment_wholesale-order_sent_2_4840f1806082": {
+        "$ref": "./components/examples/route_confirm_confirmation_shipment_wholesale-order_sent_2_4840f1806082.json"
+      },
+      "route_list_proposal_final-quotation_wholesale-order_final_1_b61a3bb38cea": {
+        "$ref": "./components/examples/route_list_proposal_final-quotation_wholesale-order_final_1_b61a3bb38cea.json"
+      },
+      "route_list_proposal_initial-quotation_wholesale-order_initial_1_230d17285a6a": {
+        "$ref": "./components/examples/route_list_proposal_initial-quotation_wholesale-order_initial_1_230d17285a6a.json"
+      },
+      "route_list_rfp_counter-inquiry_wholesale-order_counter_1_e6df371fd821": {
+        "$ref": "./components/examples/route_list_rfp_counter-inquiry_wholesale-order_counter_1_e6df371fd821.json"
+      },
+      "route_list_thing_sku_cart-checkout_cup_2_22c7b0dbc1f4": {
+        "$ref": "./components/examples/route_list_thing_sku_cart-checkout_cup_2_22c7b0dbc1f4.json"
+      },
+      "route_list_thing_sku_cart-checkout_tea_1_a317fb4c3f4a": {
+        "$ref": "./components/examples/route_list_thing_sku_cart-checkout_tea_1_a317fb4c3f4a.json"
+      },
+      "route_list_thing_sku_wholesale-order_tea_3_2365c0956190": {
+        "$ref": "./components/examples/route_list_thing_sku_wholesale-order_tea_3_2365c0956190.json"
+      },
+      "route_open_rfp_counter-inquiry_wholesale-order_counter_1_1d8d5f60aa36": {
+        "$ref": "./components/examples/route_open_rfp_counter-inquiry_wholesale-order_counter_1_1d8d5f60aa36.json"
+      },
+      "route_open_rfp_counter-inquiry_wholesale-order_counter_1_78e4900e4a66": {
+        "$ref": "./components/examples/route_open_rfp_counter-inquiry_wholesale-order_counter_1_78e4900e4a66.json"
+      },
+      "route_open_rfp_inquiry_wholesale-order_inquire_1_25cddee2b862": {
+        "$ref": "./components/examples/route_open_rfp_inquiry_wholesale-order_inquire_1_25cddee2b862.json"
+      },
+      "route_open_rfp_inquiry_wholesale-order_inquire_1_f9e4a677084e": {
+        "$ref": "./components/examples/route_open_rfp_inquiry_wholesale-order_inquire_1_f9e4a677084e.json"
+      },
+      "route_propose_proposal_cart_cart-checkout_cart_1_3cfe744c2176": {
+        "$ref": "./components/examples/route_propose_proposal_cart_cart-checkout_cart_1_3cfe744c2176.json"
+      },
+      "route_propose_proposal_cart_cart-checkout_cart_1_cdb8fd009ab1": {
+        "$ref": "./components/examples/route_propose_proposal_cart_cart-checkout_cart_1_cdb8fd009ab1.json"
+      },
+      "route_propose_proposal_final-quotation_wholesale-order_final_1_a6dbc1329ad3": {
+        "$ref": "./components/examples/route_propose_proposal_final-quotation_wholesale-order_final_1_a6dbc1329ad3.json"
+      },
+      "route_propose_proposal_final-quotation_wholesale-order_final_1_d2f1d503072a": {
+        "$ref": "./components/examples/route_propose_proposal_final-quotation_wholesale-order_final_1_d2f1d503072a.json"
+      },
+      "route_propose_proposal_initial-quotation_wholesale-order_initial_1_01c76b59c0e6": {
+        "$ref": "./components/examples/route_propose_proposal_initial-quotation_wholesale-order_initial_1_01c76b59c0e6.json"
+      },
+      "route_propose_proposal_initial-quotation_wholesale-order_initial_1_4af6c401d6b9": {
+        "$ref": "./components/examples/route_propose_proposal_initial-quotation_wholesale-order_initial_1_4af6c401d6b9.json"
+      },
+      "route_read-from-contract_purchase-order_request_payment_cart-checkout_pay_1_0d04aac243ba": {
+        "$ref": "./components/examples/route_read-from-contract_purchase-order_request_payment_cart-checkout_pay_1_0d04aac243ba.json"
+      },
+      "route_read-from-contract_purchase-order_request_payment_wholesale-order_pay_2_64d5b712cd0f": {
+        "$ref": "./components/examples/route_read-from-contract_purchase-order_request_payment_wholesale-order_pay_2_64d5b712cd0f.json"
+      },
+      "route_read-from-contract_purchase-order_request_receipt_cart-checkout_receive_1_c910867085a4": {
+        "$ref": "./components/examples/route_read-from-contract_purchase-order_request_receipt_cart-checkout_receive_1_c910867085a4.json"
+      },
+      "route_read-from-contract_purchase-order_request_receipt_wholesale-order_receive_2_6c6bbd6762d4": {
+        "$ref": "./components/examples/route_read-from-contract_purchase-order_request_receipt_wholesale-order_receive_2_6c6bbd6762d4.json"
+      },
+      "route_read-from-contract_purchase-order_request_shipment_cart-checkout_ship_1_788773d1a37f": {
+        "$ref": "./components/examples/route_read-from-contract_purchase-order_request_shipment_cart-checkout_ship_1_788773d1a37f.json"
+      },
+      "route_read-from-contract_purchase-order_request_shipment_wholesale-order_ship_2_c3a4dbe5bde1": {
+        "$ref": "./components/examples/route_read-from-contract_purchase-order_request_shipment_wholesale-order_ship_2_c3a4dbe5bde1.json"
+      },
+      "route_read-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_31a03c9584da": {
+        "$ref": "./components/examples/route_read-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_31a03c9584da.json"
+      },
+      "route_read-from-proposal_cart_contract_purchase-order_wholesale-order_sign_2_150bd439abcb": {
+        "$ref": "./components/examples/route_read-from-proposal_cart_contract_purchase-order_wholesale-order_sign_2_150bd439abcb.json"
+      },
+      "route_read-from-proposal_final-quotation_contract_purchase-order_cart-checkout_sign_1_a6af0016413a": {
+        "$ref": "./components/examples/route_read-from-proposal_final-quotation_contract_purchase-order_cart-checkout_sign_1_a6af0016413a.json"
+      },
+      "route_read-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_2_98cadf9d5252": {
+        "$ref": "./components/examples/route_read-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_2_98cadf9d5252.json"
+      },
+      "route_read-from-request_payment_confirmation_payment_cart-checkout_paid_1_5653561a1911": {
+        "$ref": "./components/examples/route_read-from-request_payment_confirmation_payment_cart-checkout_paid_1_5653561a1911.json"
+      },
+      "route_read-from-request_payment_confirmation_payment_wholesale-order_paid_2_1bcf6d49d031": {
+        "$ref": "./components/examples/route_read-from-request_payment_confirmation_payment_wholesale-order_paid_2_1bcf6d49d031.json"
+      },
+      "route_read-from-request_receipt_confirmation_receipt_cart-checkout_received_1_37a56b7749cc": {
+        "$ref": "./components/examples/route_read-from-request_receipt_confirmation_receipt_cart-checkout_received_1_37a56b7749cc.json"
+      },
+      "route_read-from-request_receipt_confirmation_receipt_wholesale-order_received_2_310eff20e240": {
+        "$ref": "./components/examples/route_read-from-request_receipt_confirmation_receipt_wholesale-order_received_2_310eff20e240.json"
+      },
+      "route_read-from-request_refund_confirmation_refund_overdue-refund_refunded_1_35622252e43c": {
+        "$ref": "./components/examples/route_read-from-request_refund_confirmation_refund_overdue-refund_refunded_1_35622252e43c.json"
+      },
+      "route_read-from-request_shipment-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_0db636be24dd": {
+        "$ref": "./components/examples/route_read-from-request_shipment-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_0db636be24dd.json"
+      },
+      "route_read-from-request_shipment_confirmation_shipment_cart-checkout_sent_1_68d85cfb01d3": {
+        "$ref": "./components/examples/route_read-from-request_shipment_confirmation_shipment_cart-checkout_sent_1_68d85cfb01d3.json"
+      },
+      "route_read-from-request_shipment_confirmation_shipment_wholesale-order_sent_2_de6079d96437": {
+        "$ref": "./components/examples/route_read-from-request_shipment_confirmation_shipment_wholesale-order_sent_2_de6079d96437.json"
+      },
+      "route_read_confirmation_payment_cart-checkout_paid_1": {
+        "$ref": "./components/examples/route_read_confirmation_payment_cart-checkout_paid_1.json"
+      },
+      "route_read_confirmation_payment_cart-checkout_paid_1_8c11297799f3": {
+        "$ref": "./components/examples/route_read_confirmation_payment_cart-checkout_paid_1_8c11297799f3.json"
+      },
+      "route_read_confirmation_payment_wholesale-order_paid_2": {
+        "$ref": "./components/examples/route_read_confirmation_payment_wholesale-order_paid_2.json"
+      },
+      "route_read_confirmation_payment_wholesale-order_paid_2_1adf94d183a2": {
+        "$ref": "./components/examples/route_read_confirmation_payment_wholesale-order_paid_2_1adf94d183a2.json"
+      },
+      "route_read_confirmation_receipt_cart-checkout_received_1": {
+        "$ref": "./components/examples/route_read_confirmation_receipt_cart-checkout_received_1.json"
+      },
+      "route_read_confirmation_receipt_cart-checkout_received_1_be232f22cfa5": {
+        "$ref": "./components/examples/route_read_confirmation_receipt_cart-checkout_received_1_be232f22cfa5.json"
+      },
+      "route_read_confirmation_receipt_wholesale-order_received_2": {
+        "$ref": "./components/examples/route_read_confirmation_receipt_wholesale-order_received_2.json"
+      },
+      "route_read_confirmation_receipt_wholesale-order_received_2_32211d994233": {
+        "$ref": "./components/examples/route_read_confirmation_receipt_wholesale-order_received_2_32211d994233.json"
+      },
+      "route_read_confirmation_refund_overdue-refund_refunded_1": {
+        "$ref": "./components/examples/route_read_confirmation_refund_overdue-refund_refunded_1.json"
+      },
+      "route_read_confirmation_refund_overdue-refund_refunded_1_9f8b124f479c": {
+        "$ref": "./components/examples/route_read_confirmation_refund_overdue-refund_refunded_1_9f8b124f479c.json"
+      },
+      "route_read_confirmation_shipment_cart-checkout_sent_1": {
+        "$ref": "./components/examples/route_read_confirmation_shipment_cart-checkout_sent_1.json"
+      },
+      "route_read_confirmation_shipment_cart-checkout_sent_1_a2a269b2409b": {
+        "$ref": "./components/examples/route_read_confirmation_shipment_cart-checkout_sent_1_a2a269b2409b.json"
+      },
+      "route_read_confirmation_shipment_wholesale-order_sent_2": {
+        "$ref": "./components/examples/route_read_confirmation_shipment_wholesale-order_sent_2.json"
+      },
+      "route_read_confirmation_shipment_wholesale-order_sent_2_652adc0d6a67": {
+        "$ref": "./components/examples/route_read_confirmation_shipment_wholesale-order_sent_2_652adc0d6a67.json"
+      },
+      "route_read_contract_purchase-order_cart-checkout_sign_1": {
+        "$ref": "./components/examples/route_read_contract_purchase-order_cart-checkout_sign_1.json"
+      },
+      "route_read_contract_purchase-order_cart-checkout_sign_1_68a2a72513cf": {
+        "$ref": "./components/examples/route_read_contract_purchase-order_cart-checkout_sign_1_68a2a72513cf.json"
+      },
+      "route_read_contract_purchase-order_wholesale-order_sign_2": {
+        "$ref": "./components/examples/route_read_contract_purchase-order_wholesale-order_sign_2.json"
+      },
+      "route_read_contract_purchase-order_wholesale-order_sign_2_59b731cb7264": {
+        "$ref": "./components/examples/route_read_contract_purchase-order_wholesale-order_sign_2_59b731cb7264.json"
+      },
+      "route_read_proposal_cart_cart-checkout_cart_1": {
+        "$ref": "./components/examples/route_read_proposal_cart_cart-checkout_cart_1.json"
+      },
+      "route_read_proposal_cart_cart-checkout_cart_1_1194dc74a2d1": {
+        "$ref": "./components/examples/route_read_proposal_cart_cart-checkout_cart_1_1194dc74a2d1.json"
+      },
+      "route_read_proposal_final-quotation_wholesale-order_final_1": {
+        "$ref": "./components/examples/route_read_proposal_final-quotation_wholesale-order_final_1.json"
+      },
+      "route_read_proposal_final-quotation_wholesale-order_final_1_d761ece6410d": {
+        "$ref": "./components/examples/route_read_proposal_final-quotation_wholesale-order_final_1_d761ece6410d.json"
+      },
+      "route_read_proposal_initial-quotation_wholesale-order_initial_1": {
+        "$ref": "./components/examples/route_read_proposal_initial-quotation_wholesale-order_initial_1.json"
+      },
+      "route_read_proposal_initial-quotation_wholesale-order_initial_1_ff56fd244bc1": {
+        "$ref": "./components/examples/route_read_proposal_initial-quotation_wholesale-order_initial_1_ff56fd244bc1.json"
+      },
+      "route_read_request_payment_cart-checkout_pay_1": {
+        "$ref": "./components/examples/route_read_request_payment_cart-checkout_pay_1.json"
+      },
+      "route_read_request_payment_cart-checkout_pay_1_da7984c882bc": {
+        "$ref": "./components/examples/route_read_request_payment_cart-checkout_pay_1_da7984c882bc.json"
+      },
+      "route_read_request_payment_wholesale-order_pay_2": {
+        "$ref": "./components/examples/route_read_request_payment_wholesale-order_pay_2.json"
+      },
+      "route_read_request_payment_wholesale-order_pay_2_9848bd9df454": {
+        "$ref": "./components/examples/route_read_request_payment_wholesale-order_pay_2_9848bd9df454.json"
+      },
+      "route_read_request_receipt_cart-checkout_receive_1": {
+        "$ref": "./components/examples/route_read_request_receipt_cart-checkout_receive_1.json"
+      },
+      "route_read_request_receipt_cart-checkout_receive_1_02fb865120f3": {
+        "$ref": "./components/examples/route_read_request_receipt_cart-checkout_receive_1_02fb865120f3.json"
+      },
+      "route_read_request_receipt_wholesale-order_receive_2": {
+        "$ref": "./components/examples/route_read_request_receipt_wholesale-order_receive_2.json"
+      },
+      "route_read_request_receipt_wholesale-order_receive_2_6800a1bb5b24": {
+        "$ref": "./components/examples/route_read_request_receipt_wholesale-order_receive_2_6800a1bb5b24.json"
+      },
+      "route_read_request_refund_overdue-refund_refund_1": {
+        "$ref": "./components/examples/route_read_request_refund_overdue-refund_refund_1.json"
+      },
+      "route_read_request_refund_overdue-refund_refund_1_f736380e9062": {
+        "$ref": "./components/examples/route_read_request_refund_overdue-refund_refund_1_f736380e9062.json"
+      },
+      "route_read_request_shipment_cart-checkout_ship_1": {
+        "$ref": "./components/examples/route_read_request_shipment_cart-checkout_ship_1.json"
+      },
+      "route_read_request_shipment_cart-checkout_ship_1_2fb967e71182": {
+        "$ref": "./components/examples/route_read_request_shipment_cart-checkout_ship_1_2fb967e71182.json"
+      },
+      "route_read_request_shipment_wholesale-order_ship_2": {
+        "$ref": "./components/examples/route_read_request_shipment_wholesale-order_ship_2.json"
+      },
+      "route_read_request_shipment_wholesale-order_ship_2_f740266bb118": {
+        "$ref": "./components/examples/route_read_request_shipment_wholesale-order_ship_2_f740266bb118.json"
+      },
+      "route_read_rfp_counter-inquiry_wholesale-order_counter_1": {
+        "$ref": "./components/examples/route_read_rfp_counter-inquiry_wholesale-order_counter_1.json"
+      },
+      "route_read_rfp_counter-inquiry_wholesale-order_counter_1_5cd78eb32fce": {
+        "$ref": "./components/examples/route_read_rfp_counter-inquiry_wholesale-order_counter_1_5cd78eb32fce.json"
+      },
+      "route_read_rfp_inquiry_wholesale-order_inquire_1": {
+        "$ref": "./components/examples/route_read_rfp_inquiry_wholesale-order_inquire_1.json"
+      },
+      "route_read_rfp_inquiry_wholesale-order_inquire_1_8e2cbed9b25e": {
+        "$ref": "./components/examples/route_read_rfp_inquiry_wholesale-order_inquire_1_8e2cbed9b25e.json"
+      },
+      "route_read_thing_sku_cart-checkout_cup_2": {
+        "$ref": "./components/examples/route_read_thing_sku_cart-checkout_cup_2.json"
+      },
+      "route_read_thing_sku_cart-checkout_cup_2_7512359ee8e5": {
+        "$ref": "./components/examples/route_read_thing_sku_cart-checkout_cup_2_7512359ee8e5.json"
+      },
+      "route_read_thing_sku_cart-checkout_tea_1": {
+        "$ref": "./components/examples/route_read_thing_sku_cart-checkout_tea_1.json"
+      },
+      "route_read_thing_sku_cart-checkout_tea_1_d730dea8238e": {
+        "$ref": "./components/examples/route_read_thing_sku_cart-checkout_tea_1_d730dea8238e.json"
+      },
+      "route_read_thing_sku_wholesale-order_tea_3": {
+        "$ref": "./components/examples/route_read_thing_sku_wholesale-order_tea_3.json"
+      },
+      "route_read_thing_sku_wholesale-order_tea_3_70a2047ce2d2": {
+        "$ref": "./components/examples/route_read_thing_sku_wholesale-order_tea_3_70a2047ce2d2.json"
+      },
+      "route_request_request_payment_cart-checkout_pay_1_cb52cd8d4a31": {
+        "$ref": "./components/examples/route_request_request_payment_cart-checkout_pay_1_cb52cd8d4a31.json"
+      },
+      "route_request_request_payment_cart-checkout_pay_1_eb8c1c355583": {
+        "$ref": "./components/examples/route_request_request_payment_cart-checkout_pay_1_eb8c1c355583.json"
+      },
+      "route_request_request_payment_wholesale-order_pay_2_813c2d3f2360": {
+        "$ref": "./components/examples/route_request_request_payment_wholesale-order_pay_2_813c2d3f2360.json"
+      },
+      "route_request_request_payment_wholesale-order_pay_2_ffa0e6faf5e1": {
+        "$ref": "./components/examples/route_request_request_payment_wholesale-order_pay_2_ffa0e6faf5e1.json"
+      },
+      "route_request_request_receipt_cart-checkout_receive_1_4110a315ef69": {
+        "$ref": "./components/examples/route_request_request_receipt_cart-checkout_receive_1_4110a315ef69.json"
+      },
+      "route_request_request_receipt_cart-checkout_receive_1_438a3c1615cb": {
+        "$ref": "./components/examples/route_request_request_receipt_cart-checkout_receive_1_438a3c1615cb.json"
+      },
+      "route_request_request_receipt_wholesale-order_receive_2_243833d2d90b": {
+        "$ref": "./components/examples/route_request_request_receipt_wholesale-order_receive_2_243833d2d90b.json"
+      },
+      "route_request_request_receipt_wholesale-order_receive_2_de2a6bdef332": {
+        "$ref": "./components/examples/route_request_request_receipt_wholesale-order_receive_2_de2a6bdef332.json"
+      },
+      "route_request_request_shipment_cart-checkout_ship_1_577df9d17fe4": {
+        "$ref": "./components/examples/route_request_request_shipment_cart-checkout_ship_1_577df9d17fe4.json"
+      },
+      "route_request_request_shipment_cart-checkout_ship_1_af1437bb57ae": {
+        "$ref": "./components/examples/route_request_request_shipment_cart-checkout_ship_1_af1437bb57ae.json"
+      },
+      "route_request_request_shipment_wholesale-order_ship_2_1b2d62c04e0e": {
+        "$ref": "./components/examples/route_request_request_shipment_wholesale-order_ship_2_1b2d62c04e0e.json"
+      },
+      "route_request_request_shipment_wholesale-order_ship_2_de78850b14d1": {
+        "$ref": "./components/examples/route_request_request_shipment_wholesale-order_ship_2_de78850b14d1.json"
+      },
+      "route_sign-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_8f04d3eb9a8f": {
+        "$ref": "./components/examples/route_sign-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_8f04d3eb9a8f.json"
+      },
+      "route_sign-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_9630f5607515": {
+        "$ref": "./components/examples/route_sign-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_9630f5607515.json"
+      },
+      "route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_2a3b87935f4d": {
+        "$ref": "./components/examples/route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_2a3b87935f4d.json"
+      },
+      "route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_5ebc04381675": {
+        "$ref": "./components/examples/route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_5ebc04381675.json"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "$ref": "./components/schemas/ErrorResponse.json"
+      },
+      "HALLink": {
+        "$ref": "./components/schemas/HALLink.json"
+      },
+      "HALLinks": {
+        "$ref": "./components/schemas/HALLinks.json"
+      },
+      "confirmation_payment": {
+        "$ref": "./components/schemas/confirmation_payment.json"
+      },
+      "confirmation_receipt": {
+        "$ref": "./components/schemas/confirmation_receipt.json"
+      },
+      "confirmation_refund": {
+        "$ref": "./components/schemas/confirmation_refund.json"
+      },
+      "confirmation_shipment": {
+        "$ref": "./components/schemas/confirmation_shipment.json"
+      },
+      "contract_purchase-order": {
+        "$ref": "./components/schemas/contract_purchase-order.json"
+      },
+      "party_brand": {
+        "$ref": "./components/schemas/party_brand.json"
+      },
+      "party_brandCollection": {
+        "$ref": "./components/schemas/party_brandCollection.json"
+      },
+      "party_brandSummary": {
+        "$ref": "./components/schemas/party_brandSummary.json"
+      },
+      "party_business-buyer": {
+        "$ref": "./components/schemas/party_business-buyer.json"
+      },
+      "party_business-buyerCollection": {
+        "$ref": "./components/schemas/party_business-buyerCollection.json"
+      },
+      "party_business-buyerSummary": {
+        "$ref": "./components/schemas/party_business-buyerSummary.json"
+      },
+      "party_consumer": {
+        "$ref": "./components/schemas/party_consumer.json"
+      },
+      "party_consumerCollection": {
+        "$ref": "./components/schemas/party_consumerCollection.json"
+      },
+      "party_consumerSummary": {
+        "$ref": "./components/schemas/party_consumerSummary.json"
+      },
+      "proposal_cart": {
+        "$ref": "./components/schemas/proposal_cart.json"
+      },
+      "proposal_final-quotation": {
+        "$ref": "./components/schemas/proposal_final-quotation.json"
+      },
+      "proposal_final-quotationCollection": {
+        "$ref": "./components/schemas/proposal_final-quotationCollection.json"
+      },
+      "proposal_final-quotationSummary": {
+        "$ref": "./components/schemas/proposal_final-quotationSummary.json"
+      },
+      "proposal_initial-quotation": {
+        "$ref": "./components/schemas/proposal_initial-quotation.json"
+      },
+      "proposal_initial-quotationCollection": {
+        "$ref": "./components/schemas/proposal_initial-quotationCollection.json"
+      },
+      "proposal_initial-quotationSummary": {
+        "$ref": "./components/schemas/proposal_initial-quotationSummary.json"
+      },
+      "request_payment": {
+        "$ref": "./components/schemas/request_payment.json"
+      },
+      "request_receipt": {
+        "$ref": "./components/schemas/request_receipt.json"
+      },
+      "request_refund": {
+        "$ref": "./components/schemas/request_refund.json"
+      },
+      "request_shipment": {
+        "$ref": "./components/schemas/request_shipment.json"
+      },
+      "rfp_counter-inquiry": {
+        "$ref": "./components/schemas/rfp_counter-inquiry.json"
+      },
+      "rfp_counter-inquiryCollection": {
+        "$ref": "./components/schemas/rfp_counter-inquiryCollection.json"
+      },
+      "rfp_counter-inquirySummary": {
+        "$ref": "./components/schemas/rfp_counter-inquirySummary.json"
+      },
+      "rfp_inquiry": {
+        "$ref": "./components/schemas/rfp_inquiry.json"
+      },
+      "thing_sku": {
+        "$ref": "./components/schemas/thing_sku.json"
+      },
+      "thing_skuCollection": {
+        "$ref": "./components/schemas/thing_skuCollection.json"
+      },
+      "thing_skuSummary": {
+        "$ref": "./components/schemas/thing_skuSummary.json"
+      }
+    },
+    "securitySchemes": {
+      "ActorHeader": {
+        "description": "Subject asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-actor",
+        "type": "apiKey"
+      },
+      "RoleHeader": {
+        "description": "Role asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-role",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
+    "title": "多渠道零售",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/brands": {
+      "$ref": "./paths/brands.json"
+    },
+    "/brands/{brandId}": {
+      "$ref": "./paths/brands--brandId.json"
+    },
+    "/business-buyers": {
+      "$ref": "./paths/business-buyers.json"
+    },
+    "/business-buyers/{buyerId}": {
+      "$ref": "./paths/business-buyers--buyerId.json"
+    },
+    "/carts": {
+      "$ref": "./paths/carts.json"
+    },
+    "/carts/{cartId}": {
+      "$ref": "./paths/carts--cartId.json"
+    },
+    "/carts/{cartId}/purchase-orders": {
+      "$ref": "./paths/carts--cartId--purchase-orders.json"
+    },
+    "/consumers": {
+      "$ref": "./paths/consumers.json"
+    },
+    "/consumers/{consumerId}": {
+      "$ref": "./paths/consumers--consumerId.json"
+    },
+    "/counter-inquiries/{inquiryId}": {
+      "$ref": "./paths/counter-inquiries--inquiryId.json"
+    },
+    "/counter-inquiries/{inquiryId}/final-quotations": {
+      "$ref": "./paths/counter-inquiries--inquiryId--final-quotations.json"
+    },
+    "/final-quotations/{finalQuotationId}": {
+      "$ref": "./paths/final-quotations--finalQuotationId.json"
+    },
+    "/final-quotations/{finalQuotationId}/purchase-orders": {
+      "$ref": "./paths/final-quotations--finalQuotationId--purchase-orders.json"
+    },
+    "/initial-quotations/{initialQuotationId}": {
+      "$ref": "./paths/initial-quotations--initialQuotationId.json"
+    },
+    "/initial-quotations/{initialQuotationId}/counter-inquiries": {
+      "$ref": "./paths/initial-quotations--initialQuotationId--counter-inquiries.json"
+    },
+    "/inquiries": {
+      "$ref": "./paths/inquiries.json"
+    },
+    "/inquiries/{inquiryId}": {
+      "$ref": "./paths/inquiries--inquiryId.json"
+    },
+    "/inquiries/{inquiryId}/initial-quotations": {
+      "$ref": "./paths/inquiries--inquiryId--initial-quotations.json"
+    },
+    "/payment-confirmations/{paymentConfirmationId}": {
+      "$ref": "./paths/payment-confirmations--paymentConfirmationId.json"
+    },
+    "/payment-requests/{paymentRequestId}": {
+      "$ref": "./paths/payment-requests--paymentRequestId.json"
+    },
+    "/purchase-orders/{contractId}": {
+      "$ref": "./paths/purchase-orders--contractId.json"
+    },
+    "/purchase-orders/{contractId}/payment": {
+      "$ref": "./paths/purchase-orders--contractId--payment.json"
+    },
+    "/purchase-orders/{contractId}/payment/confirmation": {
+      "$ref": "./paths/purchase-orders--contractId--payment--confirmation.json"
+    },
+    "/purchase-orders/{contractId}/receipt": {
+      "$ref": "./paths/purchase-orders--contractId--receipt.json"
+    },
+    "/purchase-orders/{contractId}/receipt/confirmation": {
+      "$ref": "./paths/purchase-orders--contractId--receipt--confirmation.json"
+    },
+    "/purchase-orders/{contractId}/shipment": {
+      "$ref": "./paths/purchase-orders--contractId--shipment.json"
+    },
+    "/purchase-orders/{contractId}/shipment/compensations/refund": {
+      "$ref": "./paths/purchase-orders--contractId--shipment--compensations--refund.json"
+    },
+    "/purchase-orders/{contractId}/shipment/confirmation": {
+      "$ref": "./paths/purchase-orders--contractId--shipment--confirmation.json"
+    },
+    "/receipt-confirmations/{receiptConfirmationId}": {
+      "$ref": "./paths/receipt-confirmations--receiptConfirmationId.json"
+    },
+    "/receipt-requests/{receiptRequestId}": {
+      "$ref": "./paths/receipt-requests--receiptRequestId.json"
+    },
+    "/refund-confirmations/{refundConfirmationId}": {
+      "$ref": "./paths/refund-confirmations--refundConfirmationId.json"
+    },
+    "/refund-requests/{refundRequestId}": {
+      "$ref": "./paths/refund-requests--refundRequestId.json"
+    },
+    "/refund-requests/{refundRequestId}/confirmation": {
+      "$ref": "./paths/refund-requests--refundRequestId--confirmation.json"
+    },
+    "/shipment-confirmations/{shipmentConfirmationId}": {
+      "$ref": "./paths/shipment-confirmations--shipmentConfirmationId.json"
+    },
+    "/shipment-requests/{shipmentRequestId}": {
+      "$ref": "./paths/shipment-requests--shipmentRequestId.json"
+    },
+    "/skus": {
+      "$ref": "./paths/skus.json"
+    },
+    "/skus/{skuId}": {
+      "$ref": "./paths/skus--skuId.json"
+    }
+  },
+  "tags": [
+    {
+      "description": "发起征询与提交方案。",
+      "name": "flow:pre_contract",
+      "x-displayName": "签约前征询与提案"
+    },
+    {
+      "description": "签署契约，确立双方权责。",
+      "name": "flow:signing",
+      "x-displayName": "契约签署"
+    },
+    {
+      "description": "发起履约请求与登记确认凭证。",
+      "name": "flow:fulfillment",
+      "x-displayName": "正常履约"
+    },
+    {
+      "description": "违约后发起补偿请求与登记补偿结果。",
+      "name": "flow:breach_compensation",
+      "x-displayName": "违约补偿"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "正常业务流（Primary Flow）",
+      "tags": [
+        "flow:pre_contract",
+        "flow:signing",
+        "flow:fulfillment"
+      ]
+    },
+    {
+      "name": "异常处置流（Exception & Remedy Flow）",
+      "tags": [
+        "flow:breach_compensation"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
+      ]
+    }
+  ]
+}

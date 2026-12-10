@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.request.shipment-requires-confirmation",
+  "kind": "precondition",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "上一项履约已经确认",
+  "description": "上一项履约已经确认",
+  "expression": "prior.exists(c, c.confirmed_at <= asOf)",
+  "bindings": {
+    "prior": {
+      "ref": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "cardinality": "many"
+    },
+    "asOf": {
+      "type": "timestamp"
+    }
+  },
+  "resultType": "bool",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+  }
+}

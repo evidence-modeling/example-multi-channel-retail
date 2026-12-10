@@ -1,0 +1,84 @@
+meta {
+  name: cart-checkout#cart
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/carts
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: c7ba9636-e235-5ef9-b04e-7f0214558855
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "sku_ids": [
+      "tea",
+      "cup"
+    ]
+  }
+}
+
+vars:post-response {
+  capture_49_1_1: res.body?.id
+  address_49_1: req.getUrl()
+  address_49_1_1: res.getHeader("location")
+  identity_49_1: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.basket_total_minor: eq 1800
+  res.body?.expired_at: eq "2026-04-04T09:00:00Z"
+  res.body?.started_at: eq "2026-04-03T09:00:00Z"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:sign-purchase-order is absent", function () {
+    expect(res.body?._links?.["ev:sign-purchase-order"]).to.equal(undefined);
+  });
+  test("$[\"selected_skus\"]", function () {
+    expect(res.body?.selected_skus).to.deep.equal(JSON.parse("[\"tea\",\"cup\"]"));
+  });
+  test("$[\"sku_ids\"]", function () {
+    expect(res.body?.sku_ids).to.deep.equal(JSON.parse("[\"tea\",\"cup\"]"));
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

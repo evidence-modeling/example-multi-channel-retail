@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "3.0",
+  "sliceKey": "proposeProposalCart",
+  "tier": "smoke",
+  "dependsOn": [],
+  "dependsOnDomainSeeds": true,
+  "introducedIn": {
+    "flowId": "cart-checkout",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 1,
+    "stepRef": "cart-checkout#cart",
+    "bruFile": "00-smoke/flow-001/001-cart.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": {
+      "routeId": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "operation": ".evidence/delivery/release/paths/carts.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_cart.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "operation": ".evidence/delivery/release/paths/carts--cartId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_cart.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.cart-deadline",
+        "file": ".evidence/model/rules/rule--proposal-cart-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+      ],
+      "variationPointIds": [
+        "vp.channel.44964faf-c639-59ad-aab2-ce8728a5f56f.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+    "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+    "purpose": "propose",
+    "allowedRoles": [
+      "c7ba9636-e235-5ef9-b04e-7f0214558855"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "selected_skus",
+        "reason": "service-value"
+      },
+      {
+        "name": "basket_total_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2"
+    ],
+    "causalPredecessors": [],
+    "capabilities": [
+      {
+        "label": "核定组合价",
+        "description": "按目录计价，两件及以上时九折。",
+        "inputs": [
+          {
+            "name": "sku_ids",
+            "label": "商品列表",
+            "valueType": "list",
+            "required": true,
+            "meaning": "商品列表"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "selected_skus",
+            "label": "选购商品",
+            "valueType": "list",
+            "required": true,
+            "meaning": "选购商品"
+          },
+          {
+            "name": "basket_total_minor",
+            "label": "组合成交额（分）",
+            "valueType": "int",
+            "required": true,
+            "meaning": "组合成交额（分）"
+          }
+        ],
+        "errors": [],
+        "idempotency": "natural-key",
+        "operation": "price_basket",
+        "roleRef": "57e29081-f427-52f2-859a-32ed4604f371",
+        "roleKey": "role.basket-pricer",
+        "roleKind": "domain",
+        "bindings": [
+          {
+            "attribute": "selected_skus",
+            "output": "selected_skus",
+            "required": true
+          },
+          {
+            "attribute": "basket_total_minor",
+            "output": "basket_total_minor",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "subjectInputs": [
+      {
+        "name": "sku_ids",
+        "targetRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "cardinality": {
+          "min": 1,
+          "max": "many"
+        }
+      }
+    ],
+    "readAllowedRoles": [
+      "c7ba9636-e235-5ef9-b04e-7f0214558855",
+      "2d4845b0-fda5-59af-8691-7f710791e112"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:subject",
+      "ev:sign-purchase-order",
+      "ev:contracts"
+    ],
+    "targetSlices": [
+      "sign-from-proposal.cartContractPurchaseOrder"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-cart.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-cart.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "cart-checkout__neg__cart__auth-forbidden-role",
+        "folder": "30-derived-neg/cart-checkout__neg__cart__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "2d4845b0-fda5-59af-8691-7f710791e112",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#cart",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__cart__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated",
+        "folder": "30-derived-neg/cart-checkout__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#cart",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__cart__input-missing-required-sku_ids",
+        "folder": "30-derived-neg/cart-checkout__neg__cart__input-missing-required-sku_ids",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "sku_ids",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#cart",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__cart__input-missing-required-sku_ids --env test --bail)"
+      },
+      {
+        "id": "cart-checkout__neg__cart__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/cart-checkout__neg__cart__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#cart",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__cart__input-forbidden-field-expired_at --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

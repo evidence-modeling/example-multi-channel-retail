@@ -1,0 +1,35 @@
+{
+  "summary": "wholesale-order#initial",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:open-counter-inquiry": {
+        "href": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+        "templated": true
+      },
+      "ev:rfp": {
+        "href": "/inquiries/{inquiryId}",
+        "templated": true
+      },
+      "ev:rfps": {
+        "href": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+        "name": "rfp.counter-inquiry",
+        "templated": true
+      },
+      "self": {
+        "href": "/initial-quotations/{initialQuotationId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-04-04T09:00:00Z",
+    "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-69-6e-69-74-69-61-6c",
+    "started_at": "2026-04-03T09:00:00Z",
+    "unit_price_minor": 1100
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "summary": "cart-checkout#ship",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:child-compensations-refund": {
+        "href": "/purchase-orders/{contractId}/shipment/compensations/refund",
+        "templated": true
+      },
+      "ev:confirm-shipment": {
+        "href": "/purchase-orders/{contractId}/shipment/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/purchase-orders/{contractId}/shipment/confirmation",
+          "name": "confirmation.shipment",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/purchase-orders/{contractId}",
+        "templated": true
+      },
+      "ev:remedy": [
+        {
+          "href": "/refund-requests/{refundRequestId}",
+          "name": "request.refund",
+          "templated": true
+        }
+      ],
+      "ev:result": {
+        "href": "/shipment-confirmations/{shipmentConfirmationId}",
+        "name": "confirmation.shipment",
+        "templated": true
+      },
+      "self": {
+        "href": "/shipment-requests/{shipmentRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-04-04T09:00:00Z",
+    "id": "story-63-61-72-74-2d-63-68-65-63-6b-6f-75-74-23-73-68-69-70",
+    "started_at": "2026-04-03T09:00:00Z"
+  }
+}

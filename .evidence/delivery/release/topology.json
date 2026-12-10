@@ -1,0 +1,347 @@
+{
+  "asyncSeams": [
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.3768b04f-29a2-5e02-bd05-c8297ccec28b"
+      ],
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.6a2fe91f-5d04-55bb-9639-48addee84653",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "requestRouteId": "route.request.6a2fe91f-5d04-55bb-9639-48addee84653"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83"
+      ],
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.9842b2e5-eaba-5f34-b864-95d82149f293",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "requestRouteId": "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.a7a51170-5d3e-5b01-b3e1-0a8696bbd313"
+      ],
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "requestRouteId": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+    },
+    {
+      "breachRouteIds": [
+        "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293"
+      ],
+      "confirmRouteIds": [
+        "route.confirm.d39986b0-95c6-5834-807c-54ec6ef60ffd"
+      ],
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "requestRouteId": "route.request.e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2"
+      ],
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "requestRouteId": "route.open.129be43c-84c6-58d5-8472-bec9a0383c60"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.propose.caed3679-0cee-53a5-a97b-08410f5abe32",
+        "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+      ],
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "requestRouteId": "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+      ],
+      "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "requestRouteId": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c"
+      ],
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "requestRouteId": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2"
+    }
+  ],
+  "contexts": [
+    {
+      "consumes": [],
+      "evidenceRefs": [],
+      "id": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "kind": "domain",
+      "name": "商品目录",
+      "notes": "领域上下文：管理持久化主体及标的物，可被多个业务上下文共享。",
+      "rootRefs": [
+        "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "ff79329a-d50e-52c1-8dc2-8dbddafd9443"
+      ],
+      "routePrefixes": [
+        "/brands",
+        "/business-buyers",
+        "/consumers",
+        "/skus"
+      ],
+      "routes": [
+        "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+      ],
+      "id": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "kind": "channel",
+      "name": "线上组合下单",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+      ],
+      "routePrefixes": [
+        "/carts"
+      ],
+      "routes": [
+        "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "route.read-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "route.read.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+        "6a2fe91f-5d04-55bb-9639-48addee84653",
+        "9842b2e5-eaba-5f34-b864-95d82149f293",
+        "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+        "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+        "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+      ],
+      "id": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "kind": "fulfillment",
+      "name": "采购订单",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+      ],
+      "routePrefixes": [
+        "/payment-confirmations",
+        "/payment-requests",
+        "/purchase-orders",
+        "/receipt-confirmations",
+        "/receipt-requests",
+        "/refund-confirmations",
+        "/refund-requests",
+        "/shipment-confirmations",
+        "/shipment-requests"
+      ],
+      "routes": [
+        "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
+        "route.confirm.3768b04f-29a2-5e02-bd05-c8297ccec28b",
+        "route.confirm.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+        "route.confirm.d39986b0-95c6-5834-807c-54ec6ef60ffd",
+        "route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "route.read-from-6a2fe91f-5d04-55bb-9639-48addee84653.3768b04f-29a2-5e02-bd05-c8297ccec28b",
+        "route.read-from-9842b2e5-eaba-5f34-b864-95d82149f293.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "route.read-from-9eb1434d-9d8d-5b54-8fb7-931fe424b16c.6a2fe91f-5d04-55bb-9639-48addee84653",
+        "route.read-from-9eb1434d-9d8d-5b54-8fb7-931fe424b16c.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "route.read-from-9eb1434d-9d8d-5b54-8fb7-931fe424b16c.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+        "route.read-from-c9ffb4af-49c8-5844-9ab2-7b73994fd8af.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+        "route.read-from-e8b2ae2b-b0e5-5efa-8267-de912f8c796c-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
+        "route.read-from-e8b2ae2b-b0e5-5efa-8267-de912f8c796c.d39986b0-95c6-5834-807c-54ec6ef60ffd",
+        "route.read.3768b04f-29a2-5e02-bd05-c8297ccec28b",
+        "route.read.6a2fe91f-5d04-55bb-9639-48addee84653",
+        "route.read.9842b2e5-eaba-5f34-b864-95d82149f293",
+        "route.read.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "route.read.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+        "route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "route.read.d39986b0-95c6-5834-807c-54ec6ef60ffd",
+        "route.read.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+        "route.read.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+        "route.request.6a2fe91f-5d04-55bb-9639-48addee84653",
+        "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "route.request.e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "129be43c-84c6-58d5-8472-bec9a0383c60",
+        "3b63de4b-407e-58f0-9fa3-2e898837437c",
+        "bc73858b-3167-5fbc-ac3b-826934247dd2",
+        "caed3679-0cee-53a5-a97b-08410f5abe32"
+      ],
+      "id": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "kind": "channel",
+      "name": "企业采购协商",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "129be43c-84c6-58d5-8472-bec9a0383c60"
+      ],
+      "routePrefixes": [
+        "/counter-inquiries",
+        "/final-quotations",
+        "/initial-quotations",
+        "/inquiries"
+      ],
+      "routes": [
+        "route.list.3b63de4b-407e-58f0-9fa3-2e898837437c",
+        "route.list.bc73858b-3167-5fbc-ac3b-826934247dd2",
+        "route.list.caed3679-0cee-53a5-a97b-08410f5abe32",
+        "route.open.129be43c-84c6-58d5-8472-bec9a0383c60",
+        "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c",
+        "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
+        "route.propose.caed3679-0cee-53a5-a97b-08410f5abe32",
+        "route.read-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+        "route.read.129be43c-84c6-58d5-8472-bec9a0383c60",
+        "route.read.3b63de4b-407e-58f0-9fa3-2e898837437c",
+        "route.read.bc73858b-3167-5fbc-ac3b-826934247dd2",
+        "route.read.caed3679-0cee-53a5-a97b-08410f5abe32",
+        "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+      ],
+      "supplies": []
+    }
+  ],
+  "limitations": [
+    "派生属性 proposal.cart.expired_at、request.refund.expired_at、request.payment.expired_at、request.receipt.expired_at、request.shipment.expired_at、proposal.final-quotation.expired_at、proposal.initial-quotation.expired_at、rfp.counter-inquiry.expired_at、rfp.inquiry.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [
+    {
+      "from": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "id": "link.signs.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "kind": "signs",
+      "label": "签约采购订单合同",
+      "mode": "sync",
+      "to": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "viaRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    },
+    {
+      "from": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "id": "link.signs.44964faf-c639-59ad-aab2-ce8728a5f56f.10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "kind": "signs",
+      "label": "签约采购订单合同",
+      "mode": "sync",
+      "to": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "viaRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c"
+    },
+    {
+      "from": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "id": "link.subject.10fbc096-7fb0-5f67-8234-98460e7b119a.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "kind": "subject",
+      "label": "关联商品规格",
+      "mode": "reference",
+      "to": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "viaRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2"
+    },
+    {
+      "from": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "id": "link.subject.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "kind": "subject",
+      "label": "关联商品规格",
+      "mode": "reference",
+      "to": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "viaRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2"
+    },
+    {
+      "from": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "id": "link.subject.44964faf-c639-59ad-aab2-ce8728a5f56f.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "kind": "subject",
+      "label": "关联商品规格",
+      "mode": "reference",
+      "to": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "viaRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2"
+    }
+  ],
+  "modelId": "multi-channel-retail",
+  "modelName": "多渠道零售",
+  "modelVersion": "1.0.0",
+  "schemaVersion": "15.0",
+  "variationPoints": [
+    {
+      "asyncSeamIds": [
+        "seam.pre_contract.3b63de4b-407e-58f0-9fa3-2e898837437c"
+      ],
+      "consumerContextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "id": "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "3e5ac374-d9a7-5377-9bac-4b31c1774b9e"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e"
+    },
+    {
+      "asyncSeamIds": [
+        "seam.pre_contract.854e7e15-5c7a-541d-843d-4cb5d68a42ab"
+      ],
+      "consumerContextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "id": "vp.channel.44964faf-c639-59ad-aab2-ce8728a5f56f.10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "44964faf-c639-59ad-aab2-ce8728a5f56f"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "44964faf-c639-59ad-aab2-ce8728a5f56f"
+    }
+  ]
+}

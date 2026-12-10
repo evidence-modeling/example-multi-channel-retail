@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "3.0",
+  "cases": [
+    {
+      "id": "pre-request-missing-target",
+      "symptom": "Missing ev:... target / Unbound URI variable",
+      "cause": "An earlier response omitted a link, returned an ID inconsistent with Location/self, or earlier prefix steps were skipped.",
+      "fix": "Emit applicable hypermedia from the slice file, check response identity and URI bindings, and run the full prefixCommand."
+    },
+    {
+      "id": "auth-after-validation",
+      "symptom": "Expected 403 role.forbidden got 422",
+      "cause": "Body validation ran before role authorization.",
+      "fix": "Follow contract.pipelineOrder: authorize the caller role before schema validation."
+    },
+    {
+      "id": "forbidden-field-accepted",
+      "symptom": "Expected 422 input.forbiddenField got 201",
+      "cause": "Server-owned fields were ignored or additionalProperties: false was not enforced.",
+      "fix": "Reject runtime.forbiddenFields with HTTP 422, code input.forbiddenField and error INVALID_INPUT."
+    },
+    {
+      "id": "cross-flow-state-conflict",
+      "symptom": "Unexpected 409 state.conflict across separate flows",
+      "cause": "Persistence leaked across flows sharing seeds or singleton slots.",
+      "fix": "Reset or isolate the test ledger and reload fixtures before each independent flow."
+    },
+    {
+      "id": "unsafe-get-cache",
+      "symptom": "Cache-Control header violation on GET, missing Vary field or missing ETag",
+      "cause": "The response does not follow the GET operation’s OpenAPI headers and may be reused in the wrong caller or representation context.",
+      "fix": "Send the Cache-Control policy and Vary fields declared on the GET operation. Where supported, return ETag and honor If-None-Match after authorization."
+    },
+    {
+      "id": "zero-requests-executed",
+      "symptom": "Bruno reports 0 requests executed",
+      "cause": "A tier was run without -r, or the command ran outside the Bruno collection root.",
+      "fix": "Run the exact command from .evidence/acceptance/index/manifest.json or the affected slice card."
+    }
+  ]
+}

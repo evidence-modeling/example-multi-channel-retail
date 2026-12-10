@@ -1,0 +1,40 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "id": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+  "key": "request.payment",
+  "name": "Payment Request",
+  "label": "支付货款请求",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.payment-deadline"
+    }
+  ],
+  "responsibleRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+  "fulfillmentAction": "支付订单货款"
+}

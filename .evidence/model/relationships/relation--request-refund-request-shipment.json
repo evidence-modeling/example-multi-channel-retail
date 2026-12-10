@@ -1,0 +1,17 @@
+{
+  "type": "relationship",
+  "kind": "references",
+  "id": "relation.request.refund-request.shipment",
+  "sourceRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+  "targetRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+  "label": "发货逾期触发退款",
+  "sourceCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  },
+  "flowKind": "breach_compensation"
+}

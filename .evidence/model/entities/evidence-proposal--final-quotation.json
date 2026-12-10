@@ -1,0 +1,46 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "proposal",
+  "id": "caed3679-0cee-53a5-a97b-08410f5abe32",
+  "key": "proposal.final-quotation",
+  "name": "Final Quotation",
+  "label": "终版报价",
+  "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.proposal.final-quotation-deadline"
+    },
+    {
+      "name": "unit_price_minor",
+      "label": "成交单价（分）",
+      "meaning": "成交单价（分）",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "responsibleRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+}

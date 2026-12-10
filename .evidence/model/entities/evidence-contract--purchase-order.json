@@ -1,0 +1,80 @@
+{
+  "type": "entity",
+  "category": "evidence",
+  "kind": "contract",
+  "id": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+  "key": "contract.purchase-order",
+  "name": "Purchase Order",
+  "label": "采购订单合同",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签署时间",
+      "meaning": "签署时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "sku",
+      "label": "成交商品",
+      "meaning": "成交商品",
+      "valueType": "id",
+      "required": false,
+      "source": {
+        "kind": "preceding-evidence",
+        "entityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+        "attribute": "sku"
+      }
+    },
+    {
+      "name": "unit_price_minor",
+      "label": "成交单价（分）",
+      "meaning": "成交单价（分）",
+      "valueType": "int",
+      "required": false,
+      "source": {
+        "kind": "preceding-evidence",
+        "entityRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+        "attribute": "unit_price_minor"
+      }
+    },
+    {
+      "name": "selected_skus",
+      "label": "选购商品",
+      "meaning": "选购商品",
+      "valueType": "list",
+      "required": false,
+      "source": {
+        "kind": "preceding-evidence",
+        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "attribute": "selected_skus"
+      }
+    },
+    {
+      "name": "basket_total_minor",
+      "label": "组合成交额（分）",
+      "meaning": "组合成交额（分）",
+      "valueType": "int",
+      "required": false,
+      "source": {
+        "kind": "preceding-evidence",
+        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+        "attribute": "basket_total_minor"
+      }
+    }
+  ],
+  "roleRefs": [
+    "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+    "59a508ab-7eb2-532e-996f-6de929a06d52"
+  ]
+}

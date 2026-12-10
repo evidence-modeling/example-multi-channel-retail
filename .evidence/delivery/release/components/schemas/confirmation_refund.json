@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/refund-confirmations/{refundConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-04-05T09:00:00Z",
+      "id": "story-6f-76-65-72-64-75-65-2d-72-65-66-75-6e-64-23-72-65-66-75-6e-64-65-64"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "_links"
+  ],
+  "type": "object"
+}

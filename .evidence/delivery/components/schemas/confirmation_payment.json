@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/payment-confirmations/{paymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-04-03T09:00:00Z",
+      "id": "story-63-61-72-74-2d-63-68-65-63-6b-6f-75-74-23-70-61-69-64"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/payment-confirmations/{paymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-04-03T09:00:00Z",
+      "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-70-61-69-64"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "_links"
+  ],
+  "type": "object"
+}

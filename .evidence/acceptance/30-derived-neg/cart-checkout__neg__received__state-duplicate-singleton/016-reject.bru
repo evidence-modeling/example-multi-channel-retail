@@ -1,0 +1,33 @@
+meta {
+  name: cart-checkout__neg__received__state-duplicate-singleton#reject
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/purchase-orders/{{capture_71_3_1}}/receipt/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

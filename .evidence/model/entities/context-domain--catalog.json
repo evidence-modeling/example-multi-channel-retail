@@ -1,0 +1,15 @@
+{
+  "type": "entity",
+  "category": "context",
+  "kind": "domain",
+  "id": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "key": "context.catalog",
+  "name": "Catalog",
+  "label": "商品目录",
+  "rootRefs": [
+    "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+    "ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+    "ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+    "4494c478-17ed-5c08-b151-f6f22dd9cb94"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "登记编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "name": {
+      "description": "登记名称",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "_links"
+  ],
+  "type": "object"
+}

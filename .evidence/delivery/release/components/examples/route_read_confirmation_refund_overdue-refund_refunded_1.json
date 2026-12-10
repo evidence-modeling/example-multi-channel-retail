@@ -1,0 +1,20 @@
+{
+  "summary": "overdue-refund#refunded",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/refund-confirmations/{refundConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-04-05T09:00:00Z",
+    "id": "story-6f-76-65-72-64-75-65-2d-72-65-66-75-6e-64-23-72-65-66-75-6e-64-65-64"
+  }
+}

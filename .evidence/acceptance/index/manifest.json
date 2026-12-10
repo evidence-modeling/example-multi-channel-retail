@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "3.0",
+  "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
+    "rulesDir": ".evidence/model/rules",
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
+  },
+  "model": {
+    "id": "multi-channel-retail",
+    "name": "多渠道零售",
+    "version": "1.0.0",
+    "digest": "sha256:4d0c7907c6f2e29e1ec09dd08233c672e95fc01abd8ad3b41f268562bcd07428",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "kind": "domain",
+      "name": "商品目录",
+      "routeCount": 8
+    },
+    {
+      "id": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "kind": "channel",
+      "name": "线上组合下单",
+      "routeCount": 4
+    },
+    {
+      "id": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "kind": "fulfillment",
+      "name": "采购订单",
+      "routeCount": 25
+    },
+    {
+      "id": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "kind": "channel",
+      "name": "企业采购协商",
+      "routeCount": 13
+    }
+  ],
+  "tierCounts": {
+    "smoke": 1,
+    "happy": 2,
+    "rule_counterexample": 0,
+    "derived_negative": 78
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "scheme": "header",
+      "auth": [
+        "x-evidence-role",
+        "x-evidence-actor"
+      ],
+      "asOf": "x-evidence-asof"
+    },
+    "nativeOnlyChecks": [
+      "idempotency.replay",
+      "idempotency.conflict",
+      "cache.conditional_get",
+      "concurrency.singleton_race"
+    ],
+    "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "pipelineOrder": [
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": [
+          401,
+          403
+        ],
+        "code": "role.forbidden",
+        "error": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
+    ],
+    "hypermedia": {
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
+  },
+  "domainResources": {
+    "contexts": [
+      {
+        "id": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+        "name": "商品目录",
+        "rootRefs": [
+          "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+          "ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+          "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+          "ff79329a-d50e-52c1-8dc2-8dbddafd9443"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "routeId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/brands.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/business-buyers.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/consumers.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/skus.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/brands--brandId.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/business-buyers--buyerId.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/consumers--consumerId.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      },
+      {
+        "routeId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "refs": {
+          "operation": ".evidence/delivery/release/paths/skus--skuId.json#/get"
+        },
+        "allowedRoles": [],
+        "outgoingLinks": [
+          "self"
+        ]
+      }
+    ],
+    "seeds": [
+      {
+        "ref": "cart-checkout#tea",
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "path": "/skus/tea",
+        "dependsOn": [],
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        },
+        "instanceId": "tea",
+        "flowIds": [
+          "cart-checkout"
+        ]
+      },
+      {
+        "ref": "cart-checkout#cup",
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "path": "/skus/cup",
+        "dependsOn": [],
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        },
+        "instanceId": "cup",
+        "flowIds": [
+          "cart-checkout"
+        ]
+      },
+      {
+        "ref": "wholesale-order#tea",
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "path": "/skus/tea",
+        "dependsOn": [],
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        },
+        "instanceId": "tea",
+        "flowIds": [
+          "wholesale-order",
+          "overdue-refund"
+        ]
+      }
+    ]
+  },
+  "slices": [
+    {
+      "sliceKey": "branch-relation.request.refund-request.shipmentRequestRefund",
+      "routeId": "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:663a0c2c32013e8370ce6648827f36f818222a714345dc0fbd66df48a3bfdfda",
+      "file": ".evidence/acceptance/index/slices/branch-relation.request.refund-request.shipmentRequestRefund.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationPayment",
+      "routeId": "route.confirm.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/payment/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:5b8ab1ed71a1cf012a53c43b07ce8d3508c0335e7c0a367236840c8be3a26106",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationReceipt",
+      "routeId": "route.confirm.3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/receipt/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestReceipt"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8ca8913d2d137195a6430871ae8b951d34943075844b7bfc2a60aeca1f4e5462",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationReceipt.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationRefund",
+      "routeId": "route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "method": "POST",
+      "path": "/refund-requests/{refundRequestId}/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "branch-relation.request.refund-request.shipmentRequestRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9509ead8ea309f489ec85e2148e2565c5b0116d65cf0c59a766a9e1c86d55272",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationShipment",
+      "routeId": "route.confirm.d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/shipment/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:191959697f8fc10e7bc9d03e7be0ac30f577ecf5ab416659df049dbd7f7b884e",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
+    },
+    {
+      "sliceKey": "openRfpCounterInquiry",
+      "routeId": "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "method": "POST",
+      "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalInitialQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:867b78d667b249f5f379d359946f8c88237433f249ff987eb52dc0d192f6931d",
+      "file": ".evidence/acceptance/index/slices/openRfpCounterInquiry.json"
+    },
+    {
+      "sliceKey": "openRfpInquiry",
+      "routeId": "route.open.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "method": "POST",
+      "path": "/inquiries",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:2c40641a8fc1b26b6a269262808df74de9b9a21e3efcded35aaab497956abc68",
+      "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
+    },
+    {
+      "sliceKey": "proposeProposalCart",
+      "routeId": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "method": "POST",
+      "path": "/carts",
+      "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:a643c49058b043e1cc8304843b0db54bf078c52307fd29cb01a69635dac0a1a3",
+      "file": ".evidence/acceptance/index/slices/proposeProposalCart.json"
+    },
+    {
+      "sliceKey": "proposeProposalFinalQuotation",
+      "routeId": "route.propose.caed3679-0cee-53a5-a97b-08410f5abe32",
+      "method": "POST",
+      "path": "/counter-inquiries/{inquiryId}/final-quotations",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpCounterInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a0d4b768d5db123e54ef88d7f263de25d14fb524143ec73cf70588a02098f160",
+      "file": ".evidence/acceptance/index/slices/proposeProposalFinalQuotation.json"
+    },
+    {
+      "sliceKey": "proposeProposalInitialQuotation",
+      "routeId": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "method": "POST",
+      "path": "/inquiries/{inquiryId}/initial-quotations",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b62cff04377722b7a12672c40d585dc9cb47eb2ba9c7cf4f73bb9214fe25144b",
+      "file": ".evidence/acceptance/index/slices/proposeProposalInitialQuotation.json"
+    },
+    {
+      "sliceKey": "requestRequestPayment",
+      "routeId": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/payment",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "smoke",
+      "dependsOn": [
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a23aab8da82b3e9fd8a034ebdfa4f33bd12be8388d9d2fb88b0bcadfa7757f4b",
+      "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
+    },
+    {
+      "sliceKey": "requestRequestReceipt",
+      "routeId": "route.request.6a2fe91f-5d04-55bb-9639-48addee84653",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/receipt",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationShipment",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e0c4edf768773976ee4cb8e957af41fac8a90d6abfb88f5a04d906b06ae3b2dc",
+      "file": ".evidence/acceptance/index/slices/requestRequestReceipt.json"
+    },
+    {
+      "sliceKey": "requestRequestShipment",
+      "routeId": "route.request.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "method": "POST",
+      "path": "/purchase-orders/{contractId}/shipment",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationPayment",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f4789ba8a1b78b88c5148e954709e1219e3b8b3652f2e8e849770023b5fc0b71",
+      "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.cartContractPurchaseOrder",
+      "routeId": "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "method": "POST",
+      "path": "/carts/{cartId}/purchase-orders",
+      "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "tier": "smoke",
+      "dependsOn": [
+        "proposeProposalCart"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6fee8d21cd9ea869f164b39bb0109879b958d49ca7ecc6d7130e6674cba938b1",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.cartContractPurchaseOrder.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.final-quotationContractPurchaseOrder",
+      "routeId": "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "method": "POST",
+      "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalFinalQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f0ee4364d3b9262533cda72879c7260c2b28ca68775b0c185edf61fbbf64fede",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.final-quotationContractPurchaseOrder.json"
+    }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "ruleCounterexamples": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 proposal.cart.expired_at、request.refund.expired_at、request.payment.expired_at、request.receipt.expired_at、request.shipment.expired_at、proposal.final-quotation.expired_at、proposal.initial-quotation.expired_at、rfp.counter-inquiry.expired_at、rfp.inquiry.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}

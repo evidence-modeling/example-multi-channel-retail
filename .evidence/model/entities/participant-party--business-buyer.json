@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "category": "participant",
+  "kind": "party",
+  "id": "ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+  "key": "party.business-buyer",
+  "name": "Business Buyer",
+  "label": "企业买家",
+  "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "登记编号",
+      "meaning": "登记编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "name",
+      "label": "登记名称",
+      "meaning": "登记名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

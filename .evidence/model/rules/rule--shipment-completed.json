@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.shipment-completed",
+  "kind": "completion",
+  "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "label": "发货已在约定窗口内完成",
+  "description": "发货已在约定窗口内完成",
+  "expression": "result.confirmed_at <= request.expired_at",
+  "bindings": {
+    "result": {
+      "ref": "d39986b0-95c6-5834-807c-54ec6ef60ffd"
+    },
+    "request": {
+      "ref": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+    }
+  },
+  "resultType": "bool",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+    "requestRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c"
+  }
+}

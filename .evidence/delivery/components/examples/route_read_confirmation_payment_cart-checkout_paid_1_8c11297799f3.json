@@ -1,0 +1,35 @@
+{
+  "summary": "cart-checkout#paid",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/purchase-orders/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/payment-requests/{paymentRequestId}",
+          "name": "request.payment",
+          "templated": true
+        }
+      ],
+      "ev:request-shipment": {
+        "href": "/purchase-orders/{contractId}/shipment",
+        "templated": true
+      },
+      "self": {
+        "href": "/payment-confirmations/{paymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-04-03T09:00:00Z",
+    "id": "story-63-61-72-74-2d-63-68-65-63-6b-6f-75-74-23-70-61-69-64"
+  }
+}

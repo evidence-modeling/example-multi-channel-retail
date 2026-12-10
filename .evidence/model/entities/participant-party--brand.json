@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "category": "participant",
+  "kind": "party",
+  "id": "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+  "key": "party.brand",
+  "name": "Brand Merchant",
+  "label": "品牌商家",
+  "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "登记编号",
+      "meaning": "登记编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "name",
+      "label": "登记名称",
+      "meaning": "登记名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

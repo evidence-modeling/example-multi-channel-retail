@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "category": "context",
+  "kind": "pre_contract",
+  "id": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "key": "context.wholesale",
+  "name": "Wholesale Negotiation",
+  "label": "企业采购协商",
+  "rootRefs": ["129be43c-84c6-58d5-8472-bec9a0383c60"]
+}
