@@ -1,0 +1,54 @@
+{
+  "type": "story",
+  "id": "cart-checkout-online",
+  "title": "消费者选购两件商品并签约：线上组合下单",
+  "primaryContextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+  "kind": "primary",
+  "fixtures": [
+    {
+      "id": "tea",
+      "workObjectRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "values": {
+        "id": "tea",
+        "name": "绿茶",
+        "price_minor": 1200
+      }
+    },
+    {
+      "id": "cup",
+      "workObjectRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "values": {
+        "id": "cup",
+        "name": "茶杯",
+        "price_minor": 800
+      }
+    }
+  ],
+  "steps": [
+    {
+      "sequence": 1,
+      "id": "cart",
+      "actorRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
+      "activity": "核定组合价",
+      "workObjectRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "basedOn": [
+        "tea",
+        "cup"
+      ],
+      "values": {
+        "sku_ids": [
+          "tea",
+          "cup"
+        ],
+        "selected_skus": [
+          "tea",
+          "cup"
+        ],
+        "basket_total_minor": 1800,
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    }
+  ]
+}

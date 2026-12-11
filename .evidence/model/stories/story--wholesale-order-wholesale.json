@@ -1,0 +1,86 @@
+{
+  "type": "story",
+  "id": "wholesale-order-wholesale",
+  "title": "企业买家经过两轮还价后签约：企业采购协商",
+  "primaryContextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "kind": "primary",
+  "fixtures": [
+    {
+      "id": "tea",
+      "workObjectRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "values": {
+        "id": "tea",
+        "name": "绿茶",
+        "price_minor": 1200
+      }
+    }
+  ],
+  "steps": [
+    {
+      "sequence": 1,
+      "id": "inquire",
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "activity": "询问批量采购条件",
+      "workObjectRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "basedOn": [
+        "tea"
+      ],
+      "values": {
+        "sku_id": "tea",
+        "sku": "tea",
+        "quantity": 50,
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 2,
+      "id": "initial",
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "activity": "提交首轮报价",
+      "workObjectRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "basedOn": [
+        "inquire"
+      ],
+      "values": {
+        "unit_price_minor": 1100,
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 3,
+      "id": "counter",
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "activity": "提出还价",
+      "workObjectRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "basedOn": [
+        "initial"
+      ],
+      "values": {
+        "unit_price_minor": 900,
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    },
+    {
+      "sequence": 4,
+      "id": "final",
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "activity": "确认成交报价",
+      "workObjectRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "basedOn": [
+        "counter"
+      ],
+      "values": {
+        "unit_price_minor": 950,
+        "started_at": "2026-04-03T09:00:00Z",
+        "expired_at": "2026-04-04T09:00:00Z"
+      },
+      "asOf": "2026-04-03T09:00:00Z"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 meta {
-  name: wholesale-order#final#discover
+  name: wholesale-order-wholesale#final#discover
   type: http
   seq: 6
 }
@@ -19,8 +19,8 @@ headers {
 }
 
 vars:post-response {
-  address_50_6: req.getUrl()
-  address_50_6_1: res.body?._links?.["ev:propose-final-quotation"]
+  address_52_6: req.getUrl()
+  address_52_6_1: res.body?._links?.["ev:propose-final-quotation"]
 }
 
 assert {
@@ -28,19 +28,19 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_50_5_1");
+  const value = bru.getVar("address_52_5_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"inquiryId":"capture_50_5_1"};
+    const parameters = {"inquiryId":"capture_52_5_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_50_5");
+  const base = bru.getVar("address_52_5");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

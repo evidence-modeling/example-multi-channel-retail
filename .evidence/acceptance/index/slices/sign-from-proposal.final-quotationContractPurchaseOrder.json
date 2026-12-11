@@ -8,10 +8,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "wholesale-order",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 9,
     "stepRef": "wholesale-order#sign",
-    "bruFile": "10-happy-path/flow-001/009-sign.bru",
+    "bruFile": "10-happy-path/flow-002/009-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -131,19 +131,19 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-inquire.bru",
-      "10-happy-path/flow-001/002-discover.bru",
-      "10-happy-path/flow-001/003-initial.bru",
-      "10-happy-path/flow-001/004-discover.bru",
-      "10-happy-path/flow-001/005-counter.bru",
-      "10-happy-path/flow-001/006-discover.bru",
-      "10-happy-path/flow-001/007-final.bru",
-      "10-happy-path/flow-001/008-discover.bru",
-      "10-happy-path/flow-001/009-sign.bru"
+      "10-happy-path/flow-002/001-inquire.bru",
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-initial.bru",
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-counter.bru",
+      "10-happy-path/flow-002/006-discover.bru",
+      "10-happy-path/flow-002/007-final.bru",
+      "10-happy-path/flow-002/008-discover.bru",
+      "10-happy-path/flow-002/009-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-initial.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-counter.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-final.bru 10-happy-path/flow-001/008-discover.bru 10-happy-path/flow-001/009-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-inquire.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-initial.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-counter.bru 10-happy-path/flow-002/006-discover.bru 10-happy-path/flow-002/007-final.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "wholesale-order__neg__sign__auth-forbidden-role",

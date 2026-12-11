@@ -1,5 +1,5 @@
 meta {
-  name: wholesale-order#inquire
+  name: wholesale-order-wholesale#inquire
   type: http
   seq: 1
 }
@@ -27,10 +27,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_46_1_1: res.body?.id
-  address_46_1: req.getUrl()
-  address_46_1_1: res.getHeader("location")
-  identity_46_1: res.body?.id
+  capture_48_1_1: res.body?.id
+  address_48_1: req.getUrl()
+  address_48_1_1: res.getHeader("location")
+  identity_48_1: res.body?.id
 }
 
 assert {

@@ -5,10 +5,10 @@
   "dependsOn": [],
   "dependsOnDomainSeeds": true,
   "introducedIn": {
-    "flowId": "cart-checkout",
+    "flowId": "cart-checkout-online",
     "flowFolder": "00-smoke/flow-001",
     "stepSeq": 1,
-    "stepRef": "cart-checkout#cart",
+    "stepRef": "cart-checkout-online#cart",
     "bruFile": "00-smoke/flow-001/001-cart.bru",
     "expectedStatus": 201,
     "asyncPoll": null
@@ -172,48 +172,48 @@
     "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-cart.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "cart-checkout__neg__cart__auth-forbidden-role",
-        "folder": "30-derived-neg/cart-checkout__neg__cart__auth-forbidden-role",
+        "id": "cart-checkout-online__neg__cart__auth-forbidden-role",
+        "folder": "30-derived-neg/cart-checkout-online__neg__cart__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "2d4845b0-fda5-59af-8691-7f710791e112",
-        "sourceFlowId": "cart-checkout",
-        "sourceStepRef": "cart-checkout#cart",
+        "sourceFlowId": "cart-checkout-online",
+        "sourceStepRef": "cart-checkout-online#cart",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__cart__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__neg__cart__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "cart-checkout__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated",
-        "folder": "30-derived-neg/cart-checkout__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated",
+        "id": "cart-checkout-online__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated",
+        "folder": "30-derived-neg/cart-checkout-online__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-        "sourceFlowId": "cart-checkout",
-        "sourceStepRef": "cart-checkout#cart",
+        "sourceFlowId": "cart-checkout-online",
+        "sourceStepRef": "cart-checkout-online#cart",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "cart-checkout__neg__cart__input-missing-required-sku_ids",
-        "folder": "30-derived-neg/cart-checkout__neg__cart__input-missing-required-sku_ids",
+        "id": "cart-checkout-online__neg__cart__input-missing-required-sku_ids",
+        "folder": "30-derived-neg/cart-checkout-online__neg__cart__input-missing-required-sku_ids",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "sku_ids",
-        "sourceFlowId": "cart-checkout",
-        "sourceStepRef": "cart-checkout#cart",
+        "sourceFlowId": "cart-checkout-online",
+        "sourceStepRef": "cart-checkout-online#cart",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__cart__input-missing-required-sku_ids --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__neg__cart__input-missing-required-sku_ids --env test --bail)"
       },
       {
-        "id": "cart-checkout__neg__cart__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/cart-checkout__neg__cart__input-forbidden-field-expired_at",
+        "id": "cart-checkout-online__neg__cart__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/cart-checkout-online__neg__cart__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "cart-checkout",
-        "sourceStepRef": "cart-checkout#cart",
+        "sourceFlowId": "cart-checkout-online",
+        "sourceStepRef": "cart-checkout-online#cart",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__cart__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__neg__cart__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

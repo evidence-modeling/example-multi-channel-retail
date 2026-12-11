@@ -16,7 +16,7 @@
     "id": "multi-channel-retail",
     "name": "多渠道零售",
     "version": "1.0.0",
-    "digest": "sha256:4d0c7907c6f2e29e1ec09dd08233c672e95fc01abd8ad3b41f268562bcd07428",
+    "digest": "sha256:b3d0dc493918db914085b1cff2f22c986c6cbf44709814218ccdb6ed85f98c71",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -50,8 +50,8 @@
     }
   ],
   "tierCounts": {
-    "smoke": 1,
-    "happy": 2,
+    "smoke": 2,
+    "happy": 3,
     "rule_counterexample": 0,
     "derived_negative": 78
   },
@@ -263,7 +263,7 @@
     ],
     "seeds": [
       {
-        "ref": "cart-checkout#tea",
+        "ref": "cart-checkout-online#tea",
         "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
         "path": "/skus/tea",
         "dependsOn": [],
@@ -274,11 +274,12 @@
         },
         "instanceId": "tea",
         "flowIds": [
+          "cart-checkout-online",
           "cart-checkout"
         ]
       },
       {
-        "ref": "cart-checkout#cup",
+        "ref": "cart-checkout-online#cup",
         "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
         "path": "/skus/cup",
         "dependsOn": [],
@@ -289,11 +290,12 @@
         },
         "instanceId": "cup",
         "flowIds": [
+          "cart-checkout-online",
           "cart-checkout"
         ]
       },
       {
-        "ref": "wholesale-order#tea",
+        "ref": "wholesale-order-wholesale#tea",
         "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
         "path": "/skus/tea",
         "dependsOn": [],
@@ -304,6 +306,7 @@
         },
         "instanceId": "tea",
         "flowIds": [
+          "wholesale-order-wholesale",
           "wholesale-order",
           "overdue-refund"
         ]
@@ -322,7 +325,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:663a0c2c32013e8370ce6648827f36f818222a714345dc0fbd66df48a3bfdfda",
+      "digest": "sha256:26bca9c76c7fd1d57ee678a283a106a40b013aabf5a2f6c853d5f8f1607e13cd",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.refund-request.shipmentRequestRefund.json"
     },
     {
@@ -331,12 +334,12 @@
       "method": "POST",
       "path": "/purchase-orders/{contractId}/payment/confirmation",
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5b8ab1ed71a1cf012a53c43b07ce8d3508c0335e7c0a367236840c8be3a26106",
+      "digest": "sha256:2d11dbc9a05e4eaa1b55ba2f63f5dff281253178ca5b9c9aef6982dab6c1bb26",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -345,12 +348,12 @@
       "method": "POST",
       "path": "/purchase-orders/{contractId}/receipt/confirmation",
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestReceipt"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8ca8913d2d137195a6430871ae8b951d34943075844b7bfc2a60aeca1f4e5462",
+      "digest": "sha256:2a549e51c5c45b0d849d1da76c3b172c85fb16fc0863aee308143de37f9cc7e0",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationReceipt.json"
     },
     {
@@ -364,7 +367,7 @@
         "branch-relation.request.refund-request.shipmentRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9509ead8ea309f489ec85e2148e2565c5b0116d65cf0c59a766a9e1c86d55272",
+      "digest": "sha256:0405f1bb7593604681ede3efec305e939964ca63995a8cc1981ddc808f405ac4",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -373,12 +376,12 @@
       "method": "POST",
       "path": "/purchase-orders/{contractId}/shipment/confirmation",
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:191959697f8fc10e7bc9d03e7be0ac30f577ecf5ab416659df049dbd7f7b884e",
+      "digest": "sha256:d72040af202c588fb5e35c6667013cf9323a69b203a1d8c7c89842e5ef2a1e5c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
@@ -387,12 +390,12 @@
       "method": "POST",
       "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
-      "tier": "happy",
+      "tier": "smoke",
       "dependsOn": [
         "proposeProposalInitialQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:867b78d667b249f5f379d359946f8c88237433f249ff987eb52dc0d192f6931d",
+      "digest": "sha256:711d0314017e3e1996291dc37cb257fb95ceffe7ba5068d43c55f17f8f606caf",
       "file": ".evidence/acceptance/index/slices/openRfpCounterInquiry.json"
     },
     {
@@ -401,10 +404,10 @@
       "method": "POST",
       "path": "/inquiries",
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
-      "tier": "happy",
+      "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:2c40641a8fc1b26b6a269262808df74de9b9a21e3efcded35aaab497956abc68",
+      "digest": "sha256:2db01e1a717ab95ee7057c5105bdc6d5f42c338cb90d7e48403655cca09c8398",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -416,7 +419,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:a643c49058b043e1cc8304843b0db54bf078c52307fd29cb01a69635dac0a1a3",
+      "digest": "sha256:2a753ab5ceeaf0952fdd7fc29fbdabdebeb3fbe3d7ad712eb47e72c6f0aaa5f1",
       "file": ".evidence/acceptance/index/slices/proposeProposalCart.json"
     },
     {
@@ -425,12 +428,12 @@
       "method": "POST",
       "path": "/counter-inquiries/{inquiryId}/final-quotations",
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
-      "tier": "happy",
+      "tier": "smoke",
       "dependsOn": [
         "openRfpCounterInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a0d4b768d5db123e54ef88d7f263de25d14fb524143ec73cf70588a02098f160",
+      "digest": "sha256:3b719dc5faae8533684221621a038a53fa227bbb7e55652b410d629f4b88bb26",
       "file": ".evidence/acceptance/index/slices/proposeProposalFinalQuotation.json"
     },
     {
@@ -439,12 +442,12 @@
       "method": "POST",
       "path": "/inquiries/{inquiryId}/initial-quotations",
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
-      "tier": "happy",
+      "tier": "smoke",
       "dependsOn": [
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b62cff04377722b7a12672c40d585dc9cb47eb2ba9c7cf4f73bb9214fe25144b",
+      "digest": "sha256:78d50e15bf28e82597767e4577dbf9870ab2dbe48bc5e833b645fabfd2a2c524",
       "file": ".evidence/acceptance/index/slices/proposeProposalInitialQuotation.json"
     },
     {
@@ -453,12 +456,12 @@
       "method": "POST",
       "path": "/purchase-orders/{contractId}/payment",
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a23aab8da82b3e9fd8a034ebdfa4f33bd12be8388d9d2fb88b0bcadfa7757f4b",
+      "digest": "sha256:e900c2d68a20ea93a4a4212f23c67389e38b1774f0fc99e1f578220df9db49ee",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -467,13 +470,13 @@
       "method": "POST",
       "path": "/purchase-orders/{contractId}/receipt",
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationShipment",
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e0c4edf768773976ee4cb8e957af41fac8a90d6abfb88f5a04d906b06ae3b2dc",
+      "digest": "sha256:3b84bf9f34a8b98f932b0d9e3a2a7eddcc3a35b255a4da117a5037ba1c1147be",
       "file": ".evidence/acceptance/index/slices/requestRequestReceipt.json"
     },
     {
@@ -482,13 +485,13 @@
       "method": "POST",
       "path": "/purchase-orders/{contractId}/shipment",
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationPayment",
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f4789ba8a1b78b88c5148e954709e1219e3b8b3652f2e8e849770023b5fc0b71",
+      "digest": "sha256:ed8af4e954a53a80de41b5609744e3db25ba4edd585bc1bfa3ed9ad842621a72",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
@@ -497,12 +500,12 @@
       "method": "POST",
       "path": "/carts/{cartId}/purchase-orders",
       "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "proposeProposalCart"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6fee8d21cd9ea869f164b39bb0109879b958d49ca7ecc6d7130e6674cba938b1",
+      "digest": "sha256:755be76bf963d4136d3c5103b4a7b5b4cb1dd4a8d3e4c57167b40bd19bb928d3",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.cartContractPurchaseOrder.json"
     },
     {
@@ -516,7 +519,7 @@
         "proposeProposalFinalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f0ee4364d3b9262533cda72879c7260c2b28ca68775b0c185edf61fbbf64fede",
+      "digest": "sha256:9f2e14184df6cae3cdedefa2efd6a65c6c64b64861254a1184a20065570ea7f9",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.final-quotationContractPurchaseOrder.json"
     }
   ],

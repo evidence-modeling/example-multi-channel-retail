@@ -1,5 +1,5 @@
 meta {
-  name: overdue-refund#refund#discover
+  name: wholesale-order#sent#discover
   type: http
   seq: 16
 }
@@ -13,35 +13,35 @@ get {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
+  x-evidence-role: 59a508ab-7eb2-532e-996f-6de929a06d52
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-asof: {{asOf}}
 }
 
 vars:post-response {
-  address_3_16: req.getUrl()
-  address_3_16_1: res.body?._links?.["ev:compensate-refund"]
+  address_4_16: req.getUrl()
+  address_4_16_1: res.body?._links?.["ev:confirm-shipment"]
 }
 
 assert {
   res.status: eq 200
-  res.body?.requestState: eq "breached"
+  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
-  const value = bru.getVar("address_3_15_1");
+  const value = bru.getVar("address_4_15_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"shipmentRequestId":"capture_3_15_1"};
+    const parameters = {"shipmentRequestId":"capture_4_15_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_3_15");
+  const base = bru.getVar("address_4_15");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -76,12 +76,12 @@ tests {
     const value = res.body?._links?.["ev:contract"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:compensate-refund", function () {
-    const value = res.body?._links?.["ev:compensate-refund"];
+  test("HAL link ev:confirm-shipment", function () {
+    const value = res.body?._links?.["ev:confirm-shipment"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:confirm-shipment is absent", function () {
-    expect(res.body?._links?.["ev:confirm-shipment"]).to.equal(undefined);
+  test("HAL link ev:compensate-refund is absent", function () {
+    expect(res.body?._links?.["ev:compensate-refund"]).to.equal(undefined);
   });
 }
 

@@ -1,15 +1,15 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "openRfpInquiry",
-  "tier": "happy",
+  "tier": "smoke",
   "dependsOn": [],
   "dependsOnDomainSeeds": true,
   "introducedIn": {
-    "flowId": "wholesale-order",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowId": "wholesale-order-wholesale",
+    "flowFolder": "00-smoke/flow-002",
     "stepSeq": 1,
-    "stepRef": "wholesale-order#inquire",
-    "bruFile": "10-happy-path/flow-001/001-inquire.bru",
+    "stepRef": "wholesale-order-wholesale#inquire",
+    "bruFile": "00-smoke/flow-002/001-inquire.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -109,55 +109,55 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-inquire.bru"
+      "00-smoke/flow-002/001-inquire.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-inquire.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "wholesale-order__neg__inquire__auth-forbidden-role",
-        "folder": "30-derived-neg/wholesale-order__neg__inquire__auth-forbidden-role",
+        "id": "wholesale-order-wholesale__neg__inquire__auth-forbidden-role",
+        "folder": "30-derived-neg/wholesale-order-wholesale__neg__inquire__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
-        "sourceFlowId": "wholesale-order",
-        "sourceStepRef": "wholesale-order#inquire",
+        "sourceFlowId": "wholesale-order-wholesale",
+        "sourceStepRef": "wholesale-order-wholesale#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__inquire__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__neg__inquire__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "wholesale-order__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated",
-        "folder": "30-derived-neg/wholesale-order__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated",
+        "id": "wholesale-order-wholesale__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated",
+        "folder": "30-derived-neg/wholesale-order-wholesale__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.open.129be43c-84c6-58d5-8472-bec9a0383c60",
-        "sourceFlowId": "wholesale-order",
-        "sourceStepRef": "wholesale-order#inquire",
+        "sourceFlowId": "wholesale-order-wholesale",
+        "sourceStepRef": "wholesale-order-wholesale#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "wholesale-order__neg__inquire__input-missing-required-quantity",
-        "folder": "30-derived-neg/wholesale-order__neg__inquire__input-missing-required-quantity",
+        "id": "wholesale-order-wholesale__neg__inquire__input-missing-required-quantity",
+        "folder": "30-derived-neg/wholesale-order-wholesale__neg__inquire__input-missing-required-quantity",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "quantity",
-        "sourceFlowId": "wholesale-order",
-        "sourceStepRef": "wholesale-order#inquire",
+        "sourceFlowId": "wholesale-order-wholesale",
+        "sourceStepRef": "wholesale-order-wholesale#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__inquire__input-missing-required-quantity --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__neg__inquire__input-missing-required-quantity --env test --bail)"
       },
       {
-        "id": "wholesale-order__neg__inquire__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/wholesale-order__neg__inquire__input-forbidden-field-expired_at",
+        "id": "wholesale-order-wholesale__neg__inquire__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/wholesale-order-wholesale__neg__inquire__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "wholesale-order",
-        "sourceStepRef": "wholesale-order#inquire",
+        "sourceFlowId": "wholesale-order-wholesale",
+        "sourceStepRef": "wholesale-order-wholesale#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order__neg__inquire__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__neg__inquire__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

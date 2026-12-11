@@ -1,0 +1,35 @@
+meta {
+  name: wholesale-order-wholesale__neg__counter__auth-forbidden-role#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/initial-quotations/{{capture_21_3_1}}/counter-inquiries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "unit_price_minor": 900
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

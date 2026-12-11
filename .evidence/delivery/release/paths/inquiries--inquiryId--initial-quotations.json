@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_proposal_initial-quotation_wholesale-order_initial_1": {
-                "$ref": "../components/examples/route_list_proposal_initial-quotation_wholesale-order_initial_1_230d17285a6a.json"
+              "route_list_proposal_initial-quotation_wholesale-order-wholesale_initial_1": {
+                "$ref": "../components/examples/route_list_proposal_initial-quotation_wholesale-order-wholesale_initial_1_697acb400c6f.json"
               }
             },
             "schema": {
@@ -103,8 +103,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_propose_proposal_initial-quotation_wholesale-order_initial_1": {
-              "$ref": "../components/examples/route_propose_proposal_initial-quotation_wholesale-order_initial_1_4af6c401d6b9.json"
+            "route_propose_proposal_initial-quotation_wholesale-order-wholesale_initial_1": {
+              "$ref": "../components/examples/route_propose_proposal_initial-quotation_wholesale-order-wholesale_initial_1_2f38b0aca9e6.json"
             }
           },
           "schema": {
@@ -139,8 +139,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_propose_proposal_initial-quotation_wholesale-order_initial_1": {
-                "$ref": "../components/examples/route_propose_proposal_initial-quotation_wholesale-order_initial_1_01c76b59c0e6.json"
+              "route_propose_proposal_initial-quotation_wholesale-order-wholesale_initial_1": {
+                "$ref": "../components/examples/route_propose_proposal_initial-quotation_wholesale-order-wholesale_initial_1_92705568cd2c.json"
               }
             },
             "schema": {

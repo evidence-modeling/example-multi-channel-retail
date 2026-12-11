@@ -1,0 +1,40 @@
+meta {
+  name: wholesale-order-wholesale__http__inquire__route.open.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/inquiries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 50,
+    "sku": "tea",
+    "sku_id": "tea"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("HAL link ev:propose-initial-quotation is absent", function () {
+    expect(res.body?._links?.["ev:propose-initial-quotation"]).to.equal(undefined);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

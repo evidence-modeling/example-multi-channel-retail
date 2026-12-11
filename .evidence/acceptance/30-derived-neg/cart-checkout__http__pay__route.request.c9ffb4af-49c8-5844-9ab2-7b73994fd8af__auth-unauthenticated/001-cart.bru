@@ -1,5 +1,5 @@
 meta {
-  name: cart-checkout#cart
+  name: cart-checkout-online#cart
   type: http
   seq: 1
 }
@@ -28,10 +28,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_27_1_1: res.body?.id
-  address_27_1: req.getUrl()
-  address_27_1_1: res.getHeader("location")
-  identity_27_1: res.body?.id
+  capture_38_1_1: res.body?.id
+  address_38_1: req.getUrl()
+  address_38_1_1: res.getHeader("location")
+  identity_38_1: res.body?.id
 }
 
 assert {

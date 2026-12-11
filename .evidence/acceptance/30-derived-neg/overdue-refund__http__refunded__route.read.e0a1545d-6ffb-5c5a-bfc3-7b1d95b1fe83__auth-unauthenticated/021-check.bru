@@ -21,7 +21,7 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_80_20_1");
+  const value = bru.getVar("address_82_20_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
@@ -33,7 +33,7 @@ script:pre-request {
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_80_20");
+  const base = bru.getVar("address_82_20");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

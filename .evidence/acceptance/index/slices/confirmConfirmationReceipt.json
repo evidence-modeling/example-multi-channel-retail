@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationReceipt",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestReceipt"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "cart-checkout",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 15,
     "stepRef": "cart-checkout#received",
-    "bruFile": "00-smoke/flow-001/015-received.bru",
+    "bruFile": "10-happy-path/flow-001/015-received.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -104,25 +104,25 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-cart.bru",
-      "00-smoke/flow-001/002-discover.bru",
-      "00-smoke/flow-001/003-sign.bru",
-      "00-smoke/flow-001/004-discover.bru",
-      "00-smoke/flow-001/005-pay.bru",
-      "00-smoke/flow-001/006-discover.bru",
-      "00-smoke/flow-001/007-paid.bru",
-      "00-smoke/flow-001/008-pay.bru",
-      "00-smoke/flow-001/009-ship.bru",
-      "00-smoke/flow-001/010-discover.bru",
-      "00-smoke/flow-001/011-sent.bru",
-      "00-smoke/flow-001/012-ship.bru",
-      "00-smoke/flow-001/013-receive.bru",
-      "00-smoke/flow-001/014-discover.bru",
-      "00-smoke/flow-001/015-received.bru"
+      "10-happy-path/flow-001/001-cart.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-sign.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-pay.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-paid.bru",
+      "10-happy-path/flow-001/008-pay.bru",
+      "10-happy-path/flow-001/009-ship.bru",
+      "10-happy-path/flow-001/010-discover.bru",
+      "10-happy-path/flow-001/011-sent.bru",
+      "10-happy-path/flow-001/012-ship.bru",
+      "10-happy-path/flow-001/013-receive.bru",
+      "10-happy-path/flow-001/014-discover.bru",
+      "10-happy-path/flow-001/015-received.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-cart.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-sign.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-pay.bru 00-smoke/flow-001/006-discover.bru 00-smoke/flow-001/007-paid.bru 00-smoke/flow-001/008-pay.bru 00-smoke/flow-001/009-ship.bru 00-smoke/flow-001/010-discover.bru 00-smoke/flow-001/011-sent.bru 00-smoke/flow-001/012-ship.bru 00-smoke/flow-001/013-receive.bru 00-smoke/flow-001/014-discover.bru 00-smoke/flow-001/015-received.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-cart.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-sign.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-pay.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-paid.bru 10-happy-path/flow-001/008-pay.bru 10-happy-path/flow-001/009-ship.bru 10-happy-path/flow-001/010-discover.bru 10-happy-path/flow-001/011-sent.bru 10-happy-path/flow-001/012-ship.bru 10-happy-path/flow-001/013-receive.bru 10-happy-path/flow-001/014-discover.bru 10-happy-path/flow-001/015-received.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cart-checkout__neg__received__auth-forbidden-role",

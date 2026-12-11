@@ -1,0 +1,41 @@
+meta {
+  name: cart-checkout-online__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/carts
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "sku_ids": [
+      "tea",
+      "cup"
+    ]
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("HAL link ev:sign-purchase-order is absent", function () {
+    expect(res.body?._links?.["ev:sign-purchase-order"]).to.equal(undefined);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

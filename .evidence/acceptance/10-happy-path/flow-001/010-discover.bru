@@ -1,5 +1,5 @@
 meta {
-  name: wholesale-order#pay#discover
+  name: cart-checkout#sent#discover
   type: http
   seq: 10
 }
@@ -19,28 +19,29 @@ headers {
 }
 
 vars:post-response {
-  address_2_10: req.getUrl()
-  address_2_10_1: res.body?._links?.["ev:request-payment"]
+  address_3_10: req.getUrl()
+  address_3_10_1: res.body?._links?.["ev:confirm-shipment"]
 }
 
 assert {
   res.status: eq 200
+  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
-  const value = bru.getVar("address_2_9_1");
+  const value = bru.getVar("address_3_9_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"contractId":"capture_2_9_1"};
+    const parameters = {"shipmentRequestId":"capture_3_9_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_2_9");
+  const base = bru.getVar("address_3_9");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -71,23 +72,16 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:proposal", function () {
-    const value = res.body?._links?.["ev:proposal"];
+  test("HAL link ev:contract", function () {
+    const value = res.body?._links?.["ev:contract"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:subject", function () {
-    const value = res.body?._links?.["ev:subject"];
+  test("HAL link ev:confirm-shipment", function () {
+    const value = res.body?._links?.["ev:confirm-shipment"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-payment", function () {
-    const value = res.body?._links?.["ev:request-payment"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-receipt is absent", function () {
-    expect(res.body?._links?.["ev:request-receipt"]).to.equal(undefined);
-  });
-  test("HAL link ev:request-shipment is absent", function () {
-    expect(res.body?._links?.["ev:request-shipment"]).to.equal(undefined);
+  test("HAL link ev:compensate-refund is absent", function () {
+    expect(res.body?._links?.["ev:compensate-refund"]).to.equal(undefined);
   });
 }
 

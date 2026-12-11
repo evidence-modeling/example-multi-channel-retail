@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_proposal_initial-quotation_wholesale-order_initial_1": {
-                "$ref": "../components/examples/route_read_proposal_initial-quotation_wholesale-order_initial_1_ff56fd244bc1.json"
+              "route_read_proposal_initial-quotation_wholesale-order-wholesale_initial_1": {
+                "$ref": "../components/examples/route_read_proposal_initial-quotation_wholesale-order-wholesale_initial_1_805f9491bf98.json"
               }
             },
             "schema": {

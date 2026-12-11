@@ -1,5 +1,5 @@
 meta {
-  name: wholesale-order#counter
+  name: wholesale-order-wholesale#counter
   type: http
   seq: 5
 }
@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_77_5_1: res.body?.id
-  address_77_5: req.getUrl()
-  address_77_5_1: res.getHeader("location")
-  identity_77_5: res.body?.id
+  capture_79_5_1: res.body?.id
+  address_79_5: req.getUrl()
+  address_79_5_1: res.getHeader("location")
+  identity_79_5: res.body?.id
 }
 
 assert {
@@ -39,20 +39,20 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_77_4_1");
+  const value = bru.getVar("address_79_4_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:open-counter-inquiry target");
   if (templated) {
-    const parameters = {"initialQuotationId":"capture_77_3_1"};
+    const parameters = {"initialQuotationId":"capture_79_3_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_77_4");
+  const base = bru.getVar("address_79_4");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
