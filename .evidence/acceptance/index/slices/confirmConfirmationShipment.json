@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationShipment",
   "tier": "happy",
   "dependsOn": [

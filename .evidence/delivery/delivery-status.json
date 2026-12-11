@@ -72,10 +72,9 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:4d0c7907c6f2e29e1ec09dd08233c672e95fc01abd8ad3b41f268562bcd07428",
+  "modelDigest": "sha256:3c8f094a436ecf3af2b65d3577684e63d2b5ed25d0483b3eca4afd2e5acd7f28",
   "modelId": "multi-channel-retail",
   "releaseAuthorized": false,
-  "schemaVersion": 2,
   "sourceKey": "../model",
   "status": "synced"
 }

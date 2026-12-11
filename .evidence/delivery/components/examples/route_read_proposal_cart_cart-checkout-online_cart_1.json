@@ -1,0 +1,30 @@
+{
+  "summary": "cart-checkout-online#cart",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/carts/{cartId}",
+        "templated": true
+      }
+    },
+    "basket_total_minor": 1800,
+    "expired_at": "2026-04-04T09:00:00Z",
+    "id": "story-63-61-72-74-2d-63-68-65-63-6b-6f-75-74-2d-6f-6e-6c-69-6e-65-23-63-61-72-74",
+    "selected_skus": [
+      "tea",
+      "cup"
+    ],
+    "sku_ids": [
+      "tea",
+      "cup"
+    ],
+    "started_at": "2026-04-03T09:00:00Z"
+  }
+}

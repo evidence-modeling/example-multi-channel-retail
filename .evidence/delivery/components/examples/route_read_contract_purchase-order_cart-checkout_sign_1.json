@@ -14,7 +14,12 @@
         "templated": true
       }
     },
+    "basket_total_minor": 1800,
     "id": "story-63-61-72-74-2d-63-68-65-63-6b-6f-75-74-23-73-69-67-6e",
+    "selected_skus": [
+      "tea",
+      "cup"
+    ],
     "signed_at": "2026-04-03T09:00:00Z"
   }
 }

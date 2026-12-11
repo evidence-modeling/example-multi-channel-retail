@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "cases": [
     {
       "id": "pre-request-missing-target",

@@ -6,8 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_propose_proposal_cart_cart-checkout_cart_1": {
-              "$ref": "../components/examples/route_propose_proposal_cart_cart-checkout_cart_1_cdb8fd009ab1.json"
+            "route_propose_proposal_cart_cart-checkout-online_cart_1": {
+              "$ref": "../components/examples/route_propose_proposal_cart_cart-checkout-online_cart_1_d31c0348d0d4.json"
             }
           },
           "schema": {
@@ -38,8 +38,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_propose_proposal_cart_cart-checkout_cart_1": {
-                "$ref": "../components/examples/route_propose_proposal_cart_cart-checkout_cart_1_3cfe744c2176.json"
+              "route_propose_proposal_cart_cart-checkout-online_cart_1": {
+                "$ref": "../components/examples/route_propose_proposal_cart_cart-checkout-online_cart_1_bb3599d0aa27.json"
               }
             },
             "schema": {

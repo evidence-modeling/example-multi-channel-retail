@@ -16,14 +16,14 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_thing_sku_cart-checkout_cup_2": {
-                "$ref": "../components/examples/route_list_thing_sku_cart-checkout_cup_2_22c7b0dbc1f4.json"
+              "route_list_thing_sku_cart-checkout-online_cup_2": {
+                "$ref": "../components/examples/route_list_thing_sku_cart-checkout-online_cup_2_86e3a2b01013.json"
               },
-              "route_list_thing_sku_cart-checkout_tea_1": {
-                "$ref": "../components/examples/route_list_thing_sku_cart-checkout_tea_1_a317fb4c3f4a.json"
+              "route_list_thing_sku_cart-checkout-online_tea_1": {
+                "$ref": "../components/examples/route_list_thing_sku_cart-checkout-online_tea_1_0580fd31b43c.json"
               },
-              "route_list_thing_sku_wholesale-order_tea_3": {
-                "$ref": "../components/examples/route_list_thing_sku_wholesale-order_tea_3_2365c0956190.json"
+              "route_list_thing_sku_wholesale-order-wholesale_tea_3": {
+                "$ref": "../components/examples/route_list_thing_sku_wholesale-order-wholesale_tea_3_a9831548e306.json"
               }
             },
             "schema": {

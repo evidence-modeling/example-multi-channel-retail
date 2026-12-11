@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationRefund",
   "tier": "happy",
   "dependsOn": [

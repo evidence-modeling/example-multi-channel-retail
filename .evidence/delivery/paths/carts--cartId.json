@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_proposal_cart_cart-checkout_cart_1": {
-                "$ref": "../components/examples/route_read_proposal_cart_cart-checkout_cart_1_1194dc74a2d1.json"
+              "route_read_proposal_cart_cart-checkout-online_cart_1": {
+                "$ref": "../components/examples/route_read_proposal_cart_cart-checkout-online_cart_1_310fd4dc77ae.json"
               }
             },
             "schema": {

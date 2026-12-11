@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_rfp_inquiry_wholesale-order_inquire_1": {
-                "$ref": "../components/examples/route_read_rfp_inquiry_wholesale-order_inquire_1_8e2cbed9b25e.json"
+              "route_read_rfp_inquiry_wholesale-order-wholesale_inquire_1": {
+                "$ref": "../components/examples/route_read_rfp_inquiry_wholesale-order-wholesale_inquire_1_d808761d2841.json"
               }
             },
             "schema": {

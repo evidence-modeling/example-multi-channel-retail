@@ -314,8 +314,6 @@
   ],
   "modelId": "multi-channel-retail",
   "modelName": "多渠道零售",
-  "modelVersion": "1.0.0",
-  "schemaVersion": "15.0",
   "variationPoints": [
     {
       "asyncSeamIds": [

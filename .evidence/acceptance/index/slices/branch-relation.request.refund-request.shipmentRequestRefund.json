@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "sliceKey": "branch-relation.request.refund-request.shipmentRequestRefund",
   "tier": "happy",
   "dependsOn": [

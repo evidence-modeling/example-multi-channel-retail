@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "sliceKey": "sign-from-proposal.final-quotationContractPurchaseOrder",
   "tier": "happy",
   "dependsOn": [

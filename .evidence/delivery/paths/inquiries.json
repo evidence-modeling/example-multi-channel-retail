@@ -6,8 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_open_rfp_inquiry_wholesale-order_inquire_1": {
-              "$ref": "../components/examples/route_open_rfp_inquiry_wholesale-order_inquire_1_f9e4a677084e.json"
+            "route_open_rfp_inquiry_wholesale-order-wholesale_inquire_1": {
+              "$ref": "../components/examples/route_open_rfp_inquiry_wholesale-order-wholesale_inquire_1_2182311ad192.json"
             }
           },
           "schema": {
@@ -52,8 +52,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_open_rfp_inquiry_wholesale-order_inquire_1": {
-                "$ref": "../components/examples/route_open_rfp_inquiry_wholesale-order_inquire_1_25cddee2b862.json"
+              "route_open_rfp_inquiry_wholesale-order-wholesale_inquire_1": {
+                "$ref": "../components/examples/route_open_rfp_inquiry_wholesale-order-wholesale_inquire_1_156e57911c8d.json"
               }
             },
             "schema": {

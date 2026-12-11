@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_rfp_counter-inquiry_wholesale-order_counter_1": {
-                "$ref": "../components/examples/route_list_rfp_counter-inquiry_wholesale-order_counter_1_e6df371fd821.json"
+              "route_list_rfp_counter-inquiry_wholesale-order-wholesale_counter_1": {
+                "$ref": "../components/examples/route_list_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_5bae58e147b5.json"
               }
             },
             "schema": {
@@ -103,8 +103,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_open_rfp_counter-inquiry_wholesale-order_counter_1": {
-              "$ref": "../components/examples/route_open_rfp_counter-inquiry_wholesale-order_counter_1_78e4900e4a66.json"
+            "route_open_rfp_counter-inquiry_wholesale-order-wholesale_counter_1": {
+              "$ref": "../components/examples/route_open_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_c0d00c58bd8c.json"
             }
           },
           "schema": {
@@ -139,8 +139,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_open_rfp_counter-inquiry_wholesale-order_counter_1": {
-                "$ref": "../components/examples/route_open_rfp_counter-inquiry_wholesale-order_counter_1_1d8d5f60aa36.json"
+              "route_open_rfp_counter-inquiry_wholesale-order-wholesale_counter_1": {
+                "$ref": "../components/examples/route_open_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_b9aa9905226b.json"
               }
             },
             "schema": {
