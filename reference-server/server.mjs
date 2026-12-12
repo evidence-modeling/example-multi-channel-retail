@@ -109,7 +109,9 @@ function read(req, res, body, cacheable = false) {
 function authorize(req, allowed) {
   const id = req.headers['x-evidence-role'];
   const actor = req.headers['x-evidence-actor'];
-  if (!id || actor !== `fixture:${id}`) reject(401, 'auth.unauthenticated');
+  // Bruno uses the primary actor when ownership checks are disabled.
+  if (!id || (actor !== 'primary' && actor !== `fixture:${id}`))
+    reject(401, 'auth.unauthenticated');
   const role = [...roles].find(([, value]) => id === value)?.[0];
   if (!role || (allowed.length && !allowed.includes(role)))
     reject(403, 'role.forbidden');
@@ -321,6 +323,11 @@ export function createReferenceServer() {
   };
   async function handle(req, res) {
     const path = new URL(req.url, 'http://localhost').pathname;
+    if (path === '/__reset' && req.method === 'POST') {
+      facts.clear();
+      slots.clear();
+      return send(res, 200, { ok: true });
+    }
     if (path === '/__health') {
       send(res, 200, { ok: true });
       return;
@@ -371,17 +378,23 @@ export function createReferenceServer() {
             ? wholesale
             : orderParties;
       const role = authorize(req, channel);
-      if (!id && surface.collectionOf(path))
+      if (surface.collectionOf(path)) {
+        const parent = child ? get(`/${collection}/${id}`) : undefined;
         return read(
           req,
           res,
           surface.page(
             req,
             [...facts.values()]
-              .filter((fact) => fact.collection === collection)
+              .filter(
+                (fact) =>
+                  fact.collection === (child ?? collection) &&
+                  (!parent || fact.parent === parent),
+              )
               .map((fact) => render(fact, role, clock)),
           ),
         );
+      }
       if (child === 'purchase-orders') {
         const order = get(path);
         return read(req, res, {
