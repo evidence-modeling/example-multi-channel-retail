@@ -71,7 +71,6 @@
     "nativeOnlyChecks": [
       "idempotency.replay",
       "idempotency.conflict",
-      "cache.conditional_get",
       "concurrency.singleton_race"
     ],
     "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
@@ -168,7 +167,7 @@
       "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
       "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
       "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
-      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "contextBoundaries": "Business flows only read domain resources. Domain stories use selected aggregate writes with the latest strong ETag in If-Match after root creation. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
       "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
       "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
     }

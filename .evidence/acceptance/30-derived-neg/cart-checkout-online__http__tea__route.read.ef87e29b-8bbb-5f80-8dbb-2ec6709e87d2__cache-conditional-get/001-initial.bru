@@ -18,12 +18,12 @@ headers {
   x-evidence-asof: {{asOf}}
 }
 
-vars:post-response {
-  conditional_etag: res.getHeader("etag")
-}
-
 assert {
   res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
 }
 
 tests {
