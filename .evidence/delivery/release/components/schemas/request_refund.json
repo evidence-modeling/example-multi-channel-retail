@@ -32,26 +32,31 @@
       "description": "截止时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截止时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "requestState": {
+      "description": "履约请求当前所处的业务状态",
       "enum": [
         "open",
         "completed",
         "breached"
       ],
       "readOnly": true,
+      "title": "履约请求状态",
       "type": "string"
     },
     "started_at": {
       "description": "发起时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "发起时间",
       "type": "string"
     }
   },

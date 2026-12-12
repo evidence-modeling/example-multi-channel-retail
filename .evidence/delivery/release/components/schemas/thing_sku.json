@@ -73,18 +73,19 @@
     "id": {
       "description": "货号",
       "readOnly": true,
+      "title": "货号",
       "type": "string"
     },
     "name": {
       "description": "商品名称",
       "readOnly": true,
+      "title": "商品名称",
       "type": "string"
     },
     "price_minor": {
       "description": "目录单价（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "目录单价（分）",
       "type": "integer"
     }
   },

@@ -8,23 +8,25 @@
       "description": "截止时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截止时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "started_at": {
       "description": "发起时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "发起时间",
       "type": "string"
     },
     "unit_price_minor": {
       "description": "首轮单价（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "首轮单价（分）",
       "type": "integer"
     }
   },

@@ -35,31 +35,35 @@
       "description": "截止时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截止时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "quantity": {
       "description": "询价数量",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "询价数量",
       "type": "integer"
     },
     "sku": {
       "description": "询价商品",
+      "title": "询价商品",
       "type": "string"
     },
     "sku_id": {
       "description": "商品规格的实例 ID",
+      "title": "商品规格",
       "type": "string"
     },
     "started_at": {
       "description": "发起时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "发起时间",
       "type": "string"
     }
   },

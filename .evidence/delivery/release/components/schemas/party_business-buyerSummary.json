@@ -7,11 +7,7 @@
     "id": {
       "description": "登记编号",
       "readOnly": true,
-      "type": "string"
-    },
-    "name": {
-      "description": "登记名称",
-      "readOnly": true,
+      "title": "登记编号",
       "type": "string"
     }
   },

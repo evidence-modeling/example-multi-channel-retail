@@ -200,13 +200,13 @@
             "properties": {
               "basket_total_minor": {
                 "description": "组合成交额（分）",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "组合成交额（分）",
                 "type": "integer"
               },
               "selected_skus": {
                 "description": "选购商品",
                 "items": {},
+                "title": "选购商品",
                 "type": "array"
               }
             },

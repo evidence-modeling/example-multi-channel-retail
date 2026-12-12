@@ -222,8 +222,7 @@
             "properties": {
               "unit_price_minor": {
                 "description": "还价单价（分）",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "还价单价（分）",
                 "type": "integer"
               }
             },

@@ -1,0 +1,2157 @@
+{
+  "modelId": "multi-channel-retail",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "party.brand",
+      "entityRef": "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+      "initialState": "recorded",
+      "label": "品牌商家",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "party.business-buyer",
+      "entityRef": "ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+      "initialState": "recorded",
+      "label": "企业买家",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "party.consumer",
+      "entityRef": "ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+      "initialState": "recorded",
+      "label": "消费者",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "thing.sku",
+      "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "initialState": "recorded",
+      "label": "商品规格",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "proposal.cart",
+      "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "initialState": "recorded",
+      "label": "购物车组合报价",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:sign-purchase-order / sign-from-proposal.cartContractPurchaseOrder",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:sign-purchase-order",
+              "method": "POST",
+              "operationId": "sign-from-proposal.cartContractPurchaseOrder",
+              "path": "/carts/{cartId}/purchase-orders",
+              "targetResource": "contract.purchase-order",
+              "targetState": "recorded",
+              "title": "接受购物车组合报价并签署采购订单合同"
+            },
+            {
+              "halRel": "ev:contracts",
+              "method": "GET",
+              "operationId": "read-from-proposal.cartContractPurchaseOrder",
+              "path": "/carts/{cartId}/purchase-orders",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingSku",
+              "path": "/skus/{skuId}",
+              "targetResource": "thing.sku",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "contract.purchase-order",
+      "entityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "initialState": "recorded",
+      "label": "采购订单合同",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-payment / requestRequestPayment\n  recorded : ev:request-receipt / requestRequestReceipt\n  recorded : ev:request-shipment / requestRequestShipment",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-payment",
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/purchase-orders/{contractId}/payment",
+              "targetResource": "request.payment",
+              "targetState": "open",
+              "title": "发起支付货款请求，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-receipt",
+              "method": "POST",
+              "operationId": "requestRequestReceipt",
+              "path": "/purchase-orders/{contractId}/receipt",
+              "targetResource": "request.receipt",
+              "targetState": "open",
+              "title": "发起签收请求，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-shipment",
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/purchase-orders/{contractId}/shipment",
+              "targetResource": "request.shipment",
+              "targetState": "open",
+              "title": "发起发货请求，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingSku",
+              "path": "/skus/{skuId}",
+              "targetResource": "thing.sku",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-payment",
+              "method": "GET",
+              "operationId": "read-from-contract.purchase-orderRequestPayment",
+              "path": "/purchase-orders/{contractId}/payment",
+              "targetResource": "request.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-receipt",
+              "method": "GET",
+              "operationId": "read-from-contract.purchase-orderRequestReceipt",
+              "path": "/purchase-orders/{contractId}/receipt",
+              "targetResource": "request.receipt",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-shipment",
+              "method": "GET",
+              "operationId": "read-from-contract.purchase-orderRequestShipment",
+              "path": "/purchase-orders/{contractId}/shipment",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalCart",
+              "path": "/carts/{cartId}",
+              "targetResource": "proposal.cart",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalFinalQuotation",
+              "path": "/final-quotations/{finalQuotationId}",
+              "targetResource": "proposal.final-quotation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.refund",
+      "entityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "initialState": "open",
+      "label": "逾期退款请求",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationRefund\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-refund",
+              "method": "POST",
+              "operationId": "confirmConfirmationRefund",
+              "path": "/refund-requests/{refundRequestId}/confirmation",
+              "targetResource": "confirmation.refund",
+              "targetState": "recorded",
+              "title": "登记逾期退款凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.refund-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:breached-request",
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.refundConfirmationRefund",
+              "path": "/refund-requests/{refundRequestId}/confirmation",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRefund",
+              "path": "/refund-confirmations/{refundConfirmationId}",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:breached-request",
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.refundConfirmationRefund",
+              "path": "/refund-requests/{refundRequestId}/confirmation",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRefund",
+              "path": "/refund-confirmations/{refundConfirmationId}",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:breached-request",
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.refundConfirmationRefund",
+              "path": "/refund-requests/{refundRequestId}/confirmation",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRefund",
+              "path": "/refund-confirmations/{refundConfirmationId}",
+              "targetResource": "confirmation.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationRefund"
+          ],
+          "requestRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+          "ruleRef": "rule.refund-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "confirmation.payment",
+      "entityRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "initialState": "recorded",
+      "label": "支付货款凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-shipment / requestRequestShipment",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-shipment",
+              "method": "POST",
+              "operationId": "requestRequestShipment",
+              "path": "/purchase-orders/{contractId}/shipment",
+              "targetResource": "request.shipment",
+              "targetState": "open",
+              "title": "发起发货请求，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestPayment",
+              "path": "/payment-requests/{paymentRequestId}",
+              "targetResource": "request.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.receipt",
+      "entityRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "initialState": "recorded",
+      "label": "签收凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestReceipt",
+              "path": "/receipt-requests/{receiptRequestId}",
+              "targetResource": "request.receipt",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.refund",
+      "entityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "initialState": "recorded",
+      "label": "逾期退款凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestRefund",
+              "path": "/refund-requests/{refundRequestId}",
+              "targetResource": "request.refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.shipment",
+      "entityRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "initialState": "recorded",
+      "label": "发货凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-receipt / requestRequestReceipt",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-receipt",
+              "method": "POST",
+              "operationId": "requestRequestReceipt",
+              "path": "/purchase-orders/{contractId}/receipt",
+              "targetResource": "request.receipt",
+              "targetState": "open",
+              "title": "发起签收请求，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestShipment",
+              "path": "/shipment-requests/{shipmentRequestId}",
+              "targetResource": "request.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.payment",
+      "entityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "initialState": "open",
+      "label": "支付货款请求",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationPayment\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-payment",
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/purchase-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "targetState": "recorded",
+              "title": "登记支付货款凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.payment-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.paymentConfirmationPayment",
+              "path": "/purchase-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPayment",
+              "path": "/payment-confirmations/{paymentConfirmationId}",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.paymentConfirmationPayment",
+              "path": "/purchase-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPayment",
+              "path": "/payment-confirmations/{paymentConfirmationId}",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.paymentConfirmationPayment",
+              "path": "/purchase-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPayment",
+              "path": "/payment-confirmations/{paymentConfirmationId}",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationPayment"
+          ],
+          "requestRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+          "ruleRef": "rule.payment-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.receipt",
+      "entityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "initialState": "open",
+      "label": "签收请求",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationReceipt\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-receipt",
+              "method": "POST",
+              "operationId": "confirmConfirmationReceipt",
+              "path": "/purchase-orders/{contractId}/receipt/confirmation",
+              "targetResource": "confirmation.receipt",
+              "targetState": "recorded",
+              "title": "登记签收凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.receipt-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.receiptConfirmationReceipt",
+              "path": "/purchase-orders/{contractId}/receipt/confirmation",
+              "targetResource": "confirmation.receipt",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationReceipt",
+              "path": "/receipt-confirmations/{receiptConfirmationId}",
+              "targetResource": "confirmation.receipt",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.receiptConfirmationReceipt",
+              "path": "/purchase-orders/{contractId}/receipt/confirmation",
+              "targetResource": "confirmation.receipt",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationReceipt",
+              "path": "/receipt-confirmations/{receiptConfirmationId}",
+              "targetResource": "confirmation.receipt",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.receiptConfirmationReceipt",
+              "path": "/purchase-orders/{contractId}/receipt/confirmation",
+              "targetResource": "confirmation.receipt",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationReceipt",
+              "path": "/receipt-confirmations/{receiptConfirmationId}",
+              "targetResource": "confirmation.receipt",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationReceipt"
+          ],
+          "requestRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+          "ruleRef": "rule.receipt-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.shipment",
+      "entityRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "initialState": "open",
+      "label": "发货请求",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationShipment\n  open --> breached : on_deadline\n  breached : ev:compensate-refund / branch-relation.request.refund-request.shipmentRequestRefund\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-shipment",
+              "method": "POST",
+              "operationId": "confirmConfirmationShipment",
+              "path": "/purchase-orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "targetState": "recorded",
+              "title": "登记发货凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.shipment-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.shipmentConfirmationShipment",
+              "path": "/purchase-orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.shipmentConfirmationShipment",
+              "path": "/purchase-orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:compensate-refund",
+              "method": "POST",
+              "operationId": "branch-relation.request.refund-request.shipmentRequestRefund",
+              "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+              "targetResource": "request.refund",
+              "targetState": "open",
+              "title": "发起逾期退款请求"
+            },
+            {
+              "halRel": "ev:child-compensations-refund",
+              "method": "GET",
+              "operationId": "read-from-request.shipment-relation.request.refund-request.shipmentRequestRefund",
+              "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+              "targetResource": "request.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.shipmentConfirmationShipment",
+              "path": "/purchase-orders/{contractId}/shipment/confirmation",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPurchaseOrder",
+              "path": "/purchase-orders/{contractId}",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:remedy",
+              "method": "GET",
+              "operationId": "readRequestRefund",
+              "path": "/refund-requests/{refundRequestId}",
+              "targetResource": "request.refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationShipment",
+              "path": "/shipment-confirmations/{shipmentConfirmationId}",
+              "targetResource": "confirmation.shipment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationShipment"
+          ],
+          "requestRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+          "ruleRef": "rule.shipment-completed",
+          "to": "completed"
+        },
+        {
+          "event": "on_deadline",
+          "from": "open",
+          "operationIds": [],
+          "requestRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+          "ruleRef": "rule.shipment-overdue",
+          "to": "breached"
+        }
+      ]
+    },
+    {
+      "entityKey": "proposal.final-quotation",
+      "entityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "initialState": "recorded",
+      "label": "终版报价",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:sign-purchase-order / sign-from-proposal.final-quotationContractPurchaseOrder",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:sign-purchase-order",
+              "method": "POST",
+              "operationId": "sign-from-proposal.final-quotationContractPurchaseOrder",
+              "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+              "targetResource": "contract.purchase-order",
+              "targetState": "recorded",
+              "title": "接受终版报价并签署采购订单合同"
+            },
+            {
+              "halRel": "ev:contracts",
+              "method": "GET",
+              "operationId": "read-from-proposal.final-quotationContractPurchaseOrder",
+              "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+              "targetResource": "contract.purchase-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:rfp",
+              "method": "GET",
+              "operationId": "readRfpCounterInquiry",
+              "path": "/counter-inquiries/{inquiryId}",
+              "targetResource": "rfp.counter-inquiry",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "proposal.initial-quotation",
+      "entityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "initialState": "recorded",
+      "label": "首轮报价",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:open-counter-inquiry / openRfpCounterInquiry",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:open-counter-inquiry",
+              "method": "POST",
+              "operationId": "openRfpCounterInquiry",
+              "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+              "targetResource": "rfp.counter-inquiry",
+              "targetState": "recorded",
+              "title": "提交还价单，回应首轮报价"
+            },
+            {
+              "halRel": "ev:rfp",
+              "method": "GET",
+              "operationId": "readRfpInquiry",
+              "path": "/inquiries/{inquiryId}",
+              "targetResource": "rfp.inquiry",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:rfps",
+              "method": "GET",
+              "operationId": "listRfpCounterInquiry",
+              "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+              "targetResource": "rfp.counter-inquiry",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "rfp.counter-inquiry",
+      "entityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "initialState": "recorded",
+      "label": "还价单",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:propose-final-quotation / proposeProposalFinalQuotation",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:propose-final-quotation",
+              "method": "POST",
+              "operationId": "proposeProposalFinalQuotation",
+              "path": "/counter-inquiries/{inquiryId}/final-quotations",
+              "targetResource": "proposal.final-quotation",
+              "targetState": "recorded",
+              "title": "提交终版报价，回应还价单"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalInitialQuotation",
+              "path": "/initial-quotations/{initialQuotationId}",
+              "targetResource": "proposal.initial-quotation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:proposals",
+              "method": "GET",
+              "operationId": "listProposalFinalQuotation",
+              "path": "/counter-inquiries/{inquiryId}/final-quotations",
+              "targetResource": "proposal.final-quotation",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "rfp.inquiry",
+      "entityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "initialState": "recorded",
+      "label": "首轮询价",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:propose-initial-quotation / proposeProposalInitialQuotation",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:propose-initial-quotation",
+              "method": "POST",
+              "operationId": "proposeProposalInitialQuotation",
+              "path": "/inquiries/{inquiryId}/initial-quotations",
+              "targetResource": "proposal.initial-quotation",
+              "targetState": "recorded",
+              "title": "提交首轮报价，回应首轮询价"
+            },
+            {
+              "halRel": "ev:proposals",
+              "method": "GET",
+              "operationId": "listProposalInitialQuotation",
+              "path": "/inquiries/{inquiryId}/initial-quotations",
+              "targetResource": "proposal.initial-quotation",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingSku",
+              "path": "/skus/{skuId}",
+              "targetResource": "thing.sku",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [
+        "ev:brands",
+        "ev:business-buyers",
+        "ev:carts",
+        "ev:consumers",
+        "ev:skus"
+      ],
+      "label": "采购方",
+      "operations": [
+        {
+          "halRel": "ev:brands",
+          "method": "GET",
+          "operationId": "listPartyBrand",
+          "path": "/brands",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": "ev:business-buyers",
+          "method": "GET",
+          "operationId": "listPartyBusinessBuyer",
+          "path": "/business-buyers",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": "ev:consumers",
+          "method": "GET",
+          "operationId": "listPartyConsumer",
+          "path": "/consumers",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:skus",
+          "method": "GET",
+          "operationId": "listThingSku",
+          "path": "/skus",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBrand",
+          "path": "/brands/{brandId}",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBusinessBuyer",
+          "path": "/business-buyers/{buyerId}",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyConsumer",
+          "path": "/consumers/{consumerId}",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingSku",
+          "path": "/skus/{skuId}",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": "ev:carts",
+          "method": "GET",
+          "operationId": "listProposalCart",
+          "path": "/carts",
+          "resource": "proposal.cart"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.cartContractPurchaseOrder",
+          "path": "/carts/{cartId}/purchase-orders",
+          "resource": "contract.purchase-order"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalCart",
+          "path": "/carts/{cartId}",
+          "resource": "proposal.cart"
+        },
+        {
+          "halRel": "ev:sign-purchase-order",
+          "method": "POST",
+          "operationId": "sign-from-proposal.cartContractPurchaseOrder",
+          "path": "/carts/{cartId}/purchase-orders",
+          "resource": "contract.purchase-order"
+        }
+      ],
+      "resources": [
+        "contract.purchase-order",
+        "party.brand",
+        "party.business-buyer",
+        "party.consumer",
+        "proposal.cart",
+        "thing.sku"
+      ],
+      "roleRef": "2d4845b0-fda5-59af-8691-7f710791e112"
+    },
+    {
+      "entryRels": [
+        "ev:brands",
+        "ev:business-buyers",
+        "ev:consumers",
+        "ev:skus"
+      ],
+      "label": "销售方",
+      "operations": [
+        {
+          "halRel": "ev:brands",
+          "method": "GET",
+          "operationId": "listPartyBrand",
+          "path": "/brands",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": "ev:business-buyers",
+          "method": "GET",
+          "operationId": "listPartyBusinessBuyer",
+          "path": "/business-buyers",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": "ev:consumers",
+          "method": "GET",
+          "operationId": "listPartyConsumer",
+          "path": "/consumers",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:skus",
+          "method": "GET",
+          "operationId": "listThingSku",
+          "path": "/skus",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBrand",
+          "path": "/brands/{brandId}",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBusinessBuyer",
+          "path": "/business-buyers/{buyerId}",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyConsumer",
+          "path": "/consumers/{consumerId}",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingSku",
+          "path": "/skus/{skuId}",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": "ev:confirm-refund",
+          "method": "POST",
+          "operationId": "confirmConfirmationRefund",
+          "path": "/refund-requests/{refundRequestId}/confirmation",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:confirm-shipment",
+          "method": "POST",
+          "operationId": "confirmConfirmationShipment",
+          "path": "/purchase-orders/{contractId}/shipment/confirmation",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:child-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.purchase-orderRequestPayment",
+          "path": "/purchase-orders/{contractId}/payment",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:child-receipt",
+          "method": "GET",
+          "operationId": "read-from-contract.purchase-orderRequestReceipt",
+          "path": "/purchase-orders/{contractId}/receipt",
+          "resource": "request.receipt"
+        },
+        {
+          "halRel": "ev:child-shipment",
+          "method": "GET",
+          "operationId": "read-from-contract.purchase-orderRequestShipment",
+          "path": "/purchase-orders/{contractId}/shipment",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.paymentConfirmationPayment",
+          "path": "/purchase-orders/{contractId}/payment/confirmation",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.receiptConfirmationReceipt",
+          "path": "/purchase-orders/{contractId}/receipt/confirmation",
+          "resource": "confirmation.receipt"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.refundConfirmationRefund",
+          "path": "/refund-requests/{refundRequestId}/confirmation",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:child-compensations-refund",
+          "method": "GET",
+          "operationId": "read-from-request.shipment-relation.request.refund-request.shipmentRequestRefund",
+          "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.shipmentConfirmationShipment",
+          "path": "/purchase-orders/{contractId}/shipment/confirmation",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationPayment",
+          "path": "/payment-confirmations/{paymentConfirmationId}",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationReceipt",
+          "path": "/receipt-confirmations/{receiptConfirmationId}",
+          "resource": "confirmation.receipt"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRefund",
+          "path": "/refund-confirmations/{refundConfirmationId}",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationShipment",
+          "path": "/shipment-confirmations/{shipmentConfirmationId}",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractPurchaseOrder",
+          "path": "/purchase-orders/{contractId}",
+          "resource": "contract.purchase-order"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPayment",
+          "path": "/payment-requests/{paymentRequestId}",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestReceipt",
+          "path": "/receipt-requests/{receiptRequestId}",
+          "resource": "request.receipt"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRefund",
+          "otherRels": [
+            "ev:remedy"
+          ],
+          "path": "/refund-requests/{refundRequestId}",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:breached-request",
+          "method": "GET",
+          "operationId": "readRequestShipment",
+          "otherRels": [
+            "ev:request"
+          ],
+          "path": "/shipment-requests/{shipmentRequestId}",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:request-payment",
+          "method": "POST",
+          "operationId": "requestRequestPayment",
+          "path": "/purchase-orders/{contractId}/payment",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:request-receipt",
+          "method": "POST",
+          "operationId": "requestRequestReceipt",
+          "path": "/purchase-orders/{contractId}/receipt",
+          "resource": "request.receipt"
+        }
+      ],
+      "resources": [
+        "confirmation.payment",
+        "confirmation.receipt",
+        "confirmation.refund",
+        "confirmation.shipment",
+        "contract.purchase-order",
+        "party.brand",
+        "party.business-buyer",
+        "party.consumer",
+        "request.payment",
+        "request.receipt",
+        "request.refund",
+        "request.shipment",
+        "thing.sku"
+      ],
+      "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
+    },
+    {
+      "entryRels": [
+        "ev:brands",
+        "ev:business-buyers",
+        "ev:consumers",
+        "ev:inquiries",
+        "ev:open-inquiry",
+        "ev:skus"
+      ],
+      "label": "采购方",
+      "operations": [
+        {
+          "halRel": "ev:brands",
+          "method": "GET",
+          "operationId": "listPartyBrand",
+          "path": "/brands",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": "ev:business-buyers",
+          "method": "GET",
+          "operationId": "listPartyBusinessBuyer",
+          "path": "/business-buyers",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": "ev:consumers",
+          "method": "GET",
+          "operationId": "listPartyConsumer",
+          "path": "/consumers",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:skus",
+          "method": "GET",
+          "operationId": "listThingSku",
+          "path": "/skus",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBrand",
+          "path": "/brands/{brandId}",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBusinessBuyer",
+          "path": "/business-buyers/{buyerId}",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyConsumer",
+          "path": "/consumers/{consumerId}",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingSku",
+          "path": "/skus/{skuId}",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "listProposalFinalQuotation",
+          "path": "/counter-inquiries/{inquiryId}/final-quotations",
+          "resource": "proposal.final-quotation"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "listProposalInitialQuotation",
+          "path": "/inquiries/{inquiryId}/initial-quotations",
+          "resource": "proposal.initial-quotation"
+        },
+        {
+          "halRel": "ev:rfps",
+          "method": "GET",
+          "operationId": "listRfpCounterInquiry",
+          "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+          "resource": "rfp.counter-inquiry"
+        },
+        {
+          "halRel": "ev:inquiries",
+          "method": "GET",
+          "operationId": "listRfpInquiry",
+          "path": "/inquiries",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:open-counter-inquiry",
+          "method": "POST",
+          "operationId": "openRfpCounterInquiry",
+          "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+          "resource": "rfp.counter-inquiry"
+        },
+        {
+          "halRel": "ev:open-inquiry",
+          "method": "POST",
+          "operationId": "openRfpInquiry",
+          "path": "/inquiries",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.final-quotationContractPurchaseOrder",
+          "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+          "resource": "contract.purchase-order"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalFinalQuotation",
+          "path": "/final-quotations/{finalQuotationId}",
+          "resource": "proposal.final-quotation"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalInitialQuotation",
+          "path": "/initial-quotations/{initialQuotationId}",
+          "resource": "proposal.initial-quotation"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpCounterInquiry",
+          "path": "/counter-inquiries/{inquiryId}",
+          "resource": "rfp.counter-inquiry"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpInquiry",
+          "path": "/inquiries/{inquiryId}",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:sign-purchase-order",
+          "method": "POST",
+          "operationId": "sign-from-proposal.final-quotationContractPurchaseOrder",
+          "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+          "resource": "contract.purchase-order"
+        }
+      ],
+      "resources": [
+        "contract.purchase-order",
+        "party.brand",
+        "party.business-buyer",
+        "party.consumer",
+        "proposal.final-quotation",
+        "proposal.initial-quotation",
+        "rfp.counter-inquiry",
+        "rfp.inquiry",
+        "thing.sku"
+      ],
+      "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
+    },
+    {
+      "entryRels": [
+        "ev:brands",
+        "ev:business-buyers",
+        "ev:consumers",
+        "ev:inquiries",
+        "ev:skus"
+      ],
+      "label": "销售方",
+      "operations": [
+        {
+          "halRel": "ev:brands",
+          "method": "GET",
+          "operationId": "listPartyBrand",
+          "path": "/brands",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": "ev:business-buyers",
+          "method": "GET",
+          "operationId": "listPartyBusinessBuyer",
+          "path": "/business-buyers",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": "ev:consumers",
+          "method": "GET",
+          "operationId": "listPartyConsumer",
+          "path": "/consumers",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:skus",
+          "method": "GET",
+          "operationId": "listThingSku",
+          "path": "/skus",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBrand",
+          "path": "/brands/{brandId}",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBusinessBuyer",
+          "path": "/business-buyers/{buyerId}",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyConsumer",
+          "path": "/consumers/{consumerId}",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingSku",
+          "path": "/skus/{skuId}",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "listProposalFinalQuotation",
+          "path": "/counter-inquiries/{inquiryId}/final-quotations",
+          "resource": "proposal.final-quotation"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "listProposalInitialQuotation",
+          "path": "/inquiries/{inquiryId}/initial-quotations",
+          "resource": "proposal.initial-quotation"
+        },
+        {
+          "halRel": "ev:rfps",
+          "method": "GET",
+          "operationId": "listRfpCounterInquiry",
+          "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+          "resource": "rfp.counter-inquiry"
+        },
+        {
+          "halRel": "ev:inquiries",
+          "method": "GET",
+          "operationId": "listRfpInquiry",
+          "path": "/inquiries",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:propose-final-quotation",
+          "method": "POST",
+          "operationId": "proposeProposalFinalQuotation",
+          "path": "/counter-inquiries/{inquiryId}/final-quotations",
+          "resource": "proposal.final-quotation"
+        },
+        {
+          "halRel": "ev:propose-initial-quotation",
+          "method": "POST",
+          "operationId": "proposeProposalInitialQuotation",
+          "path": "/inquiries/{inquiryId}/initial-quotations",
+          "resource": "proposal.initial-quotation"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.final-quotationContractPurchaseOrder",
+          "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+          "resource": "contract.purchase-order"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalFinalQuotation",
+          "path": "/final-quotations/{finalQuotationId}",
+          "resource": "proposal.final-quotation"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalInitialQuotation",
+          "path": "/initial-quotations/{initialQuotationId}",
+          "resource": "proposal.initial-quotation"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpCounterInquiry",
+          "path": "/counter-inquiries/{inquiryId}",
+          "resource": "rfp.counter-inquiry"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpInquiry",
+          "path": "/inquiries/{inquiryId}",
+          "resource": "rfp.inquiry"
+        }
+      ],
+      "resources": [
+        "contract.purchase-order",
+        "party.brand",
+        "party.business-buyer",
+        "party.consumer",
+        "proposal.final-quotation",
+        "proposal.initial-quotation",
+        "rfp.counter-inquiry",
+        "rfp.inquiry",
+        "thing.sku"
+      ],
+      "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    },
+    {
+      "entryRels": [
+        "ev:brands",
+        "ev:business-buyers",
+        "ev:consumers",
+        "ev:skus"
+      ],
+      "label": "采购方",
+      "operations": [
+        {
+          "halRel": "ev:brands",
+          "method": "GET",
+          "operationId": "listPartyBrand",
+          "path": "/brands",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": "ev:business-buyers",
+          "method": "GET",
+          "operationId": "listPartyBusinessBuyer",
+          "path": "/business-buyers",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": "ev:consumers",
+          "method": "GET",
+          "operationId": "listPartyConsumer",
+          "path": "/consumers",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:skus",
+          "method": "GET",
+          "operationId": "listThingSku",
+          "path": "/skus",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBrand",
+          "path": "/brands/{brandId}",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBusinessBuyer",
+          "path": "/business-buyers/{buyerId}",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyConsumer",
+          "path": "/consumers/{consumerId}",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingSku",
+          "path": "/skus/{skuId}",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": "ev:compensate-refund",
+          "method": "POST",
+          "operationId": "branch-relation.request.refund-request.shipmentRequestRefund",
+          "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:confirm-payment",
+          "method": "POST",
+          "operationId": "confirmConfirmationPayment",
+          "path": "/purchase-orders/{contractId}/payment/confirmation",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:confirm-receipt",
+          "method": "POST",
+          "operationId": "confirmConfirmationReceipt",
+          "path": "/purchase-orders/{contractId}/receipt/confirmation",
+          "resource": "confirmation.receipt"
+        },
+        {
+          "halRel": "ev:child-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.purchase-orderRequestPayment",
+          "path": "/purchase-orders/{contractId}/payment",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:child-receipt",
+          "method": "GET",
+          "operationId": "read-from-contract.purchase-orderRequestReceipt",
+          "path": "/purchase-orders/{contractId}/receipt",
+          "resource": "request.receipt"
+        },
+        {
+          "halRel": "ev:child-shipment",
+          "method": "GET",
+          "operationId": "read-from-contract.purchase-orderRequestShipment",
+          "path": "/purchase-orders/{contractId}/shipment",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.paymentConfirmationPayment",
+          "path": "/purchase-orders/{contractId}/payment/confirmation",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.receiptConfirmationReceipt",
+          "path": "/purchase-orders/{contractId}/receipt/confirmation",
+          "resource": "confirmation.receipt"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.refundConfirmationRefund",
+          "path": "/refund-requests/{refundRequestId}/confirmation",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:child-compensations-refund",
+          "method": "GET",
+          "operationId": "read-from-request.shipment-relation.request.refund-request.shipmentRequestRefund",
+          "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.shipmentConfirmationShipment",
+          "path": "/purchase-orders/{contractId}/shipment/confirmation",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationPayment",
+          "path": "/payment-confirmations/{paymentConfirmationId}",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationReceipt",
+          "path": "/receipt-confirmations/{receiptConfirmationId}",
+          "resource": "confirmation.receipt"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRefund",
+          "path": "/refund-confirmations/{refundConfirmationId}",
+          "resource": "confirmation.refund"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationShipment",
+          "path": "/shipment-confirmations/{shipmentConfirmationId}",
+          "resource": "confirmation.shipment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractPurchaseOrder",
+          "path": "/purchase-orders/{contractId}",
+          "resource": "contract.purchase-order"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPayment",
+          "path": "/payment-requests/{paymentRequestId}",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestReceipt",
+          "path": "/receipt-requests/{receiptRequestId}",
+          "resource": "request.receipt"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRefund",
+          "otherRels": [
+            "ev:remedy"
+          ],
+          "path": "/refund-requests/{refundRequestId}",
+          "resource": "request.refund"
+        },
+        {
+          "halRel": "ev:breached-request",
+          "method": "GET",
+          "operationId": "readRequestShipment",
+          "otherRels": [
+            "ev:request"
+          ],
+          "path": "/shipment-requests/{shipmentRequestId}",
+          "resource": "request.shipment"
+        },
+        {
+          "halRel": "ev:request-shipment",
+          "method": "POST",
+          "operationId": "requestRequestShipment",
+          "path": "/purchase-orders/{contractId}/shipment",
+          "resource": "request.shipment"
+        }
+      ],
+      "resources": [
+        "confirmation.payment",
+        "confirmation.receipt",
+        "confirmation.refund",
+        "confirmation.shipment",
+        "contract.purchase-order",
+        "party.brand",
+        "party.business-buyer",
+        "party.consumer",
+        "request.payment",
+        "request.receipt",
+        "request.refund",
+        "request.shipment",
+        "thing.sku"
+      ],
+      "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    },
+    {
+      "entryRels": [
+        "ev:brands",
+        "ev:business-buyers",
+        "ev:carts",
+        "ev:consumers",
+        "ev:propose-cart",
+        "ev:skus"
+      ],
+      "label": "销售方",
+      "operations": [
+        {
+          "halRel": "ev:brands",
+          "method": "GET",
+          "operationId": "listPartyBrand",
+          "path": "/brands",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": "ev:business-buyers",
+          "method": "GET",
+          "operationId": "listPartyBusinessBuyer",
+          "path": "/business-buyers",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": "ev:consumers",
+          "method": "GET",
+          "operationId": "listPartyConsumer",
+          "path": "/consumers",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:skus",
+          "method": "GET",
+          "operationId": "listThingSku",
+          "path": "/skus",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBrand",
+          "path": "/brands/{brandId}",
+          "resource": "party.brand"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyBusinessBuyer",
+          "path": "/business-buyers/{buyerId}",
+          "resource": "party.business-buyer"
+        },
+        {
+          "halRel": null,
+          "method": "GET",
+          "operationId": "readPartyConsumer",
+          "path": "/consumers/{consumerId}",
+          "resource": "party.consumer"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingSku",
+          "path": "/skus/{skuId}",
+          "resource": "thing.sku"
+        },
+        {
+          "halRel": "ev:carts",
+          "method": "GET",
+          "operationId": "listProposalCart",
+          "path": "/carts",
+          "resource": "proposal.cart"
+        },
+        {
+          "halRel": "ev:propose-cart",
+          "method": "POST",
+          "operationId": "proposeProposalCart",
+          "path": "/carts",
+          "resource": "proposal.cart"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.cartContractPurchaseOrder",
+          "path": "/carts/{cartId}/purchase-orders",
+          "resource": "contract.purchase-order"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalCart",
+          "path": "/carts/{cartId}",
+          "resource": "proposal.cart"
+        }
+      ],
+      "resources": [
+        "contract.purchase-order",
+        "party.brand",
+        "party.business-buyer",
+        "party.consumer",
+        "proposal.cart",
+        "thing.sku"
+      ],
+      "roleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855"
+    }
+  ]
+}

@@ -7,18 +7,22 @@
 | Need | Read First (paths from the project root) | Avoid Preloading |
 | --- | --- | --- |
 | OpenAPI entry or business async seams and variation points | `.evidence/delivery/release/openapi.json` or `.evidence/delivery/release/topology.json` | Unrelated Path Items and schemas |
+| Role entry points, state-dependent HAL actions and problem categories | `.evidence/delivery/release/interaction-map.json` | Inferring permissions from examples |
+| End-to-end journeys, handoffs and operation IDs | `.evidence/stories/journeys.md` → `.evidence/stories/story.md` | Unrelated stories and acceptance flows |
 | Endpoint contract, rules and Bruno commands | `.evidence/acceptance/index/manifest.json` → one `index/slices/<sliceKey>.json` → its `refs` | All slice cards at once |
 | Scope incremental API changes (C ∪ D) | Compare `slices[].digest` and follow reverse `dependsOn` edges; use `evidence diff` for API compatibility | Full Bruno on every edit |
 | Diagnose a failing Bruno check | `.evidence/acceptance/index/triage.json` | Guessing protocol error codes |
 | Inspect model rules or domain stories | `.evidence/model/` and `.evidence/stories/` (published story reports) | `.evidence/cache/` |
 
-Acceptance exports include the native suite, Bruno collection and index,
-`.evidence/acceptance/evidence.arazzo.json` (Arazzo 1.1), and output digests.
+Acceptance exports include the native suite, Bruno collection, contract index and output digests.
 Partial exports may omit the OpenAPI release or the complete acceptance tree.
 
 ## Frontend Clients
 
+Frontend developers and AI coding agents should use `.evidence/delivery/release/openapi.json` for schemas, `.evidence/delivery/release/interaction-map.json` for roles, transitions and problem categories, and `.evidence/stories/journeys.md` for worked sequences.
+
 - Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same entry file. Keep its relative schema and path files together.
+- Use each field's `title` as its short name and `description` for its meaning. Collection summaries omit detail fields. Follow `_links.self` for the full resource.
 - When published, start at `GET /` with `Accept: application/hal+json, application/problem+json`. Follow collection links, read `_embedded` arrays and use the advertised pagination links.
 - Show an action only while its `ev:` relation is present in the current representation's `_links`. Use its `title` and `href`, and get the method and input constraints from OpenAPI.
 - For `application/problem+json`, map each `errors[].pointer` to the corresponding form field. Use its detail or code, and show the overall `detail` for errors without a field.

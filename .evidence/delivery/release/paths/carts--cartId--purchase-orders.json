@@ -200,12 +200,12 @@
             "properties": {
               "sku": {
                 "description": "成交商品",
+                "title": "成交商品",
                 "type": "string"
               },
               "unit_price_minor": {
                 "description": "成交单价（分）",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "成交单价（分）",
                 "type": "integer"
               }
             },

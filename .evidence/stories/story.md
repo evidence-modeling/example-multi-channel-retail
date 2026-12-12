@@ -15,20 +15,19 @@
 
 ## 采购订单
 
+<a id="story-cart-checkout"></a>
+
 ### 消费者选购两件商品并签约
 
-<details>
-<summary>前置事实摘要</summary>
-
-- 消费者选购两件商品并签约：线上组合下单 · 购物车组合报价
-
-</details>
+**端到端旅程** [消费者选购两件商品并签约](journeys.md#journey-cart-checkout)
 
 **业务目标**：逐步核对消费者选购两件商品并签约中的单据流转、经办责任与履约依据。
 
 #### 1. 采购方接受组合报价并签约《采购订单合同》
 
 2026年4月3日 09:00 UTC · 采购方（消费者）
+
+[`sign-from-proposal.cartContractPurchaseOrder`](../delivery/release/paths/carts--cartId--purchase-orders.json#/post) · `ev:sign-purchase-order`
 
 
 这一步以《购物车组合报价》为依据。
@@ -44,6 +43,8 @@
 #### 2. 销售方请支付《支付货款请求》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`requestRequestPayment`](../delivery/release/paths/purchase-orders--contractId--payment.json#/post) · `ev:request-payment`
 
 - **承接第 1 步**：采购方接受组合报价并签约《采购订单合同》
 
@@ -62,6 +63,8 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
+[`confirmConfirmationPayment`](../delivery/release/paths/purchase-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
+
 - **承接第 2 步**：销售方请支付《支付货款请求》
 
 这一步以《支付货款请求》为依据。
@@ -77,6 +80,8 @@
 #### 4. 采购方要求发货《发货请求》
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
+
+[`requestRequestShipment`](../delivery/release/paths/purchase-orders--contractId--shipment.json#/post) · `ev:request-shipment`
 
 - **承接第 1 步**：采购方接受组合报价并签约《采购订单合同》
 - **承接第 3 步**：采购方确认支付《支付货款凭证》
@@ -96,6 +101,8 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
+[`confirmConfirmationShipment`](../delivery/release/paths/purchase-orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
+
 - **承接第 4 步**：采购方要求发货《发货请求》
 
 这一步以《发货请求》为依据。
@@ -111,6 +118,8 @@
 #### 6. 销售方请签收《签收请求》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`requestRequestReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt.json#/post) · `ev:request-receipt`
 
 - **承接第 1 步**：采购方接受组合报价并签约《采购订单合同》
 - **承接第 5 步**：销售方确认发货《发货凭证》
@@ -130,6 +139,8 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
+[`confirmConfirmationReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt--confirmation.json#/post) · `ev:confirm-receipt`
+
 - **承接第 6 步**：销售方请签收《签收请求》
 
 这一步以《签收请求》为依据。
@@ -140,20 +151,17 @@
 
 - 确认时间：2026年4月3日 09:00 UTC
 
+<a id="story-overdue-refund"></a>
+
 ### 发货逾期后退回货款
-
-<details>
-<summary>前置事实摘要</summary>
-
-- 企业买家经过两轮还价后签约 · 发货请求
-
-</details>
 
 **业务目标**：逐步核对发货逾期后退回货款中的单据流转、经办责任与履约依据。
 
 #### 1. 采购方申请退回货款《逾期退款请求》
 
 2026年4月5日 09:00 UTC · 采购方（企业买家、消费者）
+
+[`branch-relation.request.refund-request.shipmentRequestRefund`](../delivery/release/paths/purchase-orders--contractId--shipment--compensations--refund.json#/post) · `ev:compensate-refund`
 
 
 这一步以《发货请求》为依据。
@@ -171,6 +179,8 @@
 
 2026年4月5日 09:00 UTC · 销售方（品牌商家）
 
+[`confirmConfirmationRefund`](../delivery/release/paths/refund-requests--refundRequestId--confirmation.json#/post) · `ev:confirm-refund`
+
 - **承接第 1 步**：采购方申请退回货款《逾期退款请求》
 
 这一步以《逾期退款请求》为依据。
@@ -181,20 +191,19 @@
 
 - 确认时间：2026年4月5日 09:00 UTC
 
+<a id="story-wholesale-order"></a>
+
 ### 企业买家经过两轮还价后签约
 
-<details>
-<summary>前置事实摘要</summary>
-
-- 企业买家经过两轮还价后签约：企业采购协商 · 终版报价
-
-</details>
+**端到端旅程** [企业买家经过两轮还价后签约](journeys.md#journey-wholesale-order)
 
 **业务目标**：逐步核对企业买家经过两轮还价后签约中的单据流转、经办责任与履约依据。
 
 #### 1. 采购方接受终版报价并签约《采购订单合同》
 
 2026年4月3日 09:00 UTC · 采购方（企业买家）
+
+[`sign-from-proposal.final-quotationContractPurchaseOrder`](../delivery/release/paths/final-quotations--finalQuotationId--purchase-orders.json#/post) · `ev:sign-purchase-order`
 
 
 这一步以《终版报价》为依据。
@@ -210,6 +219,8 @@
 #### 2. 销售方请支付《支付货款请求》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`requestRequestPayment`](../delivery/release/paths/purchase-orders--contractId--payment.json#/post) · `ev:request-payment`
 
 - **承接第 1 步**：采购方接受终版报价并签约《采购订单合同》
 
@@ -228,6 +239,8 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
+[`confirmConfirmationPayment`](../delivery/release/paths/purchase-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
+
 - **承接第 2 步**：销售方请支付《支付货款请求》
 
 这一步以《支付货款请求》为依据。
@@ -243,6 +256,8 @@
 #### 4. 采购方要求发货《发货请求》
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
+
+[`requestRequestShipment`](../delivery/release/paths/purchase-orders--contractId--shipment.json#/post) · `ev:request-shipment`
 
 - **承接第 1 步**：采购方接受终版报价并签约《采购订单合同》
 - **承接第 3 步**：采购方确认支付《支付货款凭证》
@@ -262,6 +277,8 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
+[`confirmConfirmationShipment`](../delivery/release/paths/purchase-orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
+
 - **承接第 4 步**：采购方要求发货《发货请求》
 
 这一步以《发货请求》为依据。
@@ -277,6 +294,8 @@
 #### 6. 销售方请签收《签收请求》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`requestRequestReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt.json#/post) · `ev:request-receipt`
 
 - **承接第 1 步**：采购方接受终版报价并签约《采购订单合同》
 - **承接第 5 步**：销售方确认发货《发货凭证》
@@ -296,6 +315,8 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
+[`confirmConfirmationReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt--confirmation.json#/post) · `ev:confirm-receipt`
+
 - **承接第 6 步**：销售方请签收《签收请求》
 
 这一步以《签收请求》为依据。
@@ -308,13 +329,19 @@
 
 ## 线上组合下单
 
+<a id="story-cart-checkout-online"></a>
+
 ### 消费者选购两件商品并签约：线上组合下单
+
+**端到端旅程** [消费者选购两件商品并签约](journeys.md#journey-cart-checkout-step-1)
 
 **业务目标**：逐步核对消费者选购两件商品并签约：线上组合下单中的单据流转、经办责任与履约依据。
 
 #### 1. 销售方核定组合价《购物车组合报价》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`proposeProposalCart`](../delivery/release/paths/carts.json#/post) · `ev:propose-cart`
 
 2026年4月3日 09:00 UTC，销售方核定组合价《购物车组合报价》，载明组合成交额（分）为1800。
 
@@ -328,13 +355,19 @@
 
 ## 企业采购协商
 
+<a id="story-wholesale-order-wholesale"></a>
+
 ### 企业买家经过两轮还价后签约：企业采购协商
+
+**端到端旅程** [企业买家经过两轮还价后签约](journeys.md#journey-wholesale-order-step-1)
 
 **业务目标**：逐步核对企业买家经过两轮还价后签约：企业采购协商中的单据流转、经办责任与履约依据。
 
 #### 1. 采购方询问批量采购条件《首轮询价》
 
 2026年4月3日 09:00 UTC · 采购方（企业买家）
+
+[`openRfpInquiry`](../delivery/release/paths/inquiries.json#/post) · `ev:open-inquiry`
 
 2026年4月3日 09:00 UTC，采购方询问批量采购条件《首轮询价》。
 
@@ -351,6 +384,8 @@
 #### 2. 销售方提交首轮报价《首轮报价》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`proposeProposalInitialQuotation`](../delivery/release/paths/inquiries--inquiryId--initial-quotations.json#/post) · `ev:propose-initial-quotation`
 
 - **承接第 1 步**：采购方询问批量采购条件《首轮询价》
 
@@ -370,6 +405,8 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家）
 
+[`openRfpCounterInquiry`](../delivery/release/paths/initial-quotations--initialQuotationId--counter-inquiries.json#/post) · `ev:open-counter-inquiry`
+
 - **承接第 2 步**：销售方提交首轮报价《首轮报价》
 
 这一步以《首轮报价》为依据。
@@ -387,6 +424,8 @@
 #### 4. 销售方确认成交报价《终版报价》
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
+
+[`proposeProposalFinalQuotation`](../delivery/release/paths/counter-inquiries--inquiryId--final-quotations.json#/post) · `ev:propose-final-quotation`
 
 - **承接第 3 步**：采购方提出还价《还价单》
 

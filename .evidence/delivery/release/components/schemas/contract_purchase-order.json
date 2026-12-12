@@ -56,34 +56,36 @@
     },
     "basket_total_minor": {
       "description": "组合成交额（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "组合成交额（分）",
       "type": "integer"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "selected_skus": {
       "description": "选购商品",
       "items": {},
+      "title": "选购商品",
       "type": "array"
     },
     "signed_at": {
       "description": "签署时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "签署时间",
       "type": "string"
     },
     "sku": {
       "description": "成交商品",
+      "title": "成交商品",
       "type": "string"
     },
     "unit_price_minor": {
       "description": "成交单价（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "成交单价（分）",
       "type": "integer"
     }
   },

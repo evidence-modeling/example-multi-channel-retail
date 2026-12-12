@@ -1,0 +1,36 @@
+meta {
+  name: listRfpInquiry
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{collection_5_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json
+  x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("HAL collection summaries match the published schema", function () {
+    const items = res.body?._embedded?.["ev:inquiries"];
+    expect(items).to.be.an("array").and.not.empty;
+    const schema = JSON.parse("\u007b\"type\":\"object\",\"properties\":\u007b\"_links\":\u007b\"$ref\":\"#/components/schemas/HALLinks\"},\"id\":\u007b\"type\":\"string\",\"title\":\"凭证编号\",\"description\":\"凭证编号\",\"readOnly\":true},\"started_at\":\u007b\"type\":\"string\",\"format\":\"date-time\",\"title\":\"发起时间\",\"description\":\"发起时间\",\"readOnly\":true},\"expired_at\":\u007b\"type\":\"string\",\"format\":\"date-time\",\"title\":\"截止时间\",\"description\":\"截止时间\",\"readOnly\":true},\"quantity\":\u007b\"type\":\"integer\",\"title\":\"询价数量\",\"description\":\"询价数量\"},\"sku\":\u007b\"type\":\"string\",\"title\":\"询价商品\",\"description\":\"询价商品\"},\"sku_id\":\u007b\"type\":\"string\",\"title\":\"商品规格\",\"description\":\"商品规格的实例 ID\"}},\"required\":[\"_links\",\"id\",\"sku\",\"sku_id\"],\"additionalProperties\":false,\"components\":\u007b\"schemas\":\u007b\"HALLink\":\u007b\"type\":\"object\",\"properties\":\u007b\"href\":\u007b\"type\":\"string\"},\"templated\":\u007b\"type\":\"boolean\"},\"name\":\u007b\"type\":\"string\"},\"title\":\u007b\"type\":\"string\"},\"type\":\u007b\"type\":\"string\"},\"deprecation\":\u007b\"type\":\"string\"},\"profile\":\u007b\"type\":\"string\"},\"hreflang\":\u007b\"type\":\"string\"}},\"required\":[\"href\"],\"additionalProperties\":false},\"HALLinks\":\u007b\"type\":\"object\",\"properties\":\u007b\"self\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"start\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"collection\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"status\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"curies\":\u007b\"type\":\"array\",\"items\":\u007b\"type\":\"object\",\"properties\":\u007b\"href\":\u007b\"type\":\"string\"},\"templated\":\u007b\"type\":\"boolean\",\"enum\":[true]},\"name\":\u007b\"type\":\"string\"},\"title\":\u007b\"type\":\"string\"},\"type\":\u007b\"type\":\"string\"},\"deprecation\":\u007b\"type\":\"string\"},\"profile\":\u007b\"type\":\"string\"},\"hreflang\":\u007b\"type\":\"string\"}},\"required\":[\"href\",\"templated\",\"name\"],\"additionalProperties\":false}}},\"required\":[\"self\"],\"additionalProperties\":\u007b\"anyOf\":[\u007b\"$ref\":\"#/components/schemas/HALLink\"},\u007b\"type\":\"array\",\"items\":\u007b\"$ref\":\"#/components/schemas/HALLink\"}}]}}}}}");
+    for (const item of items) expect(item).to.have.jsonSchema(schema, { strict: false });
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

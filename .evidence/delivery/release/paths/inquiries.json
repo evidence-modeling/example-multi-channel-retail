@@ -205,16 +205,17 @@
             "properties": {
               "quantity": {
                 "description": "询价数量",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "询价数量",
                 "type": "integer"
               },
               "sku": {
                 "description": "询价商品",
+                "title": "询价商品",
                 "type": "string"
               },
               "sku_id": {
                 "description": "商品规格的实例 ID",
+                "title": "商品规格",
                 "type": "string"
               }
             },
