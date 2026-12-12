@@ -11,7 +11,8 @@
       ],
       "ev:confirm-receipt": {
         "href": "/purchase-orders/{contractId}/receipt/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记签收凭证"
       },
       "ev:confirmations": [
         {
@@ -32,6 +33,9 @@
       "self": {
         "href": "/receipt-requests/{receiptRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-04-04T09:00:00Z",

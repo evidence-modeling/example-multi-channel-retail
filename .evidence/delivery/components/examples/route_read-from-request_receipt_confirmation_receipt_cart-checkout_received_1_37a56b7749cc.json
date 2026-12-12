@@ -23,6 +23,9 @@
       "self": {
         "href": "/receipt-confirmations/{receiptConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-04-03T09:00:00Z",

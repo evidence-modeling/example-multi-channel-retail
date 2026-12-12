@@ -15,7 +15,8 @@
       },
       "ev:confirm-shipment": {
         "href": "/purchase-orders/{contractId}/shipment/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记发货凭证"
       },
       "ev:confirmations": [
         {
@@ -43,6 +44,9 @@
       "self": {
         "href": "/shipment-requests/{shipmentRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-04-04T09:00:00Z",

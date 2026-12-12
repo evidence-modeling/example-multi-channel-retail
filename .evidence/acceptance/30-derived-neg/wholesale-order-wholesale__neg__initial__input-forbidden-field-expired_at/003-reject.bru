@@ -11,7 +11,7 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: 8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39
   x-evidence-actor: primary
@@ -28,6 +28,15 @@ body:json {
 assert {
   res.status: eq 422
   res.body?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.pointer: eq "/expired_at"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

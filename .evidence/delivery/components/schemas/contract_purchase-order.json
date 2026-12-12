@@ -14,6 +14,9 @@
         "self": {
           "href": "/purchase-orders/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "basket_total_minor": 1800,
@@ -36,6 +39,9 @@
         "self": {
           "href": "/purchase-orders/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-73-69-67-6e",
@@ -49,18 +55,10 @@
       "$ref": "./HALLinks.json"
     },
     "basket_total_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "组合成交额（分）"
+      "description": "组合成交额（分）",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "id": {
       "description": "凭证编号",
@@ -83,18 +81,10 @@
       "type": "string"
     },
     "unit_price_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "成交单价（分）"
+      "description": "成交单价（分）",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     }
   },
   "required": [

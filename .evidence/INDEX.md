@@ -16,6 +16,13 @@ Acceptance exports include the native suite, Bruno collection and index,
 `.evidence/acceptance/evidence.arazzo.json` (Arazzo 1.1), and output digests.
 Partial exports may omit the OpenAPI release or the complete acceptance tree.
 
+## Frontend Clients
+
+- Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same entry file. Keep its relative schema and path files together.
+- When published, start at `GET /` with `Accept: application/hal+json, application/problem+json`. Follow collection links, read `_embedded` arrays and use the advertised pagination links.
+- Show an action only while its `ev:` relation is present in the current representation's `_links`. Use its `title` and `href`, and get the method and input constraints from OpenAPI.
+- For `application/problem+json`, map each `errors[].pointer` to the corresponding form field. Use its detail or code, and show the overall `detail` for errors without a field.
+
 ## Verification Rhythm
 
 1. From the project root, run each affected slice's `bruno.prefixCommand` and `bruno.inPlaceDerived[].command`. If the prefix omits the canonical GET, verify it separately against the POST result.

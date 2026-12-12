@@ -1,0 +1,182 @@
+{
+  "properties": {
+    "_links": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "deprecation": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "hreflang": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              },
+              "templated": {
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "href"
+            ],
+            "type": "object"
+          },
+          {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "type": "object"
+    },
+    "capabilityRef": {
+      "additionalProperties": false,
+      "properties": {
+        "errorCode": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "roleRef": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "roleRef",
+        "operation"
+      ],
+      "type": "object"
+    },
+    "code": {
+      "enum": [
+        "route.missing",
+        "route.methodNotAllowed",
+        "request.malformed",
+        "request.notAcceptable",
+        "request.preconditionFailed",
+        "auth.unauthenticated",
+        "role.forbidden",
+        "resource.missing",
+        "input.invalid",
+        "input.forbiddenField",
+        "guard.rejected",
+        "invariant.violated",
+        "derivation.failed",
+        "state.conflict",
+        "idempotency.conflict",
+        "capability.missingProvider",
+        "capability.rejected",
+        "capability.contractViolation",
+        "internal.error"
+      ],
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "errors": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "pointer": {
+            "pattern": "^(?:\\/(?:[^~/]|~[01])*)*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pointer",
+          "code"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "failedRuleRef": {
+      "type": "string"
+    },
+    "instance": {
+      "format": "uri-reference",
+      "type": "string"
+    },
+    "status": {
+      "maximum": 599,
+      "minimum": 400,
+      "type": "integer"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "type": {
+      "format": "uri",
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status",
+    "detail",
+    "instance",
+    "code"
+  ],
+  "type": "object"
+}

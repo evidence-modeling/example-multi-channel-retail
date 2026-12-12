@@ -11,7 +11,8 @@
       ],
       "ev:confirm-payment": {
         "href": "/purchase-orders/{contractId}/payment/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记支付货款凭证"
       },
       "ev:confirmations": [
         {
@@ -32,6 +33,9 @@
       "self": {
         "href": "/payment-requests/{paymentRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-04-04T09:00:00Z",

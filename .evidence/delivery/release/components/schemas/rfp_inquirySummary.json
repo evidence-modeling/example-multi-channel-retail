@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "quantity": {
+      "description": "询价数量",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "sku": {
+      "description": "询价商品",
+      "type": "string"
+    },
+    "sku_id": {
+      "description": "商品规格的实例 ID",
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id",
+    "sku",
+    "sku_id"
+  ],
+  "type": "object"
+}

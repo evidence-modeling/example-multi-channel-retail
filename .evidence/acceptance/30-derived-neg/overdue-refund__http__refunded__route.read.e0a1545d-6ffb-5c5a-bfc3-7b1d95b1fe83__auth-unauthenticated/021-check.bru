@@ -11,13 +11,15 @@ get {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-asof: {{asOf_2}}
 }
 
 assert {
   res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
 }
 
 script:pre-request {
@@ -44,6 +46,12 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
   const originOf = value => /^https?:\/\/[^/\s?#]+/i.exec(value)?.[0].toLowerCase();
   if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

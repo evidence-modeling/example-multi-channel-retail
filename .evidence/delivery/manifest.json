@@ -3,16 +3,16 @@
   "modelId": "multi-channel-retail",
   "outputs": {
     "components/examples/route_branch-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_e1771c8381c9.json": {
-      "bytes": 1221,
-      "sha256": "8e5c4e97e0292290595c24033435972f249f2bb9a563c5779a240379678aff73"
+      "bytes": 1312,
+      "sha256": "e8d78dd74e5a14d755864d1e25b5df60249f3812cbf972e29b4eaf60ad8843c1"
     },
     "components/examples/route_branch-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_edb5815a6ba7.json": {
       "bytes": 56,
       "sha256": "d689a67b8780c61b0d3f8a350938c09f32016af8938284496b2120043b1cb6a3"
     },
     "components/examples/route_confirm_confirmation_payment_cart-checkout_paid_1_02914a4875f8.json": {
-      "bytes": 870,
-      "sha256": "1202fce02949ed68f82eab1c48b4af40540d04dba6fddea635c78bcb70ad1168"
+      "bytes": 1000,
+      "sha256": "4e4140f3cb2d80a9349c4d07ecdbb761c2fe99a21aa074066e170073d1d2699c"
     },
     "components/examples/route_confirm_confirmation_payment_cart-checkout_paid_1_a22d01f75ca2.json": {
       "bytes": 53,
@@ -23,36 +23,36 @@
       "sha256": "5feae250204c8012b92847fd87a904deb5e173be0668b1ab059b6818fb9f9980"
     },
     "components/examples/route_confirm_confirmation_payment_wholesale-order_paid_2_77788e4421cf.json": {
-      "bytes": 878,
-      "sha256": "2196d41bcda473c4ffae03d97d6bf33cb099fb8dc9cfae6c6adec35db4ce4588"
+      "bytes": 1008,
+      "sha256": "c14117a192d025448c8f2798fda8d8e0ed4c4d4b51048212bf65e5b582005635"
     },
     "components/examples/route_confirm_confirmation_receipt_cart-checkout_received_1_c5fabfd286de.json": {
       "bytes": 57,
       "sha256": "8b448f490db896b9d478d8c8eadab8530b04b1c47a35fc810de6c0346f07bb57"
     },
     "components/examples/route_confirm_confirmation_receipt_cart-checkout_received_1_ffc4d8548ad9.json": {
-      "bytes": 762,
-      "sha256": "7a0d13ccf10f24c30bf48474f160bd2bc5cd8f31e21c1514b2759c13da692c38"
+      "bytes": 808,
+      "sha256": "d139818f54887fe2d8fb5a579db148ee5795f9c5e4bbb834cf5a4bf285c05e3c"
     },
     "components/examples/route_confirm_confirmation_receipt_wholesale-order_received_2_ab667d5e83dc.json": {
       "bytes": 59,
       "sha256": "d9bf619811848346c19837e538d356992c9df3eca1a525dd3d07b2b25865d456"
     },
     "components/examples/route_confirm_confirmation_receipt_wholesale-order_received_2_e94ffc54d3b7.json": {
-      "bytes": 770,
-      "sha256": "66e84084d5da65300460aace311354ac1fa86500c7387c5294aeb73e13808183"
+      "bytes": 816,
+      "sha256": "df8ea5f2bbadfdb83900a1b2abafa87a5b4a3ea95b81cedce03afc1c5306e15d"
     },
     "components/examples/route_confirm_confirmation_refund_overdue-refund_refunded_1_049a1a796923.json": {
-      "bytes": 761,
-      "sha256": "fe16a8e4f1210b08ff47a63c657dbd7db42c216f8dd35be69cc6d1fbdcc9ab61"
+      "bytes": 807,
+      "sha256": "61e2c476700c6e7748ff004aa6c73453c14ed6259d97d1615bd9487f2daf4918"
     },
     "components/examples/route_confirm_confirmation_refund_overdue-refund_refunded_1_cc1e6b6c827b.json": {
       "bytes": 58,
       "sha256": "95aca8c7a64e4350ef747f36d9e924bcd98a71796667521e83ef455f77ce72a4"
     },
     "components/examples/route_confirm_confirmation_shipment_cart-checkout_sent_1_423f8caa83e4.json": {
-      "bytes": 873,
-      "sha256": "f2af70523801d46689e660f7adee85e4dd2c1b844126746d167123f41032b3f4"
+      "bytes": 1003,
+      "sha256": "cfdcb6c49814f5008bb917e2f6a7fb6a5e2a6f6cc66ccf95e389b05edd7e541c"
     },
     "components/examples/route_confirm_confirmation_shipment_cart-checkout_sent_1_c9dd5d922f17.json": {
       "bytes": 53,
@@ -63,60 +63,68 @@
       "sha256": "e9bf3ae9e4b107fb4ce8b70600aaa4faa537d088478ba99d34c5e5bb1eb298ff"
     },
     "components/examples/route_confirm_confirmation_shipment_wholesale-order_sent_2_4840f1806082.json": {
-      "bytes": 881,
-      "sha256": "606a1091ffa22c38ad5276ca43e595df14f1ecb95c893d2a1bb7ca70e246df1f"
+      "bytes": 1011,
+      "sha256": "c298ec9d2c5ed33233387641d62f75db32f580740bb671c47b2f8bd7129d9205"
+    },
+    "components/examples/route_list_proposal_cart_cart-checkout-online_cart_1_e348fa6c98af.json": {
+      "bytes": 1478,
+      "sha256": "7380cf1dfea517b69ad91d55af0e4ba4f536f142072e55986b2d45c7818df115"
     },
     "components/examples/route_list_proposal_final-quotation_wholesale-order-wholesale_final_1_5ff1b41aa9bd.json": {
-      "bytes": 1072,
-      "sha256": "4ce52a82bd9b285aa2151c66f408b81a923558f909ec1ab5408586158276bbb9"
+      "bytes": 1624,
+      "sha256": "ffb93fab8e10dc2262b72f46a64fa00d7f64e629ab4f1f82431738363fe093bc"
     },
     "components/examples/route_list_proposal_initial-quotation_wholesale-order-wholesale_initial_1_697acb400c6f.json": {
-      "bytes": 1081,
-      "sha256": "6771b304bf04525cc8b4dffa97aefe01aa3171e04daef62afa6446289520f920"
+      "bytes": 1615,
+      "sha256": "cdfa5ea64ff03b2b32770c4e84578b7eadd662faa234b7f19e37270183be6591"
     },
     "components/examples/route_list_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_5bae58e147b5.json": {
-      "bytes": 1086,
-      "sha256": "12804f641920fc88ed2977f94e837aaa72d449292fd7e6c79c111d72dead3bf3"
+      "bytes": 1671,
+      "sha256": "2e5d5f3979d24c46e4ae6f4be3cda3b5bef015197c596208af7e4fef9e8c304f"
+    },
+    "components/examples/route_list_rfp_inquiry_wholesale-order-wholesale_inquire_1_3e150ac605e6.json": {
+      "bytes": 1424,
+      "sha256": "a9069ddc4945f190918363e780b9e045af19d8fe6fdae05b0959e17a2d58fcbe"
     },
     "components/examples/route_list_thing_sku_cart-checkout-online_cup_2_86e3a2b01013.json": {
-      "bytes": 793,
-      "sha256": "1dfdda64c046edbf5978a6cf71c3c93bdb61bb656b3b18ba3e04ef06d7dfbf01"
+      "bytes": 1165,
+      "sha256": "e631d607f061ac83ca3f6813b1aa0caa67aa336eaa4837e7f10345d09e371bfc"
     },
     "components/examples/route_list_thing_sku_cart-checkout-online_tea_1_0580fd31b43c.json": {
-      "bytes": 794,
-      "sha256": "a73f1760190bcfb0d17c2d507c122c9e3dec3a00160bc5639a1f5f700857161c"
+      "bytes": 1166,
+      "sha256": "d97ba29d01061dd93cbfae1b6cbcb8298c6dd0521573309f26f36995826b24f6"
     },
     "components/examples/route_list_thing_sku_wholesale-order-wholesale_tea_3_a9831548e306.json": {
-      "bytes": 799,
-      "sha256": "b0064e74d0637e1c2867ebcf4082fbc88322630e8fbd9620506dc32e9fea2726"
+      "bytes": 1171,
+      "sha256": "3989712b95e3ce109c2ad748bd1e660780ed866cd3f3a4fb3f1c7e4f24d5ba3f"
     },
     "components/examples/route_open_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_b9aa9905226b.json": {
-      "bytes": 1006,
-      "sha256": "fa0e9a879095ce46f9e22af02abcdf325cf270eb883d78e0715dc522139e2d81"
+      "bytes": 1109,
+      "sha256": "6bda1bb2442040ffa9f47ccaa1c94c7f35997ec090085db25762e790bb658388"
     },
     "components/examples/route_open_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_c0d00c58bd8c.json": {
       "bytes": 99,
       "sha256": "813f62096c458d982656c806c60bcb7e07cee9dccf2f7e671c99612ab84b4e3c"
     },
     "components/examples/route_open_rfp_inquiry_wholesale-order-wholesale_inquire_1_156e57911c8d.json": {
-      "bytes": 1047,
-      "sha256": "a6abc96a7ac74c6e2a28f528da15274df2c0ea409dccbf7e380ee620caa10006"
+      "bytes": 1213,
+      "sha256": "3874411dfd4ad30f24be3777c2582a2d0f47f0c0084ace9534a1fa299072584c"
     },
     "components/examples/route_open_rfp_inquiry_wholesale-order-wholesale_inquire_1_2182311ad192.json": {
       "bytes": 129,
       "sha256": "bb2197ddab15d88ceccceb4a58f336b41e4b8df61b2542b1d82cc36813b629c5"
     },
     "components/examples/route_propose_proposal_cart_cart-checkout-online_cart_1_bb3599d0aa27.json": {
-      "bytes": 1082,
-      "sha256": "084c4a40b67b2b4ef105fbb8ec6553fac9efeb188e2a0fabc0f6efbe5b99e605"
+      "bytes": 1259,
+      "sha256": "a7b9208b8ecf0766c64e9b00a84e930f190de62c45af66e5f08d8dba398d5b1e"
     },
     "components/examples/route_propose_proposal_cart_cart-checkout-online_cart_1_d31c0348d0d4.json": {
       "bytes": 111,
       "sha256": "c990ab6d67b12ccbdc94d23c1a3d3884386c37654c588a3436134d3e74b2b3ef"
     },
     "components/examples/route_propose_proposal_final-quotation_wholesale-order-wholesale_final_1_1f02443b027b.json": {
-      "bytes": 1020,
-      "sha256": "e2af1a82388561d9186f6a09059537df50fd6584fb2801a5f643d7fc1eab97e6"
+      "bytes": 1132,
+      "sha256": "c6da392c798694bed17af4fb223f45d1db92dbae35ec15dab0fb2e3ce2970cd3"
     },
     "components/examples/route_propose_proposal_final-quotation_wholesale-order-wholesale_final_1_7b454fd8c077.json": {
       "bytes": 97,
@@ -127,292 +135,292 @@
       "sha256": "78e785aa8fa0892ac40db8c425b47c33fe9f630063cc519d2a5b33b55d97e254"
     },
     "components/examples/route_propose_proposal_initial-quotation_wholesale-order-wholesale_initial_1_92705568cd2c.json": {
-      "bytes": 1003,
-      "sha256": "5302b124123e71f2ff16ab451b30376896a67372591be0a1f6d10e04cfcea572"
+      "bytes": 1106,
+      "sha256": "4b753e36444ffab832b51cb0b7bd2deb1246a5eb4d921039a780fdf72abc5123"
     },
     "components/examples/route_read-from-contract_purchase-order_request_payment_cart-checkout_pay_1_0d04aac243ba.json": {
-      "bytes": 1094,
-      "sha256": "ca3a6c4411857d0d188389cfcd9d6718e5211cb89a6f8de8de28d31604cec40d"
+      "bytes": 1185,
+      "sha256": "29e676a6f296e2ff393c221e12cdd2558107d931febfe3fe19c0a435b636cdd8"
     },
     "components/examples/route_read-from-contract_purchase-order_request_payment_wholesale-order_pay_2_64d5b712cd0f.json": {
-      "bytes": 1102,
-      "sha256": "d275e710859cf8c37ece3be9b2f9804e8dcee016ee234d71e60ec7f62d179058"
+      "bytes": 1193,
+      "sha256": "62dd2575fa0f177f96a5ce856715e2e107e5ca084ee314a5b671869bfd8d7dea"
     },
     "components/examples/route_read-from-contract_purchase-order_request_receipt_cart-checkout_receive_1_c910867085a4.json": {
-      "bytes": 1110,
-      "sha256": "bf1bd5b75a1e727f0f50089156c209a337c998d166b978cd9edb22f2724a7fc6"
+      "bytes": 1195,
+      "sha256": "0dcc5551fe3400c2f95dda697a0729b0077357ef497ea877444c1da76f6e4aab"
     },
     "components/examples/route_read-from-contract_purchase-order_request_receipt_wholesale-order_receive_2_6c6bbd6762d4.json": {
-      "bytes": 1118,
-      "sha256": "5142b9b9716806583a80c69626cd4a7d78468343d27f23078aa6d2795435e22b"
+      "bytes": 1203,
+      "sha256": "598534329902a214c3889fe0444558cc13fb6f984571008293e5e86f8f286ae4"
     },
     "components/examples/route_read-from-contract_purchase-order_request_shipment_cart-checkout_ship_1_788773d1a37f.json": {
-      "bytes": 1432,
-      "sha256": "a3cd711c16c06b5f3f247761c6d85ea76367e5583e3523eaac942dae76960f6c"
+      "bytes": 1517,
+      "sha256": "4452ac6bb0908b18d461fa84ef9a70da21fef6b4c35b46ea91ae9a6d8360ba39"
     },
     "components/examples/route_read-from-contract_purchase-order_request_shipment_wholesale-order_ship_2_c3a4dbe5bde1.json": {
-      "bytes": 1440,
-      "sha256": "317ff90214aa5dec808c79f25f5d79b8851f7dd58ea5428cad657f36f14c4be7"
+      "bytes": 1525,
+      "sha256": "6aaff318a9b797a8b6de583e6bb0ae4f80a804ab867bd82d8ca937bef8146b43"
     },
     "components/examples/route_read-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_31a03c9584da.json": {
-      "bytes": 917,
-      "sha256": "fc9806719988bfdefcc2c9b5ce7995a2f1cfe9c6698c2a89d9c59f259e3f516c"
+      "bytes": 1221,
+      "sha256": "cbbe25091e3372ee013112a70c2e8348c6a80e0843e7db0c04ce713ecb9d266e"
     },
     "components/examples/route_read-from-proposal_cart_contract_purchase-order_wholesale-order_sign_2_150bd439abcb.json": {
-      "bytes": 925,
-      "sha256": "542fabea6417c1efbd67b7ec1727e5d29bb088f1367a5616fe788cdc59931871"
+      "bytes": 1229,
+      "sha256": "d4fbfe318db2da909237760cfb1e972231f22b45ccb4a18b6e0edb0bd9ce2b3e"
     },
     "components/examples/route_read-from-proposal_final-quotation_contract_purchase-order_cart-checkout_sign_1_a6af0016413a.json": {
-      "bytes": 917,
-      "sha256": "fc9806719988bfdefcc2c9b5ce7995a2f1cfe9c6698c2a89d9c59f259e3f516c"
+      "bytes": 1221,
+      "sha256": "cbbe25091e3372ee013112a70c2e8348c6a80e0843e7db0c04ce713ecb9d266e"
     },
     "components/examples/route_read-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_2_98cadf9d5252.json": {
-      "bytes": 925,
-      "sha256": "542fabea6417c1efbd67b7ec1727e5d29bb088f1367a5616fe788cdc59931871"
+      "bytes": 1229,
+      "sha256": "d4fbfe318db2da909237760cfb1e972231f22b45ccb4a18b6e0edb0bd9ce2b3e"
     },
     "components/examples/route_read-from-request_payment_confirmation_payment_cart-checkout_paid_1_5653561a1911.json": {
-      "bytes": 870,
-      "sha256": "1202fce02949ed68f82eab1c48b4af40540d04dba6fddea635c78bcb70ad1168"
+      "bytes": 1000,
+      "sha256": "4e4140f3cb2d80a9349c4d07ecdbb761c2fe99a21aa074066e170073d1d2699c"
     },
     "components/examples/route_read-from-request_payment_confirmation_payment_wholesale-order_paid_2_1bcf6d49d031.json": {
-      "bytes": 878,
-      "sha256": "2196d41bcda473c4ffae03d97d6bf33cb099fb8dc9cfae6c6adec35db4ce4588"
+      "bytes": 1008,
+      "sha256": "c14117a192d025448c8f2798fda8d8e0ed4c4d4b51048212bf65e5b582005635"
     },
     "components/examples/route_read-from-request_receipt_confirmation_receipt_cart-checkout_received_1_37a56b7749cc.json": {
-      "bytes": 762,
-      "sha256": "7a0d13ccf10f24c30bf48474f160bd2bc5cd8f31e21c1514b2759c13da692c38"
+      "bytes": 808,
+      "sha256": "d139818f54887fe2d8fb5a579db148ee5795f9c5e4bbb834cf5a4bf285c05e3c"
     },
     "components/examples/route_read-from-request_receipt_confirmation_receipt_wholesale-order_received_2_310eff20e240.json": {
-      "bytes": 770,
-      "sha256": "66e84084d5da65300460aace311354ac1fa86500c7387c5294aeb73e13808183"
+      "bytes": 816,
+      "sha256": "df8ea5f2bbadfdb83900a1b2abafa87a5b4a3ea95b81cedce03afc1c5306e15d"
     },
     "components/examples/route_read-from-request_refund_confirmation_refund_overdue-refund_refunded_1_35622252e43c.json": {
-      "bytes": 761,
-      "sha256": "fe16a8e4f1210b08ff47a63c657dbd7db42c216f8dd35be69cc6d1fbdcc9ab61"
+      "bytes": 807,
+      "sha256": "61e2c476700c6e7748ff004aa6c73453c14ed6259d97d1615bd9487f2daf4918"
     },
     "components/examples/route_read-from-request_shipment-relation_request_refund-request_shipment_request_refund_overdue-refund_refund_1_0db636be24dd.json": {
-      "bytes": 1221,
-      "sha256": "8e5c4e97e0292290595c24033435972f249f2bb9a563c5779a240379678aff73"
+      "bytes": 1312,
+      "sha256": "e8d78dd74e5a14d755864d1e25b5df60249f3812cbf972e29b4eaf60ad8843c1"
     },
     "components/examples/route_read-from-request_shipment_confirmation_shipment_cart-checkout_sent_1_68d85cfb01d3.json": {
-      "bytes": 873,
-      "sha256": "f2af70523801d46689e660f7adee85e4dd2c1b844126746d167123f41032b3f4"
+      "bytes": 1003,
+      "sha256": "cfdcb6c49814f5008bb917e2f6a7fb6a5e2a6f6cc66ccf95e389b05edd7e541c"
     },
     "components/examples/route_read-from-request_shipment_confirmation_shipment_wholesale-order_sent_2_de6079d96437.json": {
-      "bytes": 881,
-      "sha256": "606a1091ffa22c38ad5276ca43e595df14f1ecb95c893d2a1bb7ca70e246df1f"
+      "bytes": 1011,
+      "sha256": "c298ec9d2c5ed33233387641d62f75db32f580740bb671c47b2f8bd7129d9205"
     },
     "components/examples/route_read_confirmation_payment_cart-checkout_paid_1.json": {
-      "bytes": 465,
-      "sha256": "4702fccceb22ce9966f15a8ac555656d4281d8bfa12c96ebcc09fbc295d31cf6"
+      "bytes": 511,
+      "sha256": "eb5e1df29d956507e24a725f02b479b1bc0cd3d36821dca73fec42351c7cd487"
     },
     "components/examples/route_read_confirmation_payment_cart-checkout_paid_1_8c11297799f3.json": {
-      "bytes": 870,
-      "sha256": "1202fce02949ed68f82eab1c48b4af40540d04dba6fddea635c78bcb70ad1168"
+      "bytes": 1000,
+      "sha256": "4e4140f3cb2d80a9349c4d07ecdbb761c2fe99a21aa074066e170073d1d2699c"
     },
     "components/examples/route_read_confirmation_payment_wholesale-order_paid_2.json": {
-      "bytes": 473,
-      "sha256": "98eb9a3ce6d17c1eb09f6aae67edffb91f66cea07532f070e57550019e6b79b0"
+      "bytes": 519,
+      "sha256": "87339b33cffa7c7d4a961e3b39f5832fc24d802498944f1f1202e6956627c882"
     },
     "components/examples/route_read_confirmation_payment_wholesale-order_paid_2_1adf94d183a2.json": {
-      "bytes": 878,
-      "sha256": "2196d41bcda473c4ffae03d97d6bf33cb099fb8dc9cfae6c6adec35db4ce4588"
+      "bytes": 1008,
+      "sha256": "c14117a192d025448c8f2798fda8d8e0ed4c4d4b51048212bf65e5b582005635"
     },
     "components/examples/route_read_confirmation_receipt_cart-checkout_received_1.json": {
-      "bytes": 481,
-      "sha256": "563f651db18634648bf6d004c6c4f4f5032aa1a9404264d3a6fc8162e072e20c"
+      "bytes": 527,
+      "sha256": "f0be489e5c0dadbf3e1c1ce1b433e3e8e60adbf30f06badd9a5c36446178899e"
     },
     "components/examples/route_read_confirmation_receipt_cart-checkout_received_1_be232f22cfa5.json": {
-      "bytes": 762,
-      "sha256": "7a0d13ccf10f24c30bf48474f160bd2bc5cd8f31e21c1514b2759c13da692c38"
+      "bytes": 808,
+      "sha256": "d139818f54887fe2d8fb5a579db148ee5795f9c5e4bbb834cf5a4bf285c05e3c"
     },
     "components/examples/route_read_confirmation_receipt_wholesale-order_received_2.json": {
-      "bytes": 489,
-      "sha256": "36b6555e7c18e1dda22d436a072a2bec149677e20ef0ca981f543a75176b67fb"
+      "bytes": 535,
+      "sha256": "e8cd79ead8f766a8a46d3c4a74378f0b0c022a4b6a332e2869386bb6e31faa47"
     },
     "components/examples/route_read_confirmation_receipt_wholesale-order_received_2_32211d994233.json": {
-      "bytes": 770,
-      "sha256": "66e84084d5da65300460aace311354ac1fa86500c7387c5294aeb73e13808183"
+      "bytes": 816,
+      "sha256": "df8ea5f2bbadfdb83900a1b2abafa87a5b4a3ea95b81cedce03afc1c5306e15d"
     },
     "components/examples/route_read_confirmation_refund_overdue-refund_refunded_1.json": {
-      "bytes": 483,
-      "sha256": "f4bc817da3122990ff29b158475e89f1b822a1971cfbc1158680124677202a5e"
+      "bytes": 529,
+      "sha256": "46623f91c36b7b5974d51bde59955f0b64b4c03bf0755a3bab04cdb35a75ed6d"
     },
     "components/examples/route_read_confirmation_refund_overdue-refund_refunded_1_9f8b124f479c.json": {
-      "bytes": 761,
-      "sha256": "fe16a8e4f1210b08ff47a63c657dbd7db42c216f8dd35be69cc6d1fbdcc9ab61"
+      "bytes": 807,
+      "sha256": "61e2c476700c6e7748ff004aa6c73453c14ed6259d97d1615bd9487f2daf4918"
     },
     "components/examples/route_read_confirmation_shipment_cart-checkout_sent_1.json": {
-      "bytes": 467,
-      "sha256": "9d99ca50099405212dcb7cd3185eb96aec4e9e880268eac54dd85fd2bfffdccb"
+      "bytes": 513,
+      "sha256": "1a758d02a2ef76a48cb5d339391cb0f095c2049ae4a79c416d2b8a11f2b3c4a1"
     },
     "components/examples/route_read_confirmation_shipment_cart-checkout_sent_1_a2a269b2409b.json": {
-      "bytes": 873,
-      "sha256": "f2af70523801d46689e660f7adee85e4dd2c1b844126746d167123f41032b3f4"
+      "bytes": 1003,
+      "sha256": "cfdcb6c49814f5008bb917e2f6a7fb6a5e2a6f6cc66ccf95e389b05edd7e541c"
     },
     "components/examples/route_read_confirmation_shipment_wholesale-order_sent_2.json": {
-      "bytes": 475,
-      "sha256": "1480e019129d97324098b46070d381114cf73ec2c03d158db0384f76a9773871"
+      "bytes": 521,
+      "sha256": "55fd485b32a816ce66eff2e28a8f4ff357ce2b6993bc07d6ea1b6867e9eec452"
     },
     "components/examples/route_read_confirmation_shipment_wholesale-order_sent_2_652adc0d6a67.json": {
-      "bytes": 881,
-      "sha256": "606a1091ffa22c38ad5276ca43e595df14f1ecb95c893d2a1bb7ca70e246df1f"
+      "bytes": 1011,
+      "sha256": "c298ec9d2c5ed33233387641d62f75db32f580740bb671c47b2f8bd7129d9205"
     },
     "components/examples/route_read_contract_purchase-order_cart-checkout_sign_1.json": {
-      "bytes": 532,
-      "sha256": "9178c5e14db1fd3767241ec708781d52498b57d348ef167fd948b4bc172450e0"
+      "bytes": 578,
+      "sha256": "4c3b06230069f1bbcfa836131baed14cbcfc431b6d50ffbd129f48775df4518b"
     },
     "components/examples/route_read_contract_purchase-order_cart-checkout_sign_1_68a2a72513cf.json": {
-      "bytes": 1407,
-      "sha256": "d78c7d2f30a2cdffe5ed0dd21fcb3fe9801a1352e9b6a9b78388cd614727459f"
+      "bytes": 1711,
+      "sha256": "e0ff7c6aad1fdfc2e9c21cf5efb48a089498c754e40715e7ded95fdce6e98f75"
     },
     "components/examples/route_read_contract_purchase-order_wholesale-order_sign_2.json": {
-      "bytes": 500,
-      "sha256": "d185703119fdc189f78e21c1e7a0bc3e9958ec8a55756da78780654ca7f4331b"
+      "bytes": 546,
+      "sha256": "41397904831ddf50833379dfa10f8171c0129a6198125ea987fc2dcf373bb263"
     },
     "components/examples/route_read_contract_purchase-order_wholesale-order_sign_2_59b731cb7264.json": {
-      "bytes": 1375,
-      "sha256": "25a9b6b75751635506cb6e050b9f4d7dadb876c45da2b3607e879d6275e5b22c"
+      "bytes": 1679,
+      "sha256": "3fc39225da58ee835888ef75b70bface38faefd27aa03446557d3bb89842d7e6"
     },
     "components/examples/route_read_proposal_cart_cart-checkout-online_cart_1.json": {
-      "bytes": 638,
-      "sha256": "4b6e195095aea534eb42cd182959700cbe00103ea55d43f4d50b7a7b2003b12d"
+      "bytes": 684,
+      "sha256": "2908566772e7848064867cfe2b7987f438e36eea4d8300bbe29c714fe79b209e"
     },
     "components/examples/route_read_proposal_cart_cart-checkout-online_cart_1_310fd4dc77ae.json": {
-      "bytes": 1082,
-      "sha256": "084c4a40b67b2b4ef105fbb8ec6553fac9efeb188e2a0fabc0f6efbe5b99e605"
+      "bytes": 1259,
+      "sha256": "a7b9208b8ecf0766c64e9b00a84e930f190de62c45af66e5f08d8dba398d5b1e"
     },
     "components/examples/route_read_proposal_final-quotation_wholesale-order-wholesale_final_1.json": {
-      "bytes": 576,
-      "sha256": "5ece1a2160aadd2c395b5db7df3ad88c9d968d30fa2780160e7ccad47d770352"
+      "bytes": 622,
+      "sha256": "3c8df62a7a959964a62d2bfbc7adec0da306da6cdd8c49f8e5473609be5d489c"
     },
     "components/examples/route_read_proposal_final-quotation_wholesale-order-wholesale_final_1_29d8989ffe1d.json": {
-      "bytes": 1020,
-      "sha256": "e2af1a82388561d9186f6a09059537df50fd6584fb2801a5f643d7fc1eab97e6"
+      "bytes": 1132,
+      "sha256": "c6da392c798694bed17af4fb223f45d1db92dbae35ec15dab0fb2e3ce2970cd3"
     },
     "components/examples/route_read_proposal_initial-quotation_wholesale-order-wholesale_initial_1.json": {
-      "bytes": 589,
-      "sha256": "1a17ff4c916ee6a43e5d4a0bd1941dde9daab5c5cc46cafed82e7d8b8f4e05b9"
+      "bytes": 635,
+      "sha256": "6ee58a5e8cbec328f55d91c833e5838994eddec847efd32c7a989665aa078dcb"
     },
     "components/examples/route_read_proposal_initial-quotation_wholesale-order-wholesale_initial_1_805f9491bf98.json": {
-      "bytes": 1003,
-      "sha256": "5302b124123e71f2ff16ab451b30376896a67372591be0a1f6d10e04cfcea572"
+      "bytes": 1106,
+      "sha256": "4b753e36444ffab832b51cb0b7bd2deb1246a5eb4d921039a780fdf72abc5123"
     },
     "components/examples/route_read_request_payment_cart-checkout_pay_1.json": {
-      "bytes": 491,
-      "sha256": "59e061d0ff0c960a12cf3a2d83dc93272b891939f249ba9045b175bf99860c8e"
+      "bytes": 537,
+      "sha256": "6168034dc7637b1d3d3d26f40bafb0332236ce676cd0f250fb957f758481930c"
     },
     "components/examples/route_read_request_payment_cart-checkout_pay_1_da7984c882bc.json": {
-      "bytes": 1094,
-      "sha256": "ca3a6c4411857d0d188389cfcd9d6718e5211cb89a6f8de8de28d31604cec40d"
+      "bytes": 1185,
+      "sha256": "29e676a6f296e2ff393c221e12cdd2558107d931febfe3fe19c0a435b636cdd8"
     },
     "components/examples/route_read_request_payment_wholesale-order_pay_2.json": {
-      "bytes": 499,
-      "sha256": "770a80f9ddbe4457839f8d6f83193475671d2b1951b9220da7c14cd638c20307"
+      "bytes": 545,
+      "sha256": "542967827c8315c6434aae2497d5c76a05c469a85c3da55c063814de32e89eae"
     },
     "components/examples/route_read_request_payment_wholesale-order_pay_2_9848bd9df454.json": {
-      "bytes": 1102,
-      "sha256": "d275e710859cf8c37ece3be9b2f9804e8dcee016ee234d71e60ec7f62d179058"
+      "bytes": 1193,
+      "sha256": "62dd2575fa0f177f96a5ce856715e2e107e5ca084ee314a5b671869bfd8d7dea"
     },
     "components/examples/route_read_request_receipt_cart-checkout_receive_1.json": {
-      "bytes": 507,
-      "sha256": "b1af05172557ffa2e885b2b46e0ec942e57d37b827371beb945decf0054b0263"
+      "bytes": 553,
+      "sha256": "fb33ede8e69c0fe2c717a56597327511a1c074544d0c8dbe3013e0c57ae23332"
     },
     "components/examples/route_read_request_receipt_cart-checkout_receive_1_02fb865120f3.json": {
-      "bytes": 1110,
-      "sha256": "bf1bd5b75a1e727f0f50089156c209a337c998d166b978cd9edb22f2724a7fc6"
+      "bytes": 1195,
+      "sha256": "0dcc5551fe3400c2f95dda697a0729b0077357ef497ea877444c1da76f6e4aab"
     },
     "components/examples/route_read_request_receipt_wholesale-order_receive_2.json": {
-      "bytes": 515,
-      "sha256": "f5577dad46e8ca4ad0cf5a753b080cdd99bf3865d553731a40340ca1546f8efa"
+      "bytes": 561,
+      "sha256": "b6f04807f1241d2c7feaa324a104e1beae3abe7c850e1c5e2c196b3ec6ff0271"
     },
     "components/examples/route_read_request_receipt_wholesale-order_receive_2_6800a1bb5b24.json": {
-      "bytes": 1118,
-      "sha256": "5142b9b9716806583a80c69626cd4a7d78468343d27f23078aa6d2795435e22b"
+      "bytes": 1203,
+      "sha256": "598534329902a214c3889fe0444558cc13fb6f984571008293e5e86f8f286ae4"
     },
     "components/examples/route_read_request_refund_overdue-refund_refund_1.json": {
-      "bytes": 505,
-      "sha256": "ab19d580984ad8cbe94c79d3e875c996d7ee75d78b99b110e10fadf746a2d3b1"
+      "bytes": 551,
+      "sha256": "d3a7be9027e737e23e05cb496277a6904a159844c6805a3d6533a8a03a28af33"
     },
     "components/examples/route_read_request_refund_overdue-refund_refund_1_f736380e9062.json": {
-      "bytes": 1221,
-      "sha256": "8e5c4e97e0292290595c24033435972f249f2bb9a563c5779a240379678aff73"
+      "bytes": 1312,
+      "sha256": "e8d78dd74e5a14d755864d1e25b5df60249f3812cbf972e29b4eaf60ad8843c1"
     },
     "components/examples/route_read_request_shipment_cart-checkout_ship_1.json": {
-      "bytes": 497,
-      "sha256": "ad9d36859a81053e4e0013e434af913ca226e3c34224382f0970fa94f1316667"
+      "bytes": 543,
+      "sha256": "30954e580b94df9c3da1e15b3d475fbd581f989a3de33d901128c7525147b9d7"
     },
     "components/examples/route_read_request_shipment_cart-checkout_ship_1_2fb967e71182.json": {
-      "bytes": 1432,
-      "sha256": "a3cd711c16c06b5f3f247761c6d85ea76367e5583e3523eaac942dae76960f6c"
+      "bytes": 1517,
+      "sha256": "4452ac6bb0908b18d461fa84ef9a70da21fef6b4c35b46ea91ae9a6d8360ba39"
     },
     "components/examples/route_read_request_shipment_wholesale-order_ship_2.json": {
-      "bytes": 505,
-      "sha256": "af87412e4361e0960a4b3ad2dfba165a2c3dde1aae239a6987c9a91adbea3acd"
+      "bytes": 551,
+      "sha256": "f2ef65ac5b56a0eaf5e192f449cc0f3ff75883ce0b0958519da71e6244f7ac8a"
     },
     "components/examples/route_read_request_shipment_wholesale-order_ship_2_f740266bb118.json": {
-      "bytes": 1440,
-      "sha256": "317ff90214aa5dec808c79f25f5d79b8851f7dd58ea5428cad657f36f14c4be7"
+      "bytes": 1525,
+      "sha256": "6aaff318a9b797a8b6de583e6bb0ae4f80a804ab867bd82d8ca937bef8146b43"
     },
     "components/examples/route_read_rfp_counter-inquiry_wholesale-order-wholesale_counter_1.json": {
-      "bytes": 578,
-      "sha256": "99a24e412cf467f11c7e799739639b6f69fe0f859f749c52469d873b68093cc0"
+      "bytes": 624,
+      "sha256": "edb45e732159ac11bd355dca6968e8f445dc3441b8f3bc590204267639d54264"
     },
     "components/examples/route_read_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_590332fecb5e.json": {
-      "bytes": 1006,
-      "sha256": "fa0e9a879095ce46f9e22af02abcdf325cf270eb883d78e0715dc522139e2d81"
+      "bytes": 1109,
+      "sha256": "6bda1bb2442040ffa9f47ccaa1c94c7f35997ec090085db25762e790bb658388"
     },
     "components/examples/route_read_rfp_inquiry_wholesale-order-wholesale_inquire_1.json": {
-      "bytes": 600,
-      "sha256": "5cb71df1c0f0c583e61ce1bde1261ee24a81067fb2a32f7a7e134c1c737efe22"
+      "bytes": 646,
+      "sha256": "8daa0285b1ce88f27eed010438921f0e977e271549b6291eaa22b5d394e80b93"
     },
     "components/examples/route_read_rfp_inquiry_wholesale-order-wholesale_inquire_1_d808761d2841.json": {
-      "bytes": 1047,
-      "sha256": "a6abc96a7ac74c6e2a28f528da15274df2c0ea409dccbf7e380ee620caa10006"
+      "bytes": 1213,
+      "sha256": "3874411dfd4ad30f24be3777c2582a2d0f47f0c0084ace9534a1fa299072584c"
     },
     "components/examples/route_read_thing_sku_cart-checkout-online_cup_2.json": {
-      "bytes": 384,
-      "sha256": "7388d0b66f3de947886311f0d0ac54f6771b559fca04e861e95e9db8dc79d52d"
+      "bytes": 430,
+      "sha256": "2013138e1b29c8222456b3be80e51ddf1a3cdec78016ab5ecf1e5a28a38458db"
     },
     "components/examples/route_read_thing_sku_cart-checkout-online_cup_2_91311aa9f6de.json": {
-      "bytes": 384,
-      "sha256": "7388d0b66f3de947886311f0d0ac54f6771b559fca04e861e95e9db8dc79d52d"
+      "bytes": 485,
+      "sha256": "574277ce90bc8fcd7db6c4d6e568191f4388c48364110fc0d44dc4ea74c09357"
     },
     "components/examples/route_read_thing_sku_cart-checkout-online_tea_1.json": {
-      "bytes": 385,
-      "sha256": "d83df443ce7caf530b36e4f1e91d54873cb55b3bca67f4ea0d84da6416cf8c07"
+      "bytes": 431,
+      "sha256": "a72b3b48d86168938af32eaf3c138ea6fd80934851c1b9e8f85052685971951d"
     },
     "components/examples/route_read_thing_sku_cart-checkout-online_tea_1_9ef5b0f04451.json": {
-      "bytes": 385,
-      "sha256": "d83df443ce7caf530b36e4f1e91d54873cb55b3bca67f4ea0d84da6416cf8c07"
+      "bytes": 486,
+      "sha256": "c8e908cc5d14e40d77bafa82055828bd3b65de7b19dba81fe75a85ae29c04430"
     },
     "components/examples/route_read_thing_sku_wholesale-order-wholesale_tea_3.json": {
-      "bytes": 390,
-      "sha256": "75fbac91b0ec35afa6ade09f7a2253470521366cbc83f3092553d30f47490a5f"
+      "bytes": 436,
+      "sha256": "e7383a435d90f5b58c77847f8757212e5be632b400c4bcf241daad7a3b43934d"
     },
     "components/examples/route_read_thing_sku_wholesale-order-wholesale_tea_3_ca6de2f45d6e.json": {
-      "bytes": 390,
-      "sha256": "75fbac91b0ec35afa6ade09f7a2253470521366cbc83f3092553d30f47490a5f"
+      "bytes": 491,
+      "sha256": "55b777fd807f5373985b091d399411439665cd2e603beae381a30198c8c99012"
     },
     "components/examples/route_request_request_payment_cart-checkout_pay_1_cb52cd8d4a31.json": {
       "bytes": 52,
       "sha256": "9841de3f495099760581a0cfe90c92a2ed3af356c07d5597115dab6f78786b8c"
     },
     "components/examples/route_request_request_payment_cart-checkout_pay_1_eb8c1c355583.json": {
-      "bytes": 1094,
-      "sha256": "ca3a6c4411857d0d188389cfcd9d6718e5211cb89a6f8de8de28d31604cec40d"
+      "bytes": 1185,
+      "sha256": "29e676a6f296e2ff393c221e12cdd2558107d931febfe3fe19c0a435b636cdd8"
     },
     "components/examples/route_request_request_payment_wholesale-order_pay_2_813c2d3f2360.json": {
-      "bytes": 1102,
-      "sha256": "d275e710859cf8c37ece3be9b2f9804e8dcee016ee234d71e60ec7f62d179058"
+      "bytes": 1193,
+      "sha256": "62dd2575fa0f177f96a5ce856715e2e107e5ca084ee314a5b671869bfd8d7dea"
     },
     "components/examples/route_request_request_payment_wholesale-order_pay_2_ffa0e6faf5e1.json": {
       "bytes": 54,
       "sha256": "1456ef0cc87d18fcdbd5fdc03375d626d937e211ebf3a078f9bb900b67b5af5d"
     },
     "components/examples/route_request_request_receipt_cart-checkout_receive_1_4110a315ef69.json": {
-      "bytes": 1110,
-      "sha256": "bf1bd5b75a1e727f0f50089156c209a337c998d166b978cd9edb22f2724a7fc6"
+      "bytes": 1195,
+      "sha256": "0dcc5551fe3400c2f95dda697a0729b0077357ef497ea877444c1da76f6e4aab"
     },
     "components/examples/route_request_request_receipt_cart-checkout_receive_1_438a3c1615cb.json": {
       "bytes": 56,
@@ -423,20 +431,20 @@
       "sha256": "cc81d865bf3ec203520b40935ff3e5315b5a5f58d5a94fee5e15dab641c4172d"
     },
     "components/examples/route_request_request_receipt_wholesale-order_receive_2_de2a6bdef332.json": {
-      "bytes": 1118,
-      "sha256": "5142b9b9716806583a80c69626cd4a7d78468343d27f23078aa6d2795435e22b"
+      "bytes": 1203,
+      "sha256": "598534329902a214c3889fe0444558cc13fb6f984571008293e5e86f8f286ae4"
     },
     "components/examples/route_request_request_shipment_cart-checkout_ship_1_577df9d17fe4.json": {
-      "bytes": 1432,
-      "sha256": "a3cd711c16c06b5f3f247761c6d85ea76367e5583e3523eaac942dae76960f6c"
+      "bytes": 1517,
+      "sha256": "4452ac6bb0908b18d461fa84ef9a70da21fef6b4c35b46ea91ae9a6d8360ba39"
     },
     "components/examples/route_request_request_shipment_cart-checkout_ship_1_af1437bb57ae.json": {
       "bytes": 53,
       "sha256": "0ddbe189b85cc51225276d42a1c3a5a47a10d47900f74dd7f64f95160283d8c8"
     },
     "components/examples/route_request_request_shipment_wholesale-order_ship_2_1b2d62c04e0e.json": {
-      "bytes": 1440,
-      "sha256": "317ff90214aa5dec808c79f25f5d79b8851f7dd58ea5428cad657f36f14c4be7"
+      "bytes": 1525,
+      "sha256": "6aaff318a9b797a8b6de583e6bb0ae4f80a804ab867bd82d8ca937bef8146b43"
     },
     "components/examples/route_request_request_shipment_wholesale-order_ship_2_de78850b14d1.json": {
       "bytes": 55,
@@ -447,56 +455,60 @@
       "sha256": "aee9292c0277bf8c52dd63f830a6286aa46f049ee07d844cc0f1d5db7285e0e7"
     },
     "components/examples/route_sign-from-proposal_cart_contract_purchase-order_cart-checkout_sign_1_9630f5607515.json": {
-      "bytes": 1407,
-      "sha256": "d78c7d2f30a2cdffe5ed0dd21fcb3fe9801a1352e9b6a9b78388cd614727459f"
+      "bytes": 1711,
+      "sha256": "e0ff7c6aad1fdfc2e9c21cf5efb48a089498c754e40715e7ded95fdce6e98f75"
     },
     "components/examples/route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_2a3b87935f4d.json": {
-      "bytes": 1375,
-      "sha256": "25a9b6b75751635506cb6e050b9f4d7dadb876c45da2b3607e879d6275e5b22c"
+      "bytes": 1679,
+      "sha256": "3fc39225da58ee835888ef75b70bface38faefd27aa03446557d3bb89842d7e6"
     },
     "components/examples/route_sign-from-proposal_final-quotation_contract_purchase-order_wholesale-order_sign_1_5ebc04381675.json": {
       "bytes": 55,
       "sha256": "952ed0949eb4bea2f8534e4758f0cd8668638f51eef4b4082e1ab9ae8fbbd179"
     },
-    "components/schemas/ErrorResponse.json": {
-      "bytes": 719,
-      "sha256": "4b61f7af7d8e9689479bd3400ab6e386556b7e97bf28b7eeaf45c5d6763058bc"
+    "components/schemas/ApiRoot.json": {
+      "bytes": 2498,
+      "sha256": "1fc21e5d60bf3553abe089eb06aeaa425fce5d00ac2d5033a1830f76b17102bb"
     },
     "components/schemas/HALLink.json": {
       "bytes": 483,
       "sha256": "b649666745d1e541b17a58bfdf029c6424602bfd11ad877d064ba21ae7419856"
     },
     "components/schemas/HALLinks.json": {
-      "bytes": 1171,
-      "sha256": "d956ff89c0c1dcf0684e82a8bf32b0a84b1cb594d8201e09aef0608608302825"
+      "bytes": 1336,
+      "sha256": "09e792ee69c4c1645cc8fd707b185532439b39bd592cda9212472314cdc76bdc"
+    },
+    "components/schemas/ProblemDetails.json": {
+      "bytes": 4013,
+      "sha256": "44d4de3854bc6190974d8ef5977bc69d57f1c69960ddb1f799335b768ad22374"
     },
     "components/schemas/confirmation_payment.json": {
-      "bytes": 1411,
-      "sha256": "12f5036c052cab5c2e842081c2b47de3203d8b134c57dd8e07c407a0f682cfd9"
+      "bytes": 1515,
+      "sha256": "ed9a7492e5ad72162a875bf9cfff0dfae5ed336d3a22312a38ca43e22c5a238c"
     },
     "components/schemas/confirmation_receipt.json": {
-      "bytes": 1435,
-      "sha256": "42f0f5f9a8711622b0aafa0cad4b2053f8946e807f5f911b05b34fa0b9783184"
+      "bytes": 1539,
+      "sha256": "a9aca82677ececa6b5dad6da44f101214394a715c8a8f0a1f72a5bd5d9205b48"
     },
     "components/schemas/confirmation_refund.json": {
-      "bytes": 966,
-      "sha256": "4a81dfa9f34ca338ce3d4d30dfd80548af33f25a8e8b6f94deaa9a666819e366"
+      "bytes": 1018,
+      "sha256": "1296e00d1c245a84024a3947c1b78b9053847d72bb2d5bccf14ab1b643b12f73"
     },
     "components/schemas/confirmation_shipment.json": {
-      "bytes": 1415,
-      "sha256": "14168998dc895a610bcbcade9f305264da913509be105e88b46f2767cd1e4641"
+      "bytes": 1519,
+      "sha256": "5afe8c01b595c885758663091833072f32c114b10e467887a8141acb51d4ca10"
     },
     "components/schemas/contract_purchase-order.json": {
-      "bytes": 2356,
-      "sha256": "7f689b5ca02274b822e986cad18f91089b142b4ec72a256d00b5d614be0c0553"
+      "bytes": 2158,
+      "sha256": "238039f6d72e858c5862eae0e1a899c47dbf7fb571c3bfc941b6d1e2a6e7cc70"
     },
     "components/schemas/party_brand.json": {
       "bytes": 436,
       "sha256": "ef72936a6e09ae4fe79f8f4cc29a46e80be73b91e8929dc9bc51747c7dc142b9"
     },
     "components/schemas/party_brandCollection.json": {
-      "bytes": 570,
-      "sha256": "905a076a874e6c7b70de5390589461e407ac902c6f403dc00fe814b3854038a7"
+      "bytes": 3493,
+      "sha256": "76dbc9cb033131fe8e6029e871a9525eb3693713ca5dffcb9f3696c29c8ddf54"
     },
     "components/schemas/party_brandSummary.json": {
       "bytes": 385,
@@ -507,8 +519,8 @@
       "sha256": "ef72936a6e09ae4fe79f8f4cc29a46e80be73b91e8929dc9bc51747c7dc142b9"
     },
     "components/schemas/party_business-buyerCollection.json": {
-      "bytes": 597,
-      "sha256": "21afb4be70bd93e7d47cdead94cfea972e5d58d4add18337fb9bc0a775c8ea95"
+      "bytes": 3520,
+      "sha256": "691fe9f218abc478a546c7d790d51c8110c0ca7163c950db84c9dc737c475910"
     },
     "components/schemas/party_business-buyerSummary.json": {
       "bytes": 385,
@@ -519,236 +531,256 @@
       "sha256": "ef72936a6e09ae4fe79f8f4cc29a46e80be73b91e8929dc9bc51747c7dc142b9"
     },
     "components/schemas/party_consumerCollection.json": {
-      "bytes": 579,
-      "sha256": "2b0f35098c0595d739b0b4af2fd872f17244fc996669b36bbfd3c5b615e13c63"
+      "bytes": 3502,
+      "sha256": "91deebefc0f99e96a5b62bb6f46f946d2d96bf068ba7f8a1b1160a9a3a495e22"
     },
     "components/schemas/party_consumerSummary.json": {
       "bytes": 385,
       "sha256": "91ec0d995e3f618a1a722f7a6bd28af22b3ab35b9c5a82a5c2e4c16ff37e014c"
     },
     "components/schemas/proposal_cart.json": {
-      "bytes": 1955,
-      "sha256": "005855d14d29a6b0c881fbce589b8a3b8fead625c80c56c0f8afec353c967d25"
+      "bytes": 1856,
+      "sha256": "c15de770397fd1b7462924021edddaba3a492532190e839db8a48c6ace1f6fc1"
+    },
+    "components/schemas/proposal_cartCollection.json": {
+      "bytes": 3493,
+      "sha256": "9f5c312b98d322a63ff3167fdc00e38f48ae41e17073eff2ac7cd0183c721c1f"
+    },
+    "components/schemas/proposal_cartSummary.json": {
+      "bytes": 1009,
+      "sha256": "8d21493f0533c711cb93bdcd38f9b6a241949904a9a18edfc7af684af3100963"
     },
     "components/schemas/proposal_final-quotation.json": {
-      "bytes": 1558,
-      "sha256": "b18749d4f2477633933a4b0ce6441fa933081e5571423b7f4dc6c144faa4c436"
+      "bytes": 1459,
+      "sha256": "c5c9b0284baec6b1fa6767dd0ced7a8e38dc794e0eab56c555015f055620a300"
     },
     "components/schemas/proposal_final-quotationCollection.json": {
-      "bytes": 603,
-      "sha256": "c7d189fc1f4e8a2b62db63003f0f5c2fa2dc4bcd133048f387bc068f18e5d5da"
+      "bytes": 3526,
+      "sha256": "2eb7b860f126c9282133e1c48f2b48d72631ba04ae1a30a4f162fd94374334a6"
     },
     "components/schemas/proposal_final-quotationSummary.json": {
-      "bytes": 885,
-      "sha256": "b91bc0c755053cabd31faea9d0dc9cf815a6a7a72ca28377df279b914f2ae5f1"
+      "bytes": 734,
+      "sha256": "8425520b32697f7ba30f313d04866af98649eb5f96d43c25b48ac258c325a3ad"
     },
     "components/schemas/proposal_initial-quotation.json": {
-      "bytes": 1569,
-      "sha256": "4631f2fb78edc8634ba4c3e33ddff911903df1fb8f985d875f0e3c3f5cfebada"
+      "bytes": 1470,
+      "sha256": "72a870ddbd6fad09b3a7638b33e9c71304548c43fbf82ebff6966235586af144"
     },
     "components/schemas/proposal_initial-quotationCollection.json": {
-      "bytes": 609,
-      "sha256": "2b323f2c76f4ce95d7d975c0c68aacae6041d5b5293be723aca1497c939b72ed"
+      "bytes": 3532,
+      "sha256": "df1869028d5139c887d252d02f81537e1aee58633a643267b43719251a27b768"
     },
     "components/schemas/proposal_initial-quotationSummary.json": {
-      "bytes": 885,
-      "sha256": "2efbcba90b6481d4b3f14a90133b531d9e196efb76a30d6cb36b823b5e32bbfc"
+      "bytes": 734,
+      "sha256": "08e69cbc74f66beb28e9a89ce19bb88605fa0450a89c5d90ecac11cedf643f10"
     },
     "components/schemas/request_payment.json": {
-      "bytes": 1780,
-      "sha256": "e3a2a5ef83f42b7ae43d5790d9b6dc57a0db7e789b82746c5d3c37a76b8e86e2"
+      "bytes": 1884,
+      "sha256": "0f555fdf7a70d234b4893c550488c66e14b88dc5c813dad0da0c3eac9657abcd"
     },
     "components/schemas/request_receipt.json": {
-      "bytes": 1804,
-      "sha256": "92f93c81de5df109f8d7d51e9a283998d3925cf555fdaeaf490e1f5a0bb2a208"
+      "bytes": 1908,
+      "sha256": "0936183c96ce5d53c3eedf680bc33c2519ee0654439734db965c19dc4de844ea"
     },
     "components/schemas/request_refund.json": {
-      "bytes": 1303,
-      "sha256": "fa78819328da670aa669a94c8878b2facbf099c5f8decf71fccbbb96febed995"
+      "bytes": 1355,
+      "sha256": "ac2013e8919037916f8904c447336756e837aa31ce06ce1d25a9ca2d6bcc24fb"
     },
     "components/schemas/request_shipment.json": {
-      "bytes": 1790,
-      "sha256": "0bd10329a79b62a21c5eea52a5c2d7654ec8d552aa0c001a1acb24965e2930ca"
+      "bytes": 1894,
+      "sha256": "fc5965e5cb5e5cfef0cb9affb87d5544144c573bf6fa2cbb07fe5cc116785e88"
     },
     "components/schemas/rfp_counter-inquiry.json": {
-      "bytes": 1558,
-      "sha256": "0617c5d4211d316d0cfba1e41e761473318546ebd7d6f18e6697b99f95a6afd5"
+      "bytes": 1459,
+      "sha256": "e96267175dee98803267f685b3529dc93d54e16f3f9b30c35b042a92b897fe57"
     },
     "components/schemas/rfp_counter-inquiryCollection.json": {
-      "bytes": 600,
-      "sha256": "fa51bc190437150ce3beb7c7091e4266d797715df74dc4b65bbf69a6df62d8ed"
+      "bytes": 3523,
+      "sha256": "2fcbc6daf32c439a33d0858253737ee8979438d304a870fb4ea7b06f3533b7c8"
     },
     "components/schemas/rfp_counter-inquirySummary.json": {
-      "bytes": 885,
-      "sha256": "0f8454eff1f4d45cdb815e25ebb5d5ce137f931aaf2af7c7aa34bc649d1ed327"
+      "bytes": 734,
+      "sha256": "caf0f7e9699f9071f824311d1873257ca97cc4a29bda44a0e2947aaa7ab2bd4b"
     },
     "components/schemas/rfp_inquiry.json": {
-      "bytes": 1759,
-      "sha256": "ce74b395d88fc6178a04312e9184d112d01b2f63ecb89fbf28a9b09d3ee3c371"
+      "bytes": 1660,
+      "sha256": "2f931d0860d2cfef6aaad89a431990dee52638ede66b4b28a6c40a85c53da38f"
+    },
+    "components/schemas/rfp_inquiryCollection.json": {
+      "bytes": 3499,
+      "sha256": "276c46e83655919a532d564266d1bb95a6dbb4ee468fd2b0792e9923efea652a"
+    },
+    "components/schemas/rfp_inquirySummary.json": {
+      "bytes": 917,
+      "sha256": "b2751ae77a4ae93facbd27d5796d60166134a76f1c9d6a0af61507e8a6951e79"
     },
     "components/schemas/thing_sku.json": {
-      "bytes": 1916,
-      "sha256": "55a3afdf458d4ecf46abd14e1d61eefb6a267f785e58065c36ae8f87dcde122e"
+      "bytes": 1921,
+      "sha256": "71009ce706eebe1e896e8a77bac1e1bed9114d7aca72263a4f8f7285394efa05"
     },
     "components/schemas/thing_skuCollection.json": {
-      "bytes": 564,
-      "sha256": "5d80582bed7da6803fe2e372e4bdbf280591d822fe22a5ea9b133fe0ff040edf"
+      "bytes": 3487,
+      "sha256": "79f5a28b832bf9031d6d3961a29e06d138de881bb3d567529e6fbbcde0c10b2c"
     },
     "components/schemas/thing_skuSummary.json": {
-      "bytes": 723,
-      "sha256": "90082f9fc2fb9f6c8c3330d832e58d4e31f4b70cc7164cf87a2e5f620723ea6d"
+      "bytes": 572,
+      "sha256": "1679991a2fe46c3a48e768eab2d6aff4a3ff369fdf03087b8f264980b6742aca"
     },
     "openapi.json": {
-      "bytes": 34052,
-      "sha256": "6422d65d37c5f15071ba353ed4738a47d046044323c03fba367d8f61df072700"
+      "bytes": 34386,
+      "sha256": "88d8b1e6ee81491ae3d7f406935521715f30ce54b6744e078c21284da3660b5b"
     },
     "paths/brands--brandId.json": {
-      "bytes": 2994,
-      "sha256": "408d4364d492f0cfc0fdf8004edcdbc14aa42a911a1c74404a61e78f6ced69fc"
+      "bytes": 5712,
+      "sha256": "ed05b2b803afde887e88ea4e8e520f40b149175dcab95346e7b6962dc379ef57"
     },
     "paths/brands.json": {
-      "bytes": 2855,
-      "sha256": "a74757870ff3e113fe64bccbdb03955dd9c3bd2549ee74c89a568cce25156104"
+      "bytes": 6422,
+      "sha256": "aff19d22717291a9ae244aaa0eb9ea4f872aaaf6b9ed36721e0852c693d22a6e"
     },
     "paths/business-buyers--buyerId.json": {
-      "bytes": 3011,
-      "sha256": "b878b7730ef260271712cf4d2e9ecc3aaff281bc26c17e99208a803cf1baf9f7"
+      "bytes": 5729,
+      "sha256": "431b4f79389c493e7e9b6b176a37de7dfdf7e1f7c6c0d6f098f98cf775938ea5"
     },
     "paths/business-buyers.json": {
-      "bytes": 2872,
-      "sha256": "17cbe01c555e7b54e2103508b8dde6f3e37c5449998bf68c3e627086ad00fc47"
+      "bytes": 6439,
+      "sha256": "a23f2c0554977c992f9926475eb9cc4bf0943263833e834bb94f38be82125470"
     },
     "paths/carts--cartId--purchase-orders.json": {
-      "bytes": 6951,
-      "sha256": "b2a25d2ea629b77c44cb82c6a757b3d03cc5c3993753ed6fb1fd8f938bf5330f"
+      "bytes": 11160,
+      "sha256": "5e0ebd689983a3faa67ccb94b284f4d0bdc2c96ee94a518383324af4cc677b25"
     },
     "paths/carts--cartId.json": {
-      "bytes": 2246,
-      "sha256": "5469d7d4aa096510daad9347f7a24d7a88e21397ebbfd57838956bf7355b6b8b"
+      "bytes": 4118,
+      "sha256": "e3314ec2df039dd39ec17f4d85164893b575b365dfe3114ab79c639c90790f9c"
     },
     "paths/carts.json": {
-      "bytes": 4057,
-      "sha256": "8393a90c8afdccac209b4f3aa8e20ae1604c6f02713b61585eecf716c6a7a409"
+      "bytes": 11924,
+      "sha256": "4f88fcad64b9decbec5724fb68415e4f4e0480045691bbf39f84ec1dda30b003"
     },
     "paths/consumers--consumerId.json": {
-      "bytes": 3003,
-      "sha256": "38e2d3dd8ea7f016cf3e9234ca75346002c775027fa00f0c342b83ee35128cf4"
+      "bytes": 5721,
+      "sha256": "30745305c2eec876066576c41d0120933302924c1f9c59c8df05ade76ae66fc0"
     },
     "paths/consumers.json": {
-      "bytes": 2861,
-      "sha256": "0bc1b19762d022b5ea661d32960d42770e3e0f20972ea822aace22a944dc5010"
+      "bytes": 6425,
+      "sha256": "0d8efc1fbbd72a0165c6107953081d9b218c83e615dc61799d6106152dccb1f0"
     },
     "paths/counter-inquiries--inquiryId--final-quotations.json": {
-      "bytes": 6256,
-      "sha256": "8f8b9ec9c03f4dd750e734c0d3f23f723b12ff412fa5355f6f5f34578dec7061"
+      "bytes": 11314,
+      "sha256": "ad2447f088e22ea99e79529efb9f81e5474ae66ebe9cfaac8a07dc767176d2c1"
     },
     "paths/counter-inquiries--inquiryId.json": {
-      "bytes": 2288,
-      "sha256": "b416263dfc6a66850bd99d3d8905177c38a33a97a79893d67c092e518cccfc59"
+      "bytes": 4160,
+      "sha256": "b86fca4ce1e0d014f7d5897b3a74fd2832f83ef9f1024c5f905bee6a8837d353"
     },
     "paths/final-quotations--finalQuotationId--purchase-orders.json": {
-      "bytes": 7114,
-      "sha256": "4b78ca4ea7c27f51dd80af6d302373cde871149f00fb92e4d096cd6a673d1f17"
+      "bytes": 11323,
+      "sha256": "61699d4b503c53fb6f4b23f1f513d90bc65edc5bee03cf7c8dff0ef54922208b"
     },
     "paths/final-quotations--finalQuotationId.json": {
-      "bytes": 2311,
-      "sha256": "9ef8481449463968939f9fd4c315365eae07679a08ff3f1e7abe78e7d2669774"
+      "bytes": 4183,
+      "sha256": "f4844f19eada860a1a6cc7c3c7948b31507379309e8c25125a54f46210a1cbe7"
     },
     "paths/initial-quotations--initialQuotationId--counter-inquiries.json": {
-      "bytes": 5950,
-      "sha256": "09bfb3269daa9b26dd40a3e3473fa44d34fcafed8139c52467d64e834d470384"
+      "bytes": 10776,
+      "sha256": "090872184cb556d21ce426ccb754e13c2481c665adf2e428d2b7c4d4cddea821"
     },
     "paths/initial-quotations--initialQuotationId.json": {
-      "bytes": 2325,
-      "sha256": "d3df50ddd90aac7289096f5b685d2b05cbd365a958a9cc715fb17c22a1333c1e"
+      "bytes": 4197,
+      "sha256": "f40ae64dcc2dd24a336a92a7e3c7d64b9bcad3a0932a5e79091e58740f57b41f"
     },
     "paths/inquiries--inquiryId--initial-quotations.json": {
-      "bytes": 6294,
-      "sha256": "c75e744b610ac4e9f19a6988ee2bb97c19d144af23d013dc1a6d842b6fdbaa3d"
+      "bytes": 11352,
+      "sha256": "d889e0c7970ed56c4909c5e2cd2df3ee7834dd067b82db0ed86e879ad7f5fa45"
     },
     "paths/inquiries--inquiryId.json": {
-      "bytes": 2257,
-      "sha256": "a66cd0a0a389701a167e0e5853b9a7d8e2b3065d727b23d753d310962db57ca2"
+      "bytes": 4129,
+      "sha256": "96d7d10ca5e45a5892f2212a7fccb550d866afd19f8a717fd1d8ad517b41f680"
     },
     "paths/inquiries.json": {
-      "bytes": 3674,
-      "sha256": "0e46ef76d79614ad0837c3e483e5f67f46bf5fc565dbb8ea47857564c4d15235"
+      "bytes": 10613,
+      "sha256": "a112bdde4e83323cbb346524bbcb016940d75756b1ce6c435105a7006d51e2b9"
     },
     "paths/payment-confirmations--paymentConfirmationId.json": {
-      "bytes": 3759,
-      "sha256": "f20785e0711a9b7da59c75cda291970f109af3ac6de800e75f95f939e6314f00"
+      "bytes": 6709,
+      "sha256": "d0faa15fde4491e84ef603e77f64b4dbd63fd60a2ade836b06939b50fe654f5e"
     },
     "paths/payment-requests--paymentRequestId.json": {
-      "bytes": 2449,
-      "sha256": "0f2d49208fd4e03fe312022bfa92991c9c5e29b35c44ca02413533085135fb19"
+      "bytes": 4321,
+      "sha256": "d14f2860430d71053cb0c26b1e1714dfde13f5f18f5563d813dfc48698ab9670"
     },
     "paths/purchase-orders--contractId--payment--confirmation.json": {
-      "bytes": 7577,
-      "sha256": "18e4111ae2b628ad5be918d87dddaffc8ad34f461a97f0bb97b8794ad95e0889"
+      "bytes": 13095,
+      "sha256": "dd42a7b7118f0f8d0dc09c84863e40a72cf14e64ba7d4fb26a268da0a7b914ee"
     },
     "paths/purchase-orders--contractId--payment.json": {
-      "bytes": 6344,
-      "sha256": "9bf300c3418373b0d6e498da68c2b6afee5c213e9a87a1f141660582940ad61c"
+      "bytes": 10784,
+      "sha256": "7bef9c27eab072adac5006b320bd35847e69e9029b63633cab3bab9a97507cd0"
     },
     "paths/purchase-orders--contractId--receipt--confirmation.json": {
-      "bytes": 7613,
-      "sha256": "0437c6e4dcfe3bea3a81d0b326eabe07c6d71be3553ea3b6365c4a80cb571b5e"
+      "bytes": 13131,
+      "sha256": "a2f34af0838937dc6d7c4af63cec6973063d6c8119a29a879d9daa9a189f8188"
     },
     "paths/purchase-orders--contractId--receipt.json": {
-      "bytes": 6380,
-      "sha256": "719df4df6fce85f380b3472f36f027e6b5c0c5204e8358b0d0b6cf7ee6fb030a"
+      "bytes": 10820,
+      "sha256": "919af3ee4a1d3bf0d050cb1923b32efc3f17c5ff912329c6630d3de058a4db87"
     },
     "paths/purchase-orders--contractId--shipment--compensations--refund.json": {
-      "bytes": 5911,
-      "sha256": "2cd445ab82ab6ec09cdb758d2316531a023c0dcf0dc13cac43ae3fbf0d282f64"
+      "bytes": 10351,
+      "sha256": "6e346b78a7aaabd79104aabb30aab9b22479ebdb477ab9ed196d850731e212d7"
     },
     "paths/purchase-orders--contractId--shipment--confirmation.json": {
-      "bytes": 7586,
-      "sha256": "205ea90b7b350cd588275ddee209c805498fa5d9498c5aac319105b45412a406"
+      "bytes": 13104,
+      "sha256": "af55d3d8df58e4d2ade0ebfb2a61105dbd9ed1c8a955a51cc87ab6672de9cd47"
     },
     "paths/purchase-orders--contractId--shipment.json": {
-      "bytes": 6360,
-      "sha256": "404297969ac4f426872ab4006d1d7835ee9107749e2192a2096d5af10bf31cb8"
+      "bytes": 10800,
+      "sha256": "2aa2b9416144cd6a0b65f1fb9cd15c1a5bcd6dd7a5790773c9e4192f86d5682c"
     },
     "paths/purchase-orders--contractId.json": {
-      "bytes": 2494,
-      "sha256": "685ef7b6ed60dc35bad48934e2d1accdc4b007e19ca6ba01d04241a001214a77"
+      "bytes": 4366,
+      "sha256": "1b54086bbf078011937b274803c4758ec5ad0829a2cd87bf8ceaad2120d0a0d4"
     },
     "paths/receipt-confirmations--receiptConfirmationId.json": {
-      "bytes": 3775,
-      "sha256": "c62a4611fb86b39e764608247431f9c5fb33656fbe6ae1ea12c1ab1284d85659"
+      "bytes": 6725,
+      "sha256": "eeb18663004c32a7d014b880bab32ec5012dc2cad2bc49d3d57b6ccb95e897d9"
     },
     "paths/receipt-requests--receiptRequestId.json": {
-      "bytes": 2465,
-      "sha256": "28d17d417eb2898ca99c9482236b806c884562be159946ca8a5ca662eb588ce5"
+      "bytes": 4337,
+      "sha256": "ed2023c901b0a5bf5249cc4295d4d248f2ff9a719a76c84c536ca2f4d2d4d0ff"
     },
     "paths/refund-confirmations--refundConfirmationId.json": {
-      "bytes": 3551,
-      "sha256": "7c93589b466eb9e1c02b1796a13eb99ef9fe70e85a67d9a125bd20e6724d9f26"
+      "bytes": 6501,
+      "sha256": "3a6737f24c3eec4669fa2969c1f34ad90da3dc57090176263be2cbea9ec6f771"
     },
     "paths/refund-requests--refundRequestId--confirmation.json": {
-      "bytes": 6925,
-      "sha256": "b8cd98a0ec20b2bb825b69940ef72a7d1e07b6de95d361f30bc2ba3793b6ca9c"
+      "bytes": 12443,
+      "sha256": "544e7de7fc6d0f4f5c8fab4584f6233ae1536326f5bb8590c38af976bdfe88e6"
     },
     "paths/refund-requests--refundRequestId.json": {
-      "bytes": 2251,
-      "sha256": "b5e686c9379b97b4894afccd9abfbc18870c831a61f40f0f75d5ac909734a483"
+      "bytes": 4123,
+      "sha256": "357499438fad4893fe0255797b49e8d7d121f7f2fb84f52b4879f21c534c3675"
+    },
+    "paths/root-8a5edab28263.json": {
+      "bytes": 3860,
+      "sha256": "7edd3be26f7f769163f55f13a0458959153e4f18f851a97de1bb174103e49d1e"
     },
     "paths/shipment-confirmations--shipmentConfirmationId.json": {
-      "bytes": 3766,
-      "sha256": "28283875cfdd1ae01f49652d6ff269d5402b7ff1ea6508e0d15f5fd2ee379b7c"
+      "bytes": 6716,
+      "sha256": "7a12396d8afb64c705009dc7f8edd1952a026602c5380a58ed4542e45cb43a30"
     },
     "paths/shipment-requests--shipmentRequestId.json": {
-      "bytes": 2460,
-      "sha256": "a17968c58b5c1c73907786f6d00f53c98d48459432eff89eff7cfe48b8abc856"
+      "bytes": 4332,
+      "sha256": "dc909965c6d0708e49c7cb83ea78af9381ae8a4258d0444892e46f72718932b8"
     },
     "paths/skus--skuId.json": {
-      "bytes": 3635,
-      "sha256": "5c632e898f8e230821862c4994b48f521f84e81ea899c8102c36f12024157d8f"
+      "bytes": 6353,
+      "sha256": "ed0a38944b81501dadeb4845c09cb2d17e09f2a567e6335fdc399097b0ea0856"
     },
     "paths/skus.json": {
-      "bytes": 3498,
-      "sha256": "d74ae282e6550335e9ac95dd5f91f2acd662d5d9cfac4b32c5ad9dff21932ede"
+      "bytes": 7065,
+      "sha256": "4562821c869f9f1c4b914d18339f988fe57a281c35263316e4eaad7937daa9cf"
     }
   }
 }

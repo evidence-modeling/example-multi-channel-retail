@@ -23,15 +23,18 @@
       },
       "ev:request-payment": {
         "href": "/purchase-orders/{contractId}/payment",
-        "templated": true
+        "templated": true,
+        "title": "发起支付货款请求，开启一个有截止时间的履约窗口"
       },
       "ev:request-receipt": {
         "href": "/purchase-orders/{contractId}/receipt",
-        "templated": true
+        "templated": true,
+        "title": "发起签收请求，开启一个有截止时间的履约窗口"
       },
       "ev:request-shipment": {
         "href": "/purchase-orders/{contractId}/shipment",
-        "templated": true
+        "templated": true,
+        "title": "发起发货请求，开启一个有截止时间的履约窗口"
       },
       "ev:subject": [
         {
@@ -43,6 +46,9 @@
       "self": {
         "href": "/purchase-orders/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "basket_total_minor": 1800,

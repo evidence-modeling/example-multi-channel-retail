@@ -30,6 +30,13 @@
         },
         "description": "读取资源详情",
         "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
           "Cache-Control": {
             "description": "当前业务表示的缓存策略。",
             "required": true,
@@ -50,33 +57,98 @@
       },
       "401": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "缺少有效的认证凭据"
+        "description": "缺少有效的认证凭据",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "403": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "调用方业务角色无权执行此操作"
+        "description": "调用方业务角色无权执行此操作",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "404": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "资源不存在"
+        "description": "资源不存在",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "405": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "该资源不支持此方法",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "406": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "不支持请求的响应媒体类型",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "security": [

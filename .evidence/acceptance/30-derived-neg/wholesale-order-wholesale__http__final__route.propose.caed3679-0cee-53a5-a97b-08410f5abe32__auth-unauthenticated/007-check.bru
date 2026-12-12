@@ -11,7 +11,7 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-asof: {{asOf}}
 }
@@ -24,6 +24,8 @@ body:json {
 
 assert {
   res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
 }
 
 script:pre-request {
@@ -54,6 +56,9 @@ script:pre-request {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
   test("HAL link ev:sign-purchase-order is absent", function () {
     expect(res.body?._links?.["ev:sign-purchase-order"]).to.equal(undefined);
   });

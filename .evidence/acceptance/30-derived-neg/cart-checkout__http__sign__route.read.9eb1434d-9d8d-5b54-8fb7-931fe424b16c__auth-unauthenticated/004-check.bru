@@ -11,13 +11,15 @@ get {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-asof: {{asOf}}
 }
 
 assert {
   res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
 }
 
 script:pre-request {
@@ -47,6 +49,9 @@ script:pre-request {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
   test("HAL link ev:request-payment is absent", function () {
     expect(res.body?._links?.["ev:request-payment"]).to.equal(undefined);
   });

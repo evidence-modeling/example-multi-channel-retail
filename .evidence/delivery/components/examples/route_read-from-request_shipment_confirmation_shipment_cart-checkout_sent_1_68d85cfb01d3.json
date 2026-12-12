@@ -22,11 +22,15 @@
       ],
       "ev:request-receipt": {
         "href": "/purchase-orders/{contractId}/receipt",
-        "templated": true
+        "templated": true,
+        "title": "发起签收请求，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/shipment-confirmations/{shipmentConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-04-03T09:00:00Z",

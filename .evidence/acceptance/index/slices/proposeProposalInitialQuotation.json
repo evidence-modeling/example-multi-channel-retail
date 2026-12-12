@@ -19,9 +19,9 @@
       "routeId": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
       "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--initial-quotations.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/proposal_initial-quotation.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.bc73858b-3167-5fbc-ac3b-826934247dd2",
       "operation": ".evidence/delivery/release/paths/initial-quotations--initialQuotationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/proposal_initial-quotation.json"
       ]
     },

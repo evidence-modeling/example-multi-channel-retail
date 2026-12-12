@@ -12,6 +12,9 @@
       "self": {
         "href": "/refund-requests/{refundRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-04-06T09:00:00Z",

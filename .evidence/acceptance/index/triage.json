@@ -16,7 +16,7 @@
       "id": "forbidden-field-accepted",
       "symptom": "Expected 422 input.forbiddenField got 201",
       "cause": "Server-owned fields were ignored or additionalProperties: false was not enforced.",
-      "fix": "Reject runtime.forbiddenFields with HTTP 422, code input.forbiddenField and error INVALID_INPUT."
+      "fix": "Reject runtime.forbiddenFields with HTTP 422, code input.forbiddenField and a JSON Pointer in errors[0].pointer."
     },
     {
       "id": "cross-flow-state-conflict",

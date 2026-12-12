@@ -2,6 +2,9 @@
   "summary": "cart-checkout-online#cart",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/carts"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -18,7 +21,8 @@
       ],
       "ev:sign-purchase-order": {
         "href": "/carts/{cartId}/purchase-orders",
-        "templated": true
+        "templated": true,
+        "title": "接受购物车组合报价并签署采购订单合同"
       },
       "ev:subject": [
         {
@@ -30,6 +34,9 @@
       "self": {
         "href": "/carts/{cartId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "basket_total_minor": 1800,

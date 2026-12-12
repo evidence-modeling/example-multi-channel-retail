@@ -15,6 +15,9 @@
             "self": {
               "href": "/initial-quotations/{initialQuotationId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "expired_at": "2026-04-04T09:00:00Z",
@@ -32,11 +35,28 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/inquiries/{inquiryId}/initial-quotations?offset=0&limit=20",
+        "templated": true
+      },
+      "last": {
+        "href": "/inquiries/{inquiryId}/initial-quotations?offset=0&limit=20",
+        "templated": true
+      },
+      "search": {
+        "href": "/inquiries/{inquiryId}/initial-quotations{?offset,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/inquiries/{inquiryId}/initial-quotations",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
+    "limit": 20,
+    "offset": 0,
     "total": 1
   }
 }

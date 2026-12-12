@@ -20,11 +20,15 @@
       },
       "ev:propose-final-quotation": {
         "href": "/counter-inquiries/{inquiryId}/final-quotations",
-        "templated": true
+        "templated": true,
+        "title": "提交终版报价，回应还价单"
       },
       "self": {
         "href": "/counter-inquiries/{inquiryId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-04-04T09:00:00Z",

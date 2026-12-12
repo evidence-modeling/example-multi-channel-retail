@@ -22,11 +22,15 @@
       ],
       "ev:request-shipment": {
         "href": "/purchase-orders/{contractId}/shipment",
-        "templated": true
+        "templated": true,
+        "title": "发起发货请求，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/payment-confirmations/{paymentConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-04-03T09:00:00Z",

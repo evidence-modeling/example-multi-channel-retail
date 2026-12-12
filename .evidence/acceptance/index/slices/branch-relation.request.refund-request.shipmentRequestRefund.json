@@ -19,9 +19,9 @@
       "routeId": "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
       "operation": ".evidence/delivery/release/paths/purchase-orders--contractId--shipment--compensations--refund.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_refund.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.9842b2e5-eaba-5f34-b864-95d82149f293",
       "operation": ".evidence/delivery/release/paths/refund-requests--refundRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_refund.json"
       ]
     },

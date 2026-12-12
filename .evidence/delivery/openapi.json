@@ -49,6 +49,9 @@
       "route_confirm_confirmation_shipment_wholesale-order_sent_2_4840f1806082": {
         "$ref": "./components/examples/route_confirm_confirmation_shipment_wholesale-order_sent_2_4840f1806082.json"
       },
+      "route_list_proposal_cart_cart-checkout-online_cart_1_e348fa6c98af": {
+        "$ref": "./components/examples/route_list_proposal_cart_cart-checkout-online_cart_1_e348fa6c98af.json"
+      },
       "route_list_proposal_final-quotation_wholesale-order-wholesale_final_1_5ff1b41aa9bd": {
         "$ref": "./components/examples/route_list_proposal_final-quotation_wholesale-order-wholesale_final_1_5ff1b41aa9bd.json"
       },
@@ -57,6 +60,9 @@
       },
       "route_list_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_5bae58e147b5": {
         "$ref": "./components/examples/route_list_rfp_counter-inquiry_wholesale-order-wholesale_counter_1_5bae58e147b5.json"
+      },
+      "route_list_rfp_inquiry_wholesale-order-wholesale_inquire_1_3e150ac605e6": {
+        "$ref": "./components/examples/route_list_rfp_inquiry_wholesale-order-wholesale_inquire_1_3e150ac605e6.json"
       },
       "route_list_thing_sku_cart-checkout-online_cup_2_86e3a2b01013": {
         "$ref": "./components/examples/route_list_thing_sku_cart-checkout-online_cup_2_86e3a2b01013.json"
@@ -345,14 +351,17 @@
       }
     },
     "schemas": {
-      "ErrorResponse": {
-        "$ref": "./components/schemas/ErrorResponse.json"
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
       },
       "HALLink": {
         "$ref": "./components/schemas/HALLink.json"
       },
       "HALLinks": {
         "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
       },
       "confirmation_payment": {
         "$ref": "./components/schemas/confirmation_payment.json"
@@ -399,6 +408,12 @@
       "proposal_cart": {
         "$ref": "./components/schemas/proposal_cart.json"
       },
+      "proposal_cartCollection": {
+        "$ref": "./components/schemas/proposal_cartCollection.json"
+      },
+      "proposal_cartSummary": {
+        "$ref": "./components/schemas/proposal_cartSummary.json"
+      },
       "proposal_final-quotation": {
         "$ref": "./components/schemas/proposal_final-quotation.json"
       },
@@ -441,6 +456,12 @@
       "rfp_inquiry": {
         "$ref": "./components/schemas/rfp_inquiry.json"
       },
+      "rfp_inquiryCollection": {
+        "$ref": "./components/schemas/rfp_inquiryCollection.json"
+      },
+      "rfp_inquirySummary": {
+        "$ref": "./components/schemas/rfp_inquirySummary.json"
+      },
       "thing_sku": {
         "$ref": "./components/schemas/thing_sku.json"
       },
@@ -473,6 +494,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
     "/brands": {
       "$ref": "./paths/brands.json"
     },
@@ -588,50 +612,23 @@
   "tags": [
     {
       "description": "发起征询与提交方案。",
-      "name": "flow:pre_contract",
-      "x-displayName": "签约前征询与提案"
+      "name": "flow:pre_contract"
     },
     {
       "description": "签署契约，确立双方权责。",
-      "name": "flow:signing",
-      "x-displayName": "契约签署"
+      "name": "flow:signing"
     },
     {
       "description": "发起履约请求与登记确认凭证。",
-      "name": "flow:fulfillment",
-      "x-displayName": "正常履约"
+      "name": "flow:fulfillment"
     },
     {
       "description": "违约后发起补偿请求与登记补偿结果。",
-      "name": "flow:breach_compensation",
-      "x-displayName": "违约补偿"
+      "name": "flow:breach_compensation"
     },
     {
       "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-tagGroups": [
-    {
-      "name": "正常业务流（Primary Flow）",
-      "tags": [
-        "flow:pre_contract",
-        "flow:signing",
-        "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "异常处置流（Exception & Remedy Flow）",
-      "tags": [
-        "flow:breach_compensation"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
-      ]
+      "name": "flow:queries"
     }
   ]
 }

@@ -17,7 +17,139 @@
       "type": "object"
     },
     "_links": {
-      "$ref": "./HALLinks.json"
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "./HALLink.json"
+          },
+          {
+            "items": {
+              "$ref": "./HALLink.json"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "properties": {
+        "collection": {
+          "$ref": "./HALLink.json"
+        },
+        "curies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "deprecation": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "hreflang": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              },
+              "templated": {
+                "enum": [
+                  true
+                ],
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "href",
+              "templated",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "first": {
+          "$ref": "./HALLink.json"
+        },
+        "last": {
+          "$ref": "./HALLink.json"
+        },
+        "next": {
+          "$ref": "./HALLink.json"
+        },
+        "prev": {
+          "$ref": "./HALLink.json"
+        },
+        "search": {
+          "additionalProperties": false,
+          "properties": {
+            "deprecation": {
+              "type": "string"
+            },
+            "href": {
+              "type": "string"
+            },
+            "hreflang": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "profile": {
+              "type": "string"
+            },
+            "templated": {
+              "enum": [
+                true
+              ],
+              "type": "boolean"
+            },
+            "title": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "href",
+            "templated"
+          ],
+          "type": "object"
+        },
+        "self": {
+          "$ref": "./HALLink.json"
+        },
+        "start": {
+          "$ref": "./HALLink.json"
+        },
+        "status": {
+          "$ref": "./HALLink.json"
+        }
+      },
+      "required": [
+        "self",
+        "first",
+        "last",
+        "search"
+      ],
+      "type": "object"
+    },
+    "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "offset": {
+      "minimum": 0,
+      "type": "integer"
     },
     "total": {
       "minimum": 0,
@@ -27,7 +159,9 @@
   "required": [
     "_links",
     "_embedded",
-    "total"
+    "total",
+    "limit",
+    "offset"
   ],
   "type": "object"
 }

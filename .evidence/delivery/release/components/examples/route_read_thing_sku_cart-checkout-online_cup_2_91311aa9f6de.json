@@ -2,6 +2,9 @@
   "summary": "cart-checkout-online#cup",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/skus"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -12,6 +15,9 @@
       "self": {
         "href": "/skus/{skuId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "cup",

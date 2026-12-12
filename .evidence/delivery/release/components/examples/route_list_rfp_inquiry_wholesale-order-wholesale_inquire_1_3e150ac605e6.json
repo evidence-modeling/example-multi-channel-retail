@@ -1,0 +1,61 @@
+{
+  "summary": "wholesale-order-wholesale#inquire",
+  "value": {
+    "_embedded": {
+      "ev:inquiries": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/inquiries/{inquiryId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "expired_at": "2026-04-04T09:00:00Z",
+          "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-2d-77-68-6f-6c-65-73-61-6c-65-23-69-6e-71-75-69-72-65",
+          "quantity": 50,
+          "sku": "tea",
+          "sku_id": "tea",
+          "started_at": "2026-04-03T09:00:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/inquiries?offset=0&limit=20"
+      },
+      "last": {
+        "href": "/inquiries?offset=0&limit=20"
+      },
+      "search": {
+        "href": "/inquiries{?offset,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/inquiries"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "limit": 20,
+    "offset": 0,
+    "total": 1
+  }
+}

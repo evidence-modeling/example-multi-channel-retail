@@ -1,0 +1,114 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "./HALLink.json"
+          },
+          {
+            "items": {
+              "$ref": "./HALLink.json"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "properties": {
+        "collection": {
+          "$ref": "./HALLink.json"
+        },
+        "curies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "deprecation": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "hreflang": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              },
+              "templated": {
+                "enum": [
+                  true
+                ],
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "href",
+              "templated",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "ev:brands": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:business-buyers": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:carts": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:consumers": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:inquiries": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:open-inquiry": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:propose-cart": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:skus": {
+          "$ref": "./HALLink.json"
+        },
+        "self": {
+          "$ref": "./HALLink.json"
+        },
+        "service-desc": {
+          "$ref": "./HALLink.json"
+        },
+        "service-doc": {
+          "$ref": "./HALLink.json"
+        },
+        "start": {
+          "$ref": "./HALLink.json"
+        },
+        "status": {
+          "$ref": "./HALLink.json"
+        }
+      },
+      "required": [
+        "self",
+        "service-desc"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "_links"
+  ],
+  "type": "object"
+}

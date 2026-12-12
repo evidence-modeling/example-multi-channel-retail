@@ -1,0 +1,143 @@
+{
+  "get": {
+    "operationId": "getApiRoot",
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "example": {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "ev:brands": {
+                  "href": "/brands",
+                  "title": "品牌商家列表"
+                },
+                "ev:business-buyers": {
+                  "href": "/business-buyers",
+                  "title": "企业买家列表"
+                },
+                "ev:carts": {
+                  "href": "/carts",
+                  "title": "购物车组合报价列表"
+                },
+                "ev:consumers": {
+                  "href": "/consumers",
+                  "title": "消费者列表"
+                },
+                "ev:inquiries": {
+                  "href": "/inquiries",
+                  "title": "首轮询价列表"
+                },
+                "ev:open-inquiry": {
+                  "href": "/inquiries",
+                  "title": "发起首轮询价"
+                },
+                "ev:propose-cart": {
+                  "href": "/carts",
+                  "title": "发起购物车组合报价"
+                },
+                "ev:skus": {
+                  "href": "/skus",
+                  "title": "商品规格列表"
+                },
+                "self": {
+                  "href": "/"
+                },
+                "service-desc": {
+                  "href": "/openapi.json",
+                  "type": "application/json"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ApiRoot.json"
+            }
+          }
+        },
+        "description": "发现服务与可用操作",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "405": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "该资源不支持此方法",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "406": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "不支持请求的响应媒体类型",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发现服务与可用操作",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

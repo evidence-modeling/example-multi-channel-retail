@@ -25,7 +25,8 @@
         "publicReadContexts": [],
         "roleHeader": "x-evidence-role",
         "scheme": "header"
-      }
+      },
+      "curieHrefTemplate": "https://evidence.local/rels/{rel}"
     },
     "flows": [
       {
@@ -113,6 +114,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -184,6 +186,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -218,6 +221,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -555,6 +559,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -588,6 +593,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -1292,6 +1298,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -1326,6 +1333,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -2297,6 +2305,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -2331,6 +2340,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -3249,7 +3259,8 @@
             "actingRoleRef": "2d4845b0-fda5-59af-8691-7f710791e112",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "capabilityResults": {
               "role.basket-pricer.price_basket": {
@@ -3323,7 +3334,8 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -3394,7 +3406,10 @@
           {
             "actingRoleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.basket-pricer.price_basket": {
                 "ok": true,
@@ -3470,7 +3485,10 @@
           {
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -3545,7 +3563,10 @@
             "actingRoleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/sku_ids",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.basket-pricer.price_basket": {
@@ -3614,7 +3635,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -3685,7 +3709,10 @@
             "actingRoleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.basket-pricer.price_basket": {
@@ -3760,7 +3787,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -3883,6 +3913,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -3898,7 +3929,10 @@
           {
             "actingRoleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.basket-pricer.price_basket": {
                 "ok": true,
@@ -4008,6 +4042,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4024,7 +4059,10 @@
           {
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -4122,6 +4160,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4156,6 +4195,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -4180,7 +4220,8 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -4273,6 +4314,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4307,6 +4349,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -4330,7 +4373,10 @@
           {
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -4427,6 +4473,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4461,6 +4508,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -4485,7 +4533,10 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -4576,6 +4627,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4610,6 +4662,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -4634,7 +4687,10 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -4728,6 +4784,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4762,6 +4819,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -4834,7 +4892,10 @@
           {
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -4932,6 +4993,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -4966,6 +5028,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -5080,7 +5143,8 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -5173,6 +5237,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5207,6 +5272,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -5320,7 +5386,10 @@
           {
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -5417,6 +5486,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5451,6 +5521,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -5565,7 +5636,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -5656,6 +5730,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5690,6 +5765,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -5804,7 +5880,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -5898,6 +5977,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5932,6 +6012,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6094,7 +6175,10 @@
           {
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -6192,6 +6276,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -6226,6 +6311,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6430,7 +6516,8 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -6523,6 +6610,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -6557,6 +6645,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6760,7 +6849,10 @@
           {
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -6857,6 +6949,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -6891,6 +6984,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -7095,7 +7189,10 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -7186,6 +7283,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -7220,6 +7318,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -7424,7 +7523,10 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -7518,6 +7620,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -7552,6 +7655,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -7801,7 +7905,10 @@
           {
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -7931,6 +8038,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -7964,6 +8072,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -7987,7 +8096,8 @@
             "actingRoleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
@@ -8110,6 +8220,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -8143,6 +8254,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -8165,7 +8277,10 @@
           {
             "actingRoleRef": "2d4845b0-fda5-59af-8691-7f710791e112",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
             "dependencies": [
@@ -8294,6 +8409,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -8327,6 +8443,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -8350,7 +8467,10 @@
             "actingRoleRef": "2d4845b0-fda5-59af-8691-7f710791e112",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/basket_total_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
@@ -8475,6 +8595,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -8508,6 +8629,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -8531,7 +8653,10 @@
             "actingRoleRef": "2d4845b0-fda5-59af-8691-7f710791e112",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/selected_skus",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
@@ -8656,6 +8781,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -8689,6 +8815,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -8712,7 +8839,10 @@
             "actingRoleRef": "2d4845b0-fda5-59af-8691-7f710791e112",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/signed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
@@ -8837,6 +8967,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -8870,6 +9001,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -8944,7 +9076,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -9076,6 +9211,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -9109,6 +9245,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -9229,7 +9366,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -9352,6 +9490,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -9385,6 +9524,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -9504,7 +9644,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -9631,6 +9774,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -9664,6 +9808,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -9784,7 +9929,10 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -9909,6 +10057,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -9942,6 +10091,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -10106,7 +10256,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -10236,6 +10389,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -10269,6 +10423,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -10434,7 +10589,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -10557,6 +10713,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -10590,6 +10747,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -10797,7 +10955,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -10920,6 +11079,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -10953,6 +11113,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11159,7 +11320,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -11283,6 +11447,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -11316,6 +11481,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11523,7 +11689,10 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -11648,6 +11817,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -11681,6 +11851,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11928,7 +12099,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -12055,6 +12229,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -12088,6 +12263,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -12336,7 +12512,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -12459,6 +12636,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -12492,6 +12670,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -12787,7 +12966,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -12878,6 +13058,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -12912,6 +13093,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -13204,7 +13386,8 @@
             "actingRoleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -13327,6 +13510,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -13360,6 +13544,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -13654,7 +13839,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -13750,6 +13938,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -13784,6 +13973,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -14075,7 +14265,10 @@
           {
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
             "dependencies": [
@@ -14204,6 +14397,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -14237,6 +14431,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -14532,7 +14727,10 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -14625,6 +14823,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -14659,6 +14858,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -14951,7 +15151,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/signed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -15044,6 +15247,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -15078,6 +15282,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -15370,7 +15575,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sku",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -15463,6 +15671,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -15497,6 +15706,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -15789,7 +15999,10 @@
             "actingRoleRef": "6963f9e2-5109-5870-830b-d00525570fed",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
@@ -15914,6 +16127,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -15947,6 +16161,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -16287,7 +16502,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -16418,6 +16636,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -16451,6 +16670,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -16792,7 +17012,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -16915,6 +17136,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -16948,6 +17170,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -17289,7 +17512,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -17411,6 +17635,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -17444,6 +17669,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -17830,7 +18056,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -17953,6 +18180,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -17986,6 +18214,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -18371,7 +18600,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -18495,6 +18727,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -18528,6 +18761,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -18914,7 +19148,10 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -19039,6 +19276,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -19072,6 +19310,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -19458,7 +19697,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-04T09:00:01.000Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -19581,6 +19821,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -19614,6 +19855,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -20040,7 +20282,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -20167,6 +20412,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -20200,6 +20446,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -20627,7 +20874,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -20750,6 +20998,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -20783,6 +21032,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -21258,7 +21508,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -21381,6 +21632,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -21414,6 +21666,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -21888,7 +22141,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -22015,6 +22271,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -22048,6 +22305,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -22523,7 +22781,10 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -22648,6 +22909,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -22681,6 +22943,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -23200,7 +23463,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -23330,6 +23596,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -23363,6 +23630,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -23883,7 +24151,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -24006,6 +24275,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -24039,6 +24309,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -24601,7 +24872,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -24724,6 +24996,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -24757,6 +25030,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -25318,7 +25592,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -25442,6 +25719,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -25475,6 +25753,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -26037,7 +26316,10 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -26162,6 +26444,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -26195,6 +26478,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -26796,7 +27080,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -26923,6 +27210,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "requiresLocation": true,
@@ -26956,6 +27244,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -27558,7 +27847,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-03T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -27649,6 +27939,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -27683,6 +27974,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -28335,7 +28627,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-05T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -28426,6 +28719,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -28460,6 +28754,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -29111,7 +29406,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-05T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -29206,6 +29504,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -29240,6 +29539,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -29892,7 +30192,10 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-05T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -29985,6 +30288,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -30019,6 +30323,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -30716,7 +31021,10 @@
           {
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-05T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -30814,6 +31122,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -30848,6 +31157,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -31546,7 +31856,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-05T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -31637,6 +31948,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -31671,6 +31983,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -32460,7 +32773,8 @@
             "actingRoleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "asOf": "2026-04-05T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -32551,6 +32865,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -32585,6 +32900,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -33373,7 +33689,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-05T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -33465,6 +33784,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -33499,6 +33819,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -34288,7 +34609,10 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-05T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -34381,6 +34705,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -34415,6 +34740,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -35243,7 +35569,10 @@
           {
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-05T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
             "dependencies": [
@@ -35338,6 +35667,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -35372,6 +35702,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -36201,7 +36532,8 @@
             "actingRoleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "asOf": "2026-04-05T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -36494,6 +36826,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -36536,6 +36871,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -36622,6 +36963,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -36664,6 +37008,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -36750,6 +37100,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -36792,6 +37145,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -36878,6 +37237,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -36920,6 +37282,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -37006,6 +37374,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37049,6 +37420,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -37064,18 +37441,10 @@
             "$ref": "#/components/schemas/HALLinks"
           },
           "basket_total_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "组合成交额（分）"
+            "description": "组合成交额（分）",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "id": {
             "description": "凭证编号",
@@ -37098,18 +37467,10 @@
             "type": "string"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "成交单价（分）"
+            "description": "成交单价（分）",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           }
         },
         "required": [
@@ -37171,6 +37532,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37214,6 +37578,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -37229,19 +37599,11 @@
             "$ref": "#/components/schemas/HALLinks"
           },
           "basket_total_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "组合成交额（分）",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
@@ -37335,6 +37697,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37378,6 +37743,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -37410,18 +37781,10 @@
             "type": "string"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "成交单价（分）"
+            "description": "成交单价（分）",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           }
         },
         "required": [
@@ -37485,6 +37848,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37528,6 +37894,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -37560,18 +37932,10 @@
             "type": "string"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "首轮单价（分）"
+            "description": "首轮单价（分）",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           }
         },
         "required": [
@@ -37635,6 +37999,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37677,6 +38044,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -37779,6 +38152,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37821,6 +38197,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -37923,6 +38305,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -37965,6 +38350,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -38067,6 +38458,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -38109,6 +38503,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -38211,6 +38611,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -38254,6 +38657,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -38286,18 +38695,10 @@
             "type": "string"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "还价单价（分）"
+            "description": "还价单价（分）",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           }
         },
         "required": [
@@ -38361,6 +38762,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -38404,6 +38808,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -38430,18 +38840,10 @@
             "type": "string"
           },
           "quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "询价数量"
+            "description": "询价数量",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "sku": {
             "description": "询价商品",

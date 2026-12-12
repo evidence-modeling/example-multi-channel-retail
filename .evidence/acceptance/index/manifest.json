@@ -32,7 +32,7 @@
       "id": "44964faf-c639-59ad-aab2-ce8728a5f56f",
       "kind": "channel",
       "name": "线上组合下单",
-      "routeCount": 4
+      "routeCount": 5
     },
     {
       "id": "10fbc096-7fb0-5f67-8234-98460e7b119a",
@@ -44,7 +44,7 @@
       "id": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
       "kind": "channel",
       "name": "企业采购协商",
-      "routeCount": 13
+      "routeCount": 14
     }
   ],
   "tierCounts": {
@@ -75,6 +75,18 @@
       "concurrency.singleton_race"
     ],
     "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "problemDetails": {
+      "mediaType": "application/problem+json",
+      "fields": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "fieldErrors": "errors[].pointer"
+    },
     "pipelineOrder": [
       {
         "step": 1,
@@ -89,22 +101,19 @@
           401,
           403
         ],
-        "code": "role.forbidden",
-        "error": "role.forbidden"
+        "code": "role.forbidden"
       },
       {
         "step": 3,
         "check": "forbidden_fields",
         "status": 422,
-        "code": "input.forbiddenField",
-        "error": "INVALID_INPUT"
+        "code": "input.forbiddenField"
       },
       {
         "step": 4,
         "check": "schema_validation",
         "status": 422,
-        "code": "input.invalid",
-        "error": "INVALID_INPUT"
+        "code": "input.invalid"
       },
       {
         "step": 5,
@@ -149,7 +158,7 @@
         "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
         "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
         "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
-        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "Emit available POST actions as _links[rel] with href and title. Set templated to true for URI templates.",
         "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
       ]
     },
@@ -225,6 +234,7 @@
         },
         "allowedRoles": [],
         "outgoingLinks": [
+          "collection",
           "self"
         ]
       },
@@ -235,6 +245,7 @@
         },
         "allowedRoles": [],
         "outgoingLinks": [
+          "collection",
           "self"
         ]
       },
@@ -245,6 +256,7 @@
         },
         "allowedRoles": [],
         "outgoingLinks": [
+          "collection",
           "self"
         ]
       },
@@ -255,6 +267,7 @@
         },
         "allowedRoles": [],
         "outgoingLinks": [
+          "collection",
           "self"
         ]
       }
@@ -323,7 +336,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5d14f416ee5d9efaadc553d55fad3af90a68bcf3e85c2099c3a995964db3af19",
+      "digest": "sha256:3d392ba3683bbaa0ce801a57a02fe42f109ad925e281084c0fe1520cc001d419",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.refund-request.shipmentRequestRefund.json"
     },
     {
@@ -337,7 +350,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e93c0369853f090de8bacb1e9ae74ca3cac895f997809c781de777d944d0870c",
+      "digest": "sha256:78118c538a7cdc442f7df6507d5c7c12897ffffb6be2243b483e6acb894d5bbd",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -351,7 +364,7 @@
         "requestRequestReceipt"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1ba71b044f24c7eb52c2be1aa522fc4d7e9df133b69d8fda7482d68786ea5760",
+      "digest": "sha256:7d5d5be7694a46cc1c35d51386f6a152a2c1e79dcc7075d6c655c250539a42c0",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationReceipt.json"
     },
     {
@@ -365,7 +378,7 @@
         "branch-relation.request.refund-request.shipmentRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:58c9adc565c8a3e17efe43e44ac0ea58805588537420a8797877268480452ad9",
+      "digest": "sha256:95ace004872b9ad6df5a7038519a2c4d4d732387765ed71d54e6a7ec30efa0bf",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -379,7 +392,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:65581351f4868c49ebfdb5bedf8379f65fb4be71c9169e56ec435ab66958e440",
+      "digest": "sha256:a5aede5d8de72ef4d4671ed94f99259c69c081faaad1f62616f9803a5c8cc59b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
@@ -393,7 +406,7 @@
         "proposeProposalInitialQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:23bcf21f6a9397ecb4b0afb2a7e1ed007a1f2109c18693a5fdedacd356f77858",
+      "digest": "sha256:37d1bfd6e426fb8b15ead5ce9982d7f6b0d8018cba44b09c67581339918320f0",
       "file": ".evidence/acceptance/index/slices/openRfpCounterInquiry.json"
     },
     {
@@ -405,7 +418,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:fbdd5254c316b891c85d96e5e047707d694aec451e1c27367734908d88257be6",
+      "digest": "sha256:803b775238410525c38f21c9c1741b160ed803e19f5d0df06638318a79203618",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -417,7 +430,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:6794e8c54cb4873fff665d8bff5ad65a752bbf58e29e55c6f9aa0f48d091e23c",
+      "digest": "sha256:8f6fcc528d4b059f90940df9bda9349d1161a735586e73160e8451ccc2610505",
       "file": ".evidence/acceptance/index/slices/proposeProposalCart.json"
     },
     {
@@ -431,7 +444,7 @@
         "openRfpCounterInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b6e691ca50a7fd119cbb984ee589c9cc81718f9fabc6b17627a23da1715229cc",
+      "digest": "sha256:d118374ea7dcb3bb29d169d681aab90d0906d090445acc7672069162786c6310",
       "file": ".evidence/acceptance/index/slices/proposeProposalFinalQuotation.json"
     },
     {
@@ -445,7 +458,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9ce600a91dbc980fb8afdcbe1fe59d00c3404b9898ee6afbe9078c3c84c317e6",
+      "digest": "sha256:674c8baecf217efad7efdc654db1bc2b4ea4bfb5ca891be8fa85dc0df5d5f4e8",
       "file": ".evidence/acceptance/index/slices/proposeProposalInitialQuotation.json"
     },
     {
@@ -459,7 +472,7 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:417d4e6b98b0c0ea59129b7bff21c9566a51e9de857603ca9f20656ac2f39c10",
+      "digest": "sha256:6188a92b3c7c3baea67be5c267ead30888b796f77b0e3b1ff0d211402031c6e3",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -474,7 +487,7 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:34810644874a28e813de5f3467a1e8588862609951afd047bf172a8245029809",
+      "digest": "sha256:230a4a9b8daaafe702a845c602dd119f4e977e82b9679e4a5c5ff0f370fe56e6",
       "file": ".evidence/acceptance/index/slices/requestRequestReceipt.json"
     },
     {
@@ -489,7 +502,7 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1ebe9f74272db4cbdca2e38fc7d8b99cfb841a90e7341e776d38e136f872b818",
+      "digest": "sha256:316deca2ffbbc143e507670dbf124e592307b675e9caecef37f9f474f1a27a4c",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
@@ -503,7 +516,7 @@
         "proposeProposalCart"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fd1520fd727d23044ef621fe74efce3848e2d7d02b0cd34e27b6e92e7fe31e25",
+      "digest": "sha256:12cd42443bfb026f0e881398701eef773c5fd50102fef9c514a0520d55b70557",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.cartContractPurchaseOrder.json"
     },
     {
@@ -517,7 +530,7 @@
         "proposeProposalFinalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8c377a02fedc6fb079ecf1c73f31f3ca8fb924104d4e40efb06ef0f53f5c4c47",
+      "digest": "sha256:0e50ca73c53df5e7ae0b01cda0c3122be7b238ae14cfc21fec7d701bac47ec5e",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.final-quotationContractPurchaseOrder.json"
     }
   ],

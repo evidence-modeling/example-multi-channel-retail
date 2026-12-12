@@ -12,6 +12,9 @@
       "self": {
         "href": "/purchase-orders/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "story-77-68-6f-6c-65-73-61-6c-65-2d-6f-72-64-65-72-23-73-69-67-6e",

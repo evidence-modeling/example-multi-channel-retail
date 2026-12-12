@@ -110,6 +110,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -208,6 +209,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -262,6 +264,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -706,6 +709,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -759,6 +763,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -1745,6 +1750,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -1799,6 +1805,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -3174,6 +3181,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -3228,6 +3236,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -4528,6 +4537,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -4536,7 +4548,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "2d4845b0-fda5-59af-8691-7f710791e112"
@@ -4604,6 +4617,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -4612,7 +4628,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -4685,6 +4702,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -4692,7 +4715,10 @@
             "path": "/carts"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:sign-purchase-order"
@@ -4755,6 +4781,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -4762,7 +4794,10 @@
             "path": "/inquiries"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:propose-initial-quotation"
@@ -4841,6 +4876,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/sku_ids\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -4849,7 +4893,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/sku_ids",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855"
@@ -4916,6 +4963,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/quantity\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -4924,7 +4980,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -5006,6 +5065,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -5014,7 +5082,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855"
@@ -5083,6 +5154,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -5091,7 +5171,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -5202,6 +5285,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -5233,6 +5317,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -5241,7 +5331,10 @@
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:sign-purchase-order"
@@ -5345,6 +5438,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5377,6 +5471,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -5385,7 +5485,10 @@
             "fromStepId": "step-1"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:propose-initial-quotation"
@@ -5489,6 +5592,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5543,6 +5647,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -5592,6 +5697,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -5600,7 +5708,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -5701,6 +5810,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5755,6 +5865,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -5796,6 +5907,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -5805,7 +5922,10 @@
             "fromStepId": "step-2"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:open-counter-inquiry"
@@ -5909,6 +6029,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -5963,6 +6084,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6010,6 +6132,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/unit_price_minor\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -6018,7 +6149,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -6119,6 +6253,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -6173,6 +6308,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6223,6 +6359,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -6231,7 +6376,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -6332,6 +6480,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -6386,6 +6535,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6494,6 +6644,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -6502,7 +6658,10 @@
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:open-counter-inquiry"
@@ -6606,6 +6765,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -6660,6 +6820,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -6839,6 +7000,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -6847,7 +7011,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -6948,6 +7113,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -7002,6 +7168,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -7173,6 +7340,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -7182,7 +7355,10 @@
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:propose-final-quotation"
@@ -7286,6 +7462,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -7340,6 +7517,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -7517,6 +7695,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/unit_price_minor\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -7525,7 +7712,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -7626,6 +7816,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -7680,6 +7871,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -7860,6 +8052,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -7868,7 +8069,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -7969,6 +8173,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -8023,6 +8228,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -8261,6 +8467,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -8269,7 +8481,10 @@
             "fromStepId": "step-5"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:propose-final-quotation"
@@ -8373,6 +8588,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -8427,6 +8643,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -8736,6 +8953,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -8744,7 +8964,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -8845,6 +9066,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -8899,6 +9121,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -9200,6 +9423,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -9209,7 +9438,10 @@
             "fromStepId": "step-6"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:sign-purchase-order"
@@ -9313,6 +9545,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -9367,6 +9600,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -9674,6 +9908,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.invalid\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/unit_price_minor\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -9682,7 +9925,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -9783,6 +10029,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -9837,6 +10084,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -10147,6 +10395,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -10155,7 +10412,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -10256,6 +10516,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -10310,6 +10571,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -10674,6 +10936,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -10682,7 +10950,10 @@
             "fromStepId": "step-7"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:sign-purchase-order"
@@ -10799,6 +11070,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -10852,6 +11124,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -10898,6 +11171,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -10906,7 +11182,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "c7ba9636-e235-5ef9-b04e-7f0214558855"
@@ -11020,6 +11297,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -11073,6 +11351,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11111,6 +11390,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -11120,7 +11405,10 @@
             "fromStepId": "step-2"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:request-payment",
@@ -11239,6 +11527,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -11292,6 +11581,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11340,6 +11630,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/basket_total_minor\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -11348,7 +11647,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/basket_total_minor",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "2d4845b0-fda5-59af-8691-7f710791e112"
@@ -11462,6 +11764,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -11515,6 +11818,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11563,6 +11867,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/selected_skus\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -11571,7 +11884,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/selected_skus",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "2d4845b0-fda5-59af-8691-7f710791e112"
@@ -11685,6 +12001,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -11738,6 +12055,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -11786,6 +12104,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/signed_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -11794,7 +12121,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/signed_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "2d4845b0-fda5-59af-8691-7f710791e112"
@@ -11908,6 +12238,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -11961,6 +12292,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -12068,6 +12400,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -12076,7 +12414,10 @@
             "fromStepId": "step-3"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:request-payment",
@@ -12195,6 +12536,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -12248,6 +12590,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -12428,6 +12771,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -12436,7 +12782,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -12550,6 +12897,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -12603,6 +12951,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -12775,6 +13124,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -12784,7 +13139,10 @@
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-payment"
@@ -12901,6 +13259,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -12954,6 +13313,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -13136,6 +13496,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -13144,7 +13513,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -13258,6 +13630,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -13311,6 +13684,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -13545,6 +13919,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -13553,7 +13933,10 @@
             "fromStepId": "step-5"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-payment"
@@ -13670,6 +14053,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -13723,6 +14107,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -13975,6 +14360,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -13983,7 +14371,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -14097,6 +14486,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -14150,6 +14540,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -14457,6 +14848,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -14465,7 +14859,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -14579,6 +14974,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -14632,6 +15028,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -14931,6 +15328,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -14940,7 +15343,10 @@
             "fromStepId": "step-6"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "omitAuth": true
@@ -15054,6 +15460,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -15107,6 +15514,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -15416,6 +15824,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/confirmed_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -15424,7 +15841,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -15538,6 +15958,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -15591,6 +16012,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -15944,6 +16366,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -15952,7 +16380,10 @@
             "fromStepId": "step-7"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "omitAuth": true
@@ -16066,6 +16497,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -16119,6 +16551,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -16490,6 +16923,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -16498,7 +16934,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -16612,6 +17049,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -16665,6 +17103,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -17096,6 +17535,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -17104,7 +17546,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -17205,6 +17648,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -17259,6 +17703,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -17694,6 +18139,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -17702,7 +18150,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
@@ -17816,6 +18265,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -17869,6 +18319,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -18292,6 +18743,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -18301,7 +18758,10 @@
             "fromStepId": "step-7"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:compensate-refund",
@@ -18406,6 +18866,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -18460,6 +18921,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -18887,6 +19349,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -18896,7 +19364,10 @@
             "fromStepId": "step-8"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:request-payment",
@@ -19015,6 +19486,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -19068,6 +19540,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -19501,6 +19974,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -19509,7 +19991,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -19610,6 +20095,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -19664,6 +20150,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -20101,6 +20588,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/signed_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -20109,7 +20605,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/signed_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -20210,6 +20709,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -20264,6 +20764,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -20701,6 +21202,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/sku\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -20709,7 +21219,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sku",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -20810,6 +21323,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -20864,6 +21378,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -21301,6 +21816,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/unit_price_minor\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -21309,7 +21833,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "6963f9e2-5109-5870-830b-d00525570fed"
@@ -21423,6 +21950,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -21476,6 +22004,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -21962,6 +22491,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -21970,7 +22505,10 @@
             "fromStepId": "step-9"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:compensate-refund",
@@ -22088,6 +22626,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -22141,6 +22680,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -22645,6 +23185,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -22653,7 +23196,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -22767,6 +23311,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -22820,6 +23365,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -23323,6 +23869,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -23331,7 +23880,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -23445,6 +23995,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -23498,6 +24049,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -24060,6 +24612,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -24068,7 +24623,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -24182,6 +24738,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -24235,6 +24792,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -24789,6 +25347,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -24798,7 +25362,10 @@
             "fromStepId": "step-10"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "omitAuth": true
@@ -24912,6 +25479,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -24965,6 +25533,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -25529,6 +26098,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/confirmed_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -25537,7 +26115,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -25651,6 +26232,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -25704,6 +26286,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -26266,6 +26849,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -26274,7 +26860,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -26388,6 +26975,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -26441,6 +27029,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -27049,6 +27638,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -27057,7 +27652,10 @@
             "fromStepId": "step-11"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "omitAuth": true
@@ -27171,6 +27769,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -27224,6 +27823,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -27850,6 +28450,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -27858,7 +28461,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -27972,6 +28576,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -28025,6 +28630,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -28712,6 +29318,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -28720,7 +29329,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -28834,6 +29444,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -28887,6 +29498,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -29566,6 +30178,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -29575,7 +30193,10 @@
             "fromStepId": "step-11"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-receipt"
@@ -29692,6 +30313,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -29745,6 +30367,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -30434,6 +31057,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -30442,7 +31074,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -30556,6 +31191,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -30609,6 +31245,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -31350,6 +31987,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -31358,7 +32001,10 @@
             "fromStepId": "step-13"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-receipt"
@@ -31475,6 +32121,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -31528,6 +32175,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -32287,6 +32935,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -32295,7 +32946,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -32409,6 +33061,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -32462,6 +33115,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -33276,6 +33930,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -33284,7 +33941,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -33398,6 +34056,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -33451,6 +34110,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -34257,6 +34917,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -34266,7 +34932,10 @@
             "fromStepId": "step-14"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "omitAuth": true
@@ -34380,6 +35049,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -34433,6 +35103,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -35249,6 +35920,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/confirmed_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -35257,7 +35937,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -35371,6 +36054,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -35424,6 +36108,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -36283,6 +36968,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -36291,7 +36982,10 @@
             "fromStepId": "step-15"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
             "omitAuth": true
@@ -36405,6 +37099,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject"
             ],
             "forbiddenLinkRels": [
@@ -36458,6 +37153,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:subject",
               "ev:sign-purchase-order"
             ],
@@ -37335,6 +38031,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -37343,7 +38042,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -37444,6 +38144,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -37498,6 +38199,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -38449,6 +39151,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -38457,7 +39162,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -38558,6 +39264,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -38612,6 +39319,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -39555,6 +40263,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -39564,7 +40278,10 @@
             "fromStepId": "step-16"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-refund"
@@ -39668,6 +40385,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -39722,6 +40440,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -40675,6 +41394,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/expired_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -40683,7 +41411,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -40784,6 +41515,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -40838,6 +41570,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -41844,6 +42577,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -41852,7 +42591,10 @@
             "fromStepId": "step-17"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "forbiddenLinkRels": [
               "ev:confirm-refund"
@@ -41956,6 +42698,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -42010,6 +42753,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -43034,6 +43778,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -43042,7 +43789,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -43143,6 +43891,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -43197,6 +43946,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -44338,6 +45088,9 @@
             },
             {
               "condition": "$response.body#/code == \"role.forbidden\""
+            },
+            {
+              "condition": "$response.body#/status == 403"
             }
           ],
           "x-evidence-navigation": {
@@ -44346,7 +45099,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "requiredLinkRels": [],
             "roleRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -44447,6 +45201,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -44501,6 +45256,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -45634,6 +46390,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -45643,7 +46405,10 @@
             "fromStepId": "step-19"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "omitAuth": true
@@ -45744,6 +46509,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -45798,6 +46564,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -46941,6 +47708,15 @@
             },
             {
               "condition": "$response.body#/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/code == \"input.forbiddenField\""
+            },
+            {
+              "condition": "$response.body#/errors/0/pointer == \"/confirmed_at\""
+            },
+            {
+              "condition": "$response.body#/status == 422"
             }
           ],
           "x-evidence-navigation": {
@@ -46949,7 +47725,10 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"
@@ -47050,6 +47829,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -47104,6 +47884,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -48290,6 +49071,12 @@
           "successCriteria": [
             {
               "condition": "$statusCode == 401"
+            },
+            {
+              "condition": "$response.body#/code == \"auth.unauthenticated\""
+            },
+            {
+              "condition": "$response.body#/status == 401"
             }
           ],
           "x-evidence-navigation": {
@@ -48298,7 +49085,10 @@
             "fromStepId": "step-20"
           },
           "x-evidence-checks": {
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
             "omitAuth": true
@@ -48399,6 +49189,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject"
             ],
@@ -48453,6 +49244,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposals",
               "ev:subject",
               "ev:propose-initial-quotation"
@@ -49657,6 +50449,9 @@
             },
             {
               "condition": "$response.body#/code == \"state.conflict\""
+            },
+            {
+              "condition": "$response.body#/status == 409"
             }
           ],
           "x-evidence-navigation": {
@@ -49665,7 +50460,8 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "requiredLinkRels": [],
             "roleRef": "59a508ab-7eb2-532e-996f-6de929a06d52"

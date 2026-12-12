@@ -17,9 +17,9 @@
       "routeId": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
       "operation": ".evidence/delivery/release/paths/carts.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/proposal_cart.json"
       ]
     },
@@ -27,9 +27,9 @@
       "routeId": "route.read.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
       "operation": ".evidence/delivery/release/paths/carts--cartId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/proposal_cart.json"
       ]
     },
@@ -154,6 +154,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:subject",
       "ev:sign-purchase-order",
       "ev:contracts"

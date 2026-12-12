@@ -15,6 +15,9 @@
             "self": {
               "href": "/skus/{skuId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "id": "cup",
@@ -31,10 +34,25 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/skus?offset=0&limit=20"
+      },
+      "last": {
+        "href": "/skus?offset=0&limit=20"
+      },
+      "search": {
+        "href": "/skus{?offset,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/skus"
+      },
+      "start": {
+        "href": "/"
       }
     },
+    "limit": 20,
+    "offset": 0,
     "total": 1
   }
 }

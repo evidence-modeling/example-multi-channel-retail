@@ -13,6 +13,9 @@
     ]
   },
   "properties": {
+    "collection": {
+      "$ref": "./HALLink.json"
+    },
     "curies": {
       "items": {
         "additionalProperties": false,
@@ -55,6 +58,12 @@
       "type": "array"
     },
     "self": {
+      "$ref": "./HALLink.json"
+    },
+    "start": {
+      "$ref": "./HALLink.json"
+    },
+    "status": {
       "$ref": "./HALLink.json"
     }
   },

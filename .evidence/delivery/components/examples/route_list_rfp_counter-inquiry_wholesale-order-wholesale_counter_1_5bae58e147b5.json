@@ -15,6 +15,9 @@
             "self": {
               "href": "/counter-inquiries/{inquiryId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "expired_at": "2026-04-04T09:00:00Z",
@@ -32,11 +35,28 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/initial-quotations/{initialQuotationId}/counter-inquiries?offset=0&limit=20",
+        "templated": true
+      },
+      "last": {
+        "href": "/initial-quotations/{initialQuotationId}/counter-inquiries?offset=0&limit=20",
+        "templated": true
+      },
+      "search": {
+        "href": "/initial-quotations/{initialQuotationId}/counter-inquiries{?offset,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/initial-quotations/{initialQuotationId}/counter-inquiries",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
+    "limit": 20,
+    "offset": 0,
     "total": 1
   }
 }

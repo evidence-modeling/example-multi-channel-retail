@@ -12,6 +12,9 @@
       "self": {
         "href": "/refund-confirmations/{refundConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-04-05T09:00:00Z",

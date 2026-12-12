@@ -12,6 +12,9 @@
       "self": {
         "href": "/receipt-requests/{receiptRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-04-04T09:00:00Z",
