@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "cart-checkout",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 5,
+    "stepSeq": 7,
     "stepRef": "cart-checkout#pay",
-    "bruFile": "10-happy-path/flow-001/005-pay.bru",
+    "bruFile": "10-happy-path/flow-001/007-pay.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -111,13 +111,15 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-cart.bru",
-      "10-happy-path/flow-001/002-discover.bru",
-      "10-happy-path/flow-001/003-sign.bru",
+      "10-happy-path/flow-001/001-tea.bru",
+      "10-happy-path/flow-001/002-cup.bru",
+      "10-happy-path/flow-001/003-cart.bru",
       "10-happy-path/flow-001/004-discover.bru",
-      "10-happy-path/flow-001/005-pay.bru"
+      "10-happy-path/flow-001/005-sign.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-pay.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-cart.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-sign.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-pay.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru 10-happy-path/flow-001/002-cup.bru 10-happy-path/flow-001/003-cart.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-pay.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cart-checkout__neg__pay__auth-forbidden-role",
@@ -127,7 +129,7 @@
         "key": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#pay",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__pay__auth-forbidden-role --env test --bail)"
       },
       {
@@ -138,7 +140,7 @@
         "key": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#pay",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__pay__route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated --env test --bail)"
       },
       {
@@ -149,7 +151,7 @@
         "key": "expired_at",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#pay",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__pay__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -160,7 +162,7 @@
         "key": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#pay",
-        "stepCount": 6,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__pay__state-duplicate-singleton --env test --bail)"
       }
     ],

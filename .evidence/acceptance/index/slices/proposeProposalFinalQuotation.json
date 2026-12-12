@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "wholesale-order-wholesale",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 7,
+    "stepSeq": 8,
     "stepRef": "wholesale-order-wholesale#final",
-    "bruFile": "00-smoke/flow-002/007-final.bru",
+    "bruFile": "00-smoke/flow-002/008-final.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -105,15 +105,16 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-inquire.bru",
-      "00-smoke/flow-002/002-discover.bru",
-      "00-smoke/flow-002/003-initial.bru",
-      "00-smoke/flow-002/004-discover.bru",
-      "00-smoke/flow-002/005-counter.bru",
-      "00-smoke/flow-002/006-discover.bru",
-      "00-smoke/flow-002/007-final.bru"
+      "00-smoke/flow-002/001-tea.bru",
+      "00-smoke/flow-002/002-inquire.bru",
+      "00-smoke/flow-002/003-discover.bru",
+      "00-smoke/flow-002/004-initial.bru",
+      "00-smoke/flow-002/005-discover.bru",
+      "00-smoke/flow-002/006-counter.bru",
+      "00-smoke/flow-002/007-discover.bru",
+      "00-smoke/flow-002/008-final.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-inquire.bru 00-smoke/flow-002/002-discover.bru 00-smoke/flow-002/003-initial.bru 00-smoke/flow-002/004-discover.bru 00-smoke/flow-002/005-counter.bru 00-smoke/flow-002/006-discover.bru 00-smoke/flow-002/007-final.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-tea.bru 00-smoke/flow-002/002-inquire.bru 00-smoke/flow-002/003-discover.bru 00-smoke/flow-002/004-initial.bru 00-smoke/flow-002/005-discover.bru 00-smoke/flow-002/006-counter.bru 00-smoke/flow-002/007-discover.bru 00-smoke/flow-002/008-final.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "wholesale-order-wholesale__neg__final__auth-forbidden-role",
@@ -123,7 +124,7 @@
         "key": "6963f9e2-5109-5870-830b-d00525570fed",
         "sourceFlowId": "wholesale-order-wholesale",
         "sourceStepRef": "wholesale-order-wholesale#final",
-        "stepCount": 7,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__neg__final__auth-forbidden-role --env test --bail)"
       },
       {
@@ -134,7 +135,7 @@
         "key": "route.propose.caed3679-0cee-53a5-a97b-08410f5abe32",
         "sourceFlowId": "wholesale-order-wholesale",
         "sourceStepRef": "wholesale-order-wholesale#final",
-        "stepCount": 7,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__http__final__route.propose.caed3679-0cee-53a5-a97b-08410f5abe32__auth-unauthenticated --env test --bail)"
       },
       {
@@ -145,7 +146,7 @@
         "key": "unit_price_minor",
         "sourceFlowId": "wholesale-order-wholesale",
         "sourceStepRef": "wholesale-order-wholesale#final",
-        "stepCount": 7,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__neg__final__input-missing-required-unit_price_minor --env test --bail)"
       },
       {
@@ -156,7 +157,7 @@
         "key": "expired_at",
         "sourceFlowId": "wholesale-order-wholesale",
         "sourceStepRef": "wholesale-order-wholesale#final",
-        "stepCount": 7,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__neg__final__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

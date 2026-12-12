@@ -6,9 +6,9 @@
   "introducedIn": {
     "flowId": "cart-checkout-online",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 1,
+    "stepSeq": 3,
     "stepRef": "cart-checkout-online#cart",
-    "bruFile": "00-smoke/flow-001/001-cart.bru",
+    "bruFile": "00-smoke/flow-001/003-cart.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -167,9 +167,11 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-cart.bru"
+      "00-smoke/flow-001/001-tea.bru",
+      "00-smoke/flow-001/002-cup.bru",
+      "00-smoke/flow-001/003-cart.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-cart.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-tea.bru 00-smoke/flow-001/002-cup.bru 00-smoke/flow-001/003-cart.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cart-checkout-online__neg__cart__auth-forbidden-role",
@@ -179,7 +181,7 @@
         "key": "2d4845b0-fda5-59af-8691-7f710791e112",
         "sourceFlowId": "cart-checkout-online",
         "sourceStepRef": "cart-checkout-online#cart",
-        "stepCount": 1,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__neg__cart__auth-forbidden-role --env test --bail)"
       },
       {
@@ -190,7 +192,7 @@
         "key": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
         "sourceFlowId": "cart-checkout-online",
         "sourceStepRef": "cart-checkout-online#cart",
-        "stepCount": 1,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__http__cart__route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab__auth-unauthenticated --env test --bail)"
       },
       {
@@ -201,7 +203,7 @@
         "key": "sku_ids",
         "sourceFlowId": "cart-checkout-online",
         "sourceStepRef": "cart-checkout-online#cart",
-        "stepCount": 1,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__neg__cart__input-missing-required-sku_ids --env test --bail)"
       },
       {
@@ -212,7 +214,7 @@
         "key": "expired_at",
         "sourceFlowId": "cart-checkout-online",
         "sourceStepRef": "cart-checkout-online#cart",
-        "stepCount": 1,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__neg__cart__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

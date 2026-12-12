@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "cart-checkout",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 3,
+    "stepSeq": 5,
     "stepRef": "cart-checkout#sign",
-    "bruFile": "10-happy-path/flow-001/003-sign.bru",
+    "bruFile": "10-happy-path/flow-001/005-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -132,11 +132,13 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-cart.bru",
-      "10-happy-path/flow-001/002-discover.bru",
-      "10-happy-path/flow-001/003-sign.bru"
+      "10-happy-path/flow-001/001-tea.bru",
+      "10-happy-path/flow-001/002-cup.bru",
+      "10-happy-path/flow-001/003-cart.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-cart.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru 10-happy-path/flow-001/002-cup.bru 10-happy-path/flow-001/003-cart.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cart-checkout__neg__sign__auth-forbidden-role",
@@ -146,7 +148,7 @@
         "key": "c7ba9636-e235-5ef9-b04e-7f0214558855",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
@@ -157,7 +159,7 @@
         "key": "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__sign__route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated --env test --bail)"
       },
       {
@@ -168,7 +170,7 @@
         "key": "basket_total_minor",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-basket_total_minor --env test --bail)"
       },
       {
@@ -179,7 +181,7 @@
         "key": "selected_skus",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-selected_skus --env test --bail)"
       },
       {
@@ -190,7 +192,7 @@
         "key": "signed_at",
         "sourceFlowId": "cart-checkout",
         "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-signed_at --env test --bail)"
       }
     ],

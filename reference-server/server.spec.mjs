@@ -84,6 +84,14 @@ try {
         !skipped && passed && !driftIssues?.length,
     ),
   );
+  const catalogChecks = projection.flows.flatMap(({ steps }) => {
+    const step = steps.at(-1);
+    return step?.stepKind === 'domain_read' &&
+      step.route.path.startsWith('/skus/')
+      ? [step.status]
+      : [];
+  });
+  assert.deepEqual(catalogChecks.sort(), [304, 401, 404, 405]);
   for (const [name, field, expected] of [
     ['cart-checkout#sign', 'basket_total_minor', 1800],
     ['cart-checkout#sign', 'selected_skus', ['tea', 'cup']],

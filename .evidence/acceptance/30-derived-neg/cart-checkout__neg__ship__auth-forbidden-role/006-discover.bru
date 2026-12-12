@@ -1,5 +1,5 @@
 meta {
-  name: cart-checkout#paid#discover
+  name: cart-checkout#pay#discover
   type: http
   seq: 6
 }
@@ -13,35 +13,34 @@ get {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
+  x-evidence-role: 59a508ab-7eb2-532e-996f-6de929a06d52
   x-evidence-actor: primary
   x-evidence-asof: {{asOf}}
 }
 
 vars:post-response {
-  address_47_6: req.getUrl()
-  address_47_6_1: res.body?._links?.["ev:confirm-payment"]
+  address_56_6: req.getUrl()
+  address_56_6_1: res.body?._links?.["ev:request-payment"]
 }
 
 assert {
   res.status: eq 200
-  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
-  const value = bru.getVar("address_47_5_1");
+  const value = bru.getVar("address_56_5_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"paymentRequestId":"capture_47_5_1"};
+    const parameters = {"contractId":"capture_56_5_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_47_5");
+  const base = bru.getVar("address_56_5");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -72,13 +71,23 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:contract", function () {
-    const value = res.body?._links?.["ev:contract"];
+  test("HAL link ev:proposal", function () {
+    const value = res.body?._links?.["ev:proposal"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:confirm-payment", function () {
-    const value = res.body?._links?.["ev:confirm-payment"];
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-payment", function () {
+    const value = res.body?._links?.["ev:request-payment"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-receipt is absent", function () {
+    expect(res.body?._links?.["ev:request-receipt"]).to.equal(undefined);
+  });
+  test("HAL link ev:request-shipment is absent", function () {
+    expect(res.body?._links?.["ev:request-shipment"]).to.equal(undefined);
   });
 }
 

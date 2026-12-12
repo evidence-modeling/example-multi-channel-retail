@@ -1,0 +1,50 @@
+meta {
+  name: cart-checkout-online#tea
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/skus/tea
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  x-evidence-role: c7ba9636-e235-5ef9-b04e-7f0214558855
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  capture_71_1_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "tea"
+  res.body?.price_minor: eq 1200
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+  });
+  test("$[\"name\"]", function () {
+    expect(res.body?.name).to.equal("绿茶");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

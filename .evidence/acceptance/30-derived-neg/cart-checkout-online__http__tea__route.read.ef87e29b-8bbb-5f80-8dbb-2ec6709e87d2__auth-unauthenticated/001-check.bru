@@ -1,0 +1,34 @@
+meta {
+  name: cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/skus/tea
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

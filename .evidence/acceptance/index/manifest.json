@@ -51,7 +51,7 @@
     "smoke": 2,
     "happy": 3,
     "rule_counterexample": 0,
-    "derived_negative": 78
+    "derived_negative": 82
   },
   "contract": {
     "readOnlyPaths": [
@@ -192,6 +192,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/brands.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "self"
@@ -201,6 +205,10 @@
         "routeId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
         "refs": {
           "operation": ".evidence/delivery/release/paths/business-buyers.json#/get"
+        },
+        "bruno": {
+          "reads": [],
+          "checks": []
         },
         "allowedRoles": [],
         "outgoingLinks": [
@@ -212,6 +220,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/consumers.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "self"
@@ -222,6 +234,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/skus.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "self"
@@ -231,6 +247,10 @@
         "routeId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
         "refs": {
           "operation": ".evidence/delivery/release/paths/brands--brandId.json#/get"
+        },
+        "bruno": {
+          "reads": [],
+          "checks": []
         },
         "allowedRoles": [],
         "outgoingLinks": [
@@ -243,6 +263,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/business-buyers--buyerId.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "collection",
@@ -254,6 +278,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/consumers--consumerId.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "collection",
@@ -264,6 +292,91 @@
         "routeId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
         "refs": {
           "operation": ".evidence/delivery/release/paths/skus--skuId.json#/get"
+        },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "cart-checkout-online",
+              "file": "00-smoke/flow-001/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "cart-checkout-online",
+              "file": "00-smoke/flow-001/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-tea.bru 00-smoke/flow-001/002-cup.bru --env test --bail)"
+            },
+            {
+              "flowId": "wholesale-order-wholesale",
+              "file": "00-smoke/flow-002/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "cart-checkout",
+              "file": "10-happy-path/flow-001/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "cart-checkout",
+              "file": "10-happy-path/flow-001/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru 10-happy-path/flow-001/002-cup.bru --env test --bail)"
+            },
+            {
+              "flowId": "wholesale-order",
+              "file": "10-happy-path/flow-002/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "overdue-refund",
+              "file": "10-happy-path/flow-003/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-tea.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__resource-missing",
+              "folder": "30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+              "sourceFlowId": "cart-checkout-online",
+              "sourceStepRef": "cart-checkout-online#tea",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__resource-missing --env test --bail)"
+            },
+            {
+              "id": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__method-notAllowed",
+              "folder": "30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__method-notAllowed",
+              "origin": "derived",
+              "rule": "method.notAllowed",
+              "key": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+              "sourceFlowId": "cart-checkout-online",
+              "sourceStepRef": "cart-checkout-online#tea",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__method-notAllowed --env test --bail)"
+            },
+            {
+              "id": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__auth-unauthenticated",
+              "folder": "30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__auth-unauthenticated",
+              "origin": "derived",
+              "rule": "auth.unauthenticated",
+              "key": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+              "sourceFlowId": "cart-checkout-online",
+              "sourceStepRef": "cart-checkout-online#tea",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__auth-unauthenticated --env test --bail)"
+            },
+            {
+              "id": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+              "folder": "30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+              "sourceFlowId": "cart-checkout-online",
+              "sourceStepRef": "cart-checkout-online#tea",
+              "stepCount": 2,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get --env test --bail)"
+            }
+          ]
         },
         "allowedRoles": [],
         "outgoingLinks": [
@@ -336,7 +449,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2655504d51d0458c12702021c181e834dc7a918aeed0cb790685b2af69591328",
+      "digest": "sha256:19901eaab5d6a844fecc02acc5df8bb51b1f53c46e56487f901ae7c74cd4b40b",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.refund-request.shipmentRequestRefund.json"
     },
     {
@@ -350,7 +463,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b86035428c1950276e9a6efd5a61d816af929a94c4c81d3af48bf909bb8e07a9",
+      "digest": "sha256:ae7f5b4d0ff38c58248856bb5c1fb37f4e6aeeab0f1bd993ff1ecf5b372934c0",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -364,7 +477,7 @@
         "requestRequestReceipt"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:83a053400461044dfc0d71f06d722de78929311506c7de2ef47d27a5da2438d8",
+      "digest": "sha256:9db64211e3f9fc6c5dbaf5caad6c051aa6648d40696e7d26d0e33b0f89fbf546",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationReceipt.json"
     },
     {
@@ -378,7 +491,7 @@
         "branch-relation.request.refund-request.shipmentRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d9e24448914d522688b1cbf6c1768e096e9f85851e446d219b6b12b12f100b36",
+      "digest": "sha256:0d5a3d0909dae160f319d2fd396d28f2f80c690df8dcb394c5a4d1cb7fdad937",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
@@ -392,7 +505,7 @@
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d03c7edbad76adaffed4152b224e008fc83c496e4b30405eef0f662590e06a26",
+      "digest": "sha256:a57269fcf90da8f4f7b89f247a851674c9523f314191ddb03f3f80c50c3d9f9b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
@@ -406,7 +519,7 @@
         "proposeProposalInitialQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d2689f23144dfa9c66ef8107feaf38338585d32b23026131d1caa67bb5134539",
+      "digest": "sha256:6c03d8c40f87627db80b0da57e05faf0b91e34e24e24c1cba95187b18a3b06d8",
       "file": ".evidence/acceptance/index/slices/openRfpCounterInquiry.json"
     },
     {
@@ -418,7 +531,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:dc7390c3e88c4e4681c09bfda1531baa7944d75217221af26ef55117954e8d57",
+      "digest": "sha256:b21c0c44b0f8a109ad140ffc893534936f3ec9461460e01fa8931ddbe307331d",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -430,7 +543,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:9b8a67eb50b4cc2a808f603f870824f918f20d2a27723b65cbbb4fc106a213f4",
+      "digest": "sha256:2d3e17484fa8aafdaa1f0235356fc40dfa6be1d5cd1817179a7983f679d6227f",
       "file": ".evidence/acceptance/index/slices/proposeProposalCart.json"
     },
     {
@@ -444,7 +557,7 @@
         "openRfpCounterInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:77520f53382eecb7baebf008cadd66c999c01d3c4945e19446e0e67cbcb56510",
+      "digest": "sha256:a49103f2382c60330eab053fb1f31c0e615bc198fc80273a84b694cc0928156c",
       "file": ".evidence/acceptance/index/slices/proposeProposalFinalQuotation.json"
     },
     {
@@ -458,7 +571,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6193ef39408055754a184038a9f4b3bded401368ccca7359719501bb480dab74",
+      "digest": "sha256:3ef3a12f41aa51c36649a3d40299fb29459aef4bdc3715e705ee2f74815418c1",
       "file": ".evidence/acceptance/index/slices/proposeProposalInitialQuotation.json"
     },
     {
@@ -472,7 +585,7 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e0d5488f07d2edbb94d2905f06d1702e2fa8e74548daeb13400598ab0d4850d4",
+      "digest": "sha256:8dfed2ff061dea72541b009f5d7586058e112895a304f5ba05e8fb92f17c9f53",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -487,7 +600,7 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b1ae8e55d15defa1d96026a18f68bf69aac727a85e3165e78ae3c2f5fdb159ed",
+      "digest": "sha256:b2991640460fb05cb15173770865a25e09abfdda0551bd0aaa6dc38af6245b42",
       "file": ".evidence/acceptance/index/slices/requestRequestReceipt.json"
     },
     {
@@ -502,7 +615,7 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7aa7c438873768fc02a963fd88f3d1c4115fd355f1565e418ab22dd817120ed0",
+      "digest": "sha256:752bfe944650b43aa8773c9ec52ac6bafbd1f2031c8037f523cf82de8498a094",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
@@ -516,7 +629,7 @@
         "proposeProposalCart"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2a32fef25495eee2ce5b323a21b5bbcae56918b1f0793e4d1a03bd6ab799a0c2",
+      "digest": "sha256:ee0610333acda3ed41652c87fe71bac28ed90b9dc5f471e118cee09972793483",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.cartContractPurchaseOrder.json"
     },
     {
@@ -530,7 +643,7 @@
         "proposeProposalFinalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ee9673294f147ff6b957ea6e2118e41fa325be4bacf981dc4566565d430c9667",
+      "digest": "sha256:79b0a752eb627e1a9ebbafb501c4425cfc4a3f91eb635f11953a5063e852bbe6",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.final-quotationContractPurchaseOrder.json"
     }
   ],
