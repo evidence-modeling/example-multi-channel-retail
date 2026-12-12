@@ -11,6 +11,37 @@ const server = createReferenceServer();
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 try {
+  const target = `http://127.0.0.1:${server.address().port}`;
+  const [role, { actor }] = Object.entries(fixtureProfiles().primary)[0];
+  const headers = { 'x-evidence-role': role, 'x-evidence-actor': actor };
+  const rootResponse = await fetch(target, { headers });
+  assert.match(
+    rootResponse.headers.get('content-type'),
+    /application\/hal\+json/,
+  );
+  const { _links } = await rootResponse.json();
+  const directory = target + _links['ev:skus'].href;
+  const first = await (await fetch(`${directory}?limit=1`, { headers })).json();
+  assert.equal(first.total, 2);
+  assert.equal(first._links.search.templated, true);
+  assert.equal(first._embedded['ev:skus'][0]._links.collection.href, '/skus');
+  const last = await (
+    await fetch(target + first._links.next.href, { headers })
+  ).json();
+  assert.equal(last.offset, 1);
+  assert.equal(last._links.prev.href, first._links.first.href);
+  assert.equal(last._links.last.href, first._links.next.href);
+  assert.equal(last._links.next, undefined);
+  const patch = await fetch(directory, { headers, method: 'PATCH' });
+  assert.equal(patch.status, 405);
+  assert.equal(patch.headers.get('allow'), 'GET, HEAD, OPTIONS');
+  assert.equal((await patch.json()).code, 'route.methodNotAllowed');
+  const malformed = await fetch(`${directory}?offset=-1`, { headers });
+  assert.equal(malformed.status, 400);
+  assert.match(
+    malformed.headers.get('content-type'),
+    /application\/problem\+json/,
+  );
   const { stdout } = await promisify(execFile)(
     process.execPath,
     [
@@ -19,7 +50,7 @@ try {
       '--workspace',
       'examples/multi-channel-retail',
       '--target',
-      `http://127.0.0.1:${server.address().port}`,
+      target,
       '--json',
     ],
     {

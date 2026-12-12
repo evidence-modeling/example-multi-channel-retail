@@ -1,7 +1,14 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  httpSurface,
+  sendProblem,
+  serviceLink,
+} from '../../../tools/examples/hal-http.mjs';
+
+const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
 
 const entities = new URL('../.evidence/model/entities/', import.meta.url);
 const roles = new Map(
@@ -60,14 +67,15 @@ export function fixtureProfiles() {
 }
 
 class Rejection extends Error {
-  constructor(status, code) {
+  constructor(status, code, field) {
     super(code);
     this.status = status;
     this.code = code;
+    this.field = field;
   }
 }
-const reject = (status, code) => {
-  throw new Rejection(status, code);
+const reject = (status, code, field) => {
+  throw new Rejection(status, code, field);
 };
 function send(res, status, body, headers = {}) {
   res.writeHead(status, { 'content-type': 'application/json', ...headers });
@@ -84,8 +92,14 @@ function read(req, res, body, cacheable = false) {
       '"' +
       createHash('sha256').update(JSON.stringify(body)).digest('hex') +
       '"';
-    if (req.headers['if-none-match'] === headers.etag) {
-      res.writeHead(304, headers);
+    if (
+      req.headers['if-match'] &&
+      !['*', headers.etag].includes(req.headers['if-match'])
+    )
+      return sendProblem(res, 412, 'request.preconditionFailed');
+    if (['*', headers.etag].includes(req.headers['if-none-match'])) {
+      delete headers['content-type'];
+      res.writeHead(304, { ...headers, Link: serviceLink });
       res.end();
       return;
     }
@@ -117,12 +131,12 @@ async function inputs(req, required, optional = {}) {
     reject(422, 'input.invalid');
   for (const key of Object.keys(body))
     if (!Object.hasOwn(required, key) && !Object.hasOwn(optional, key))
-      reject(422, 'input.forbiddenField');
+      reject(422, 'input.forbiddenField', key);
   for (const [key, validate] of Object.entries(required))
-    if (!validate(body[key])) reject(422, 'input.invalid');
+    if (!validate(body[key])) reject(422, 'input.invalid', key);
   for (const [key, validate] of Object.entries(optional))
     if (Object.hasOwn(body, key) && !validate(body[key]))
-      reject(422, 'input.invalid');
+      reject(422, 'input.invalid', key);
   return body;
 }
 
@@ -251,7 +265,11 @@ export function createReferenceServer() {
           links['ev:child-compensations-refund'] = link(refund);
         }
       }
-      return { ...values, requestState: status, _links: links };
+      return {
+        ...values,
+        requestState: status,
+        _links: surface.decorate(links),
+      };
     } else if (kind.endsWith('-confirmation')) {
       links['ev:contract'] = link(order.path);
       links['ev:request'] = link(parent.path);
@@ -270,7 +288,7 @@ export function createReferenceServer() {
           !slots.has(`${order.path}/receipt`),
         );
     }
-    return { ...values, _links: links };
+    return { ...values, _links: surface.decorate(links) };
   }
   function record(res, role, clock, definition) {
     const id = randomUUID();
@@ -303,14 +321,19 @@ export function createReferenceServer() {
   };
   async function handle(req, res) {
     const path = new URL(req.url, 'http://localhost').pathname;
-    if (path === '/__health' || path === '/') {
+    if (path === '/__health') {
       send(res, 200, { ok: true });
       return;
+    }
+    if (!surface.prepare(req, res)) return;
+    if (path === '/') {
+      const role = authorize(req, []);
+      return surface.root(res, roles.get(role));
     }
     const [, collection, id, child, fourth, fifth] = path.split('/');
     const clock = req.headers['x-evidence-asof'] ?? new Date().toISOString();
     if (!Number.isFinite(Date.parse(clock))) reject(422, 'input.invalid');
-    if (req.method === 'GET') {
+    if (req.method === 'GET' || req.method === 'HEAD') {
       const directory = directories.get(collection);
       if (directory && !child) {
         authorize(req, []);
@@ -318,21 +341,23 @@ export function createReferenceServer() {
           return read(
             req,
             res,
-            {
-              _links: selfLinks(path),
-              total: directory.size,
-              _embedded: {
-                [`ev:${collection}`]: [...directory.values()].map((value) => ({
-                  ...value,
-                  _links: selfLinks(`${path}/${value.id}`),
-                })),
-              },
-            },
+            surface.page(
+              req,
+              [...directory.values()].map((value) => ({
+                ...value,
+                _links: surface.decorate(selfLinks(`${path}/${value.id}`)),
+              })),
+            ),
             true,
           );
         const value = directory.get(id);
         if (!value) reject(404, 'resource.missing');
-        return read(req, res, { ...value, _links: selfLinks(path) }, true);
+        return read(
+          req,
+          res,
+          { ...value, _links: surface.decorate(selfLinks(path)) },
+          true,
+        );
       }
       const channel =
         collection === 'carts'
@@ -346,6 +371,17 @@ export function createReferenceServer() {
             ? wholesale
             : orderParties;
       const role = authorize(req, channel);
+      if (!id && surface.collectionOf(path))
+        return read(
+          req,
+          res,
+          surface.page(
+            req,
+            [...facts.values()]
+              .filter((fact) => fact.collection === collection)
+              .map((fact) => render(fact, role, clock)),
+          ),
+        );
       if (child === 'purchase-orders') {
         const order = get(path);
         return read(req, res, {
@@ -511,13 +547,12 @@ export function createReferenceServer() {
     try {
       await handle(req, res);
     } catch (error) {
-      if (!(error instanceof Rejection)) console.error(error);
-      const status = error instanceof Rejection ? error.status : 500;
-      const code = error instanceof Rejection ? error.code : 'internal.error';
-      send(res, status, {
-        code,
-        error: status === 422 ? 'INVALID_INPUT' : code,
-      });
+      if (error instanceof Rejection || error.code === 'request.malformed')
+        return sendProblem(res, error.status, error.code, {
+          field: error.field,
+        });
+      console.error(error);
+      sendProblem(res, 500, 'internal.error');
     }
   });
 }
