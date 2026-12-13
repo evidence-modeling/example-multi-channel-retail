@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   httpSurface,
+  sendJson as send,
   sendProblem,
   serviceLink,
 } from '../../../tools/examples/hal-http.mjs';
@@ -77,10 +78,6 @@ class Rejection extends Error {
 const reject = (status, code, field) => {
   throw new Rejection(status, code, field);
 };
-function send(res, status, body, headers = {}) {
-  res.writeHead(status, { 'content-type': 'application/json', ...headers });
-  res.end(JSON.stringify(body));
-}
 function read(req, res, body, cacheable = false) {
   const headers = {
     'content-type': hal,

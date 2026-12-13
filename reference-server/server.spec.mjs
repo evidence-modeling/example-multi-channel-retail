@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { createReferenceServer, fixtureProfiles } from './server.mjs';
+import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const server = createReferenceServer();
@@ -42,6 +42,60 @@ try {
     malformed.headers.get('content-type'),
     /application\/problem\+json/,
   );
+  const projection = await readAcceptanceSuite(
+    fileURLToPath(new URL('../.evidence/acceptance/', import.meta.url)),
+  );
+  const roleFor = (method, path) =>
+    projection.flows
+      .filter(({ origin }) => origin === 'authored')
+      .flatMap(({ steps }) => steps)
+      .find(({ route }) => route.method === method && route.path === path)
+      .actingRoleRef;
+  const buyer = roleFor('POST', '/inquiries');
+  const merchant = roleFor('POST', '/inquiries/{inquiryId}/initial-quotations');
+  const send = (path, role, body) =>
+    fetch(target + path, {
+      method: body ? 'POST' : 'GET',
+      headers: {
+        'x-evidence-role': role,
+        'x-evidence-actor': 'primary',
+        'x-evidence-asof': '2026-01-01T00:00:00Z',
+        'content-type': 'application/json',
+      },
+      body: body && JSON.stringify(body),
+    });
+  for (const amount of [2, 3]) {
+    const reset = await send('/__reset', buyer, {});
+    assert.equal(reset.status, 200);
+    const expected = new Map();
+    for (let index = 0; index < amount; index++) {
+      const created = await send('/inquiries', buyer, {
+        sku: 'tea',
+        sku_id: 'tea',
+        quantity: index + 1,
+      });
+      assert.equal(created.status, 201);
+      const path = `${created.headers.get('location')}/initial-quotations`;
+      const quote = await send(path, merchant, {
+        unit_price_minor: 100 + index,
+      });
+      assert.equal(quote.status, 201);
+      expected.set(path, (await quote.json()).id);
+    }
+    for (const [path, id] of expected) {
+      const result = await send(path, buyer);
+      assert.equal(result.status, 200);
+      const body = await result.json();
+      assert.equal(body.total, 1);
+      assert.deepEqual(
+        Object.values(body._embedded)
+          .flat()
+          .map((item) => item.id),
+        [id],
+      );
+    }
+  }
+  assert.equal((await send('/__reset', buyer, {})).status, 200);
   const { stdout } = await promisify(execFile)(
     process.execPath,
     [
@@ -65,15 +119,6 @@ try {
   const report = JSON.parse(stdout);
   assert.equal(report.passed, true);
   const steps = report.suites.flatMap((suite) => suite.steps);
-  const { projection } = JSON.parse(
-    readFileSync(
-      new URL(
-        '../.evidence/acceptance/evidence-acceptance.json',
-        import.meta.url,
-      ),
-      'utf8',
-    ),
-  );
   assert.deepEqual(
     new Set(steps.map(({ flow }) => flow)),
     new Set(projection.flows.map(({ id }) => id)),
