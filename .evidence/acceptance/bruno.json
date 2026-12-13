@@ -1,5 +1,8 @@
 {
   "version": "1",
   "name": "multi-channel-retail acceptance",
-  "type": "collection"
+  "type": "collection",
+  "scripts": {
+    "flow": "sequential"
+  }
 }

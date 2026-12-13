@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: c7ba9636-e235-5ef9-b04e-7f0214558855
   x-evidence-actor: primary
@@ -29,14 +28,7 @@ assert {
 }
 
 tests {
-  test("Allow lists available methods", function () {
-    const methods = (res.getHeader("allow") || "").split(",").map(method => method.trim());
-    expect(methods).to.include.members(["GET"]);
-    expect(methods).not.to.include("POST");
-  });
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
-  });
+  evidenceChecks.response(405, {"allow":{"expected":["GET"],"method":"POST"}});
 }
 
 settings {

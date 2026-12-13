@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-asof: {{asOf}}
 }
@@ -31,12 +30,7 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
-  });
-  test("HAL link ev:propose-initial-quotation is absent", function () {
-    expect(res.body?._links?.["ev:propose-initial-quotation"]).to.equal(undefined);
-  });
+  evidenceChecks.response(401, {"forbidden":["ev:propose-initial-quotation"]});
 }
 
 settings {

@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
   x-evidence-actor: primary
@@ -44,42 +43,7 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("201 requires a non-empty Location header", function () {
-    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
-  });
-  test("Generated ID matches Location and self", function () {
-    const id = res.body?.id;
-    expect(id).to.be.a("string").and.not.empty;
-    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
-    expect(resourceId(res.getHeader("location"))).to.equal(id);
-    expect(resourceId(res.body._links.self.href)).to.equal(id);
-  });
-  test("HAL link self", function () {
-    const value = res.body?._links?.["self"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link curies", function () {
-    const value = res.body?._links?.["curies"];
-    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
-  });
-  test("HAL link collection", function () {
-    const value = res.body?._links?.["collection"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:proposals", function () {
-    const value = res.body?._links?.["ev:proposals"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:subject", function () {
-    const value = res.body?._links?.["ev:subject"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:propose-initial-quotation is absent", function () {
-    expect(res.body?._links?.["ev:propose-initial-quotation"]).to.equal(undefined);
-  });
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:proposals","ev:subject"],"forbidden":["ev:propose-initial-quotation"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

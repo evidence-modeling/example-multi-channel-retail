@@ -1,3 +1,104 @@
+headers {
+  Accept: application/hal+json, application/problem+json
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink = function (baseKey, targetKey, relation, name, parameters = {}, seeds = {}) {
+    const value = bru.getVar(targetKey);
+    const link = relation === null
+      ? { href: value }
+      : (Array.isArray(value) ? value : [value]).find(entry =>
+          typeof entry?.href === "string" && (name === null || entry.name === name));
+    let href = link?.href;
+    if (typeof href !== "string" || !href) throw new Error("Missing " + (relation ?? "Location") + " target");
+    if (link.templated === true) {
+      href = href.replace(/\{([^{}]+)\}/g, (_, key) => {
+        const value = Object.hasOwn(seeds, key) ? seeds[key] : bru.getVar(Object.hasOwn(parameters, key) ? parameters[key] : key);
+        if (value == null || value === "" || value === "." || value === "..") throw new Error("Unbound URI variable " + key);
+        return encodeURIComponent(value);
+      });
+    }
+    const base = bru.getVar(baseKey);
+    const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
+    if (!origin) throw new Error("Missing upstream request URL");
+    if (/^https?:\/\//i.test(href)) req.setUrl(href);
+    else if (href.startsWith("//")) req.setUrl(origin.split(":")[0] + ":" + href);
+    else if (href.startsWith("/")) req.setUrl(origin + href);
+    else if (/^[?#]/.test(href)) req.setUrl((href.startsWith("#") ? base.split("#", 1)[0] : origin + basePath) + href);
+    else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
+    else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+    const originOf = value => /^https?:\/\/[^/\s?#]+/i.exec(value)?.[0].toLowerCase();
+    if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
+  };
+}
+
+tests {
+  globalThis.evidenceChecks = {
+    response(status, { strongVersion, allow, empty, cache, location, singleton, required = [], forbidden = [], curieHref } = {}) {
+      if (strongVersion) test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
+      if (allow) test("Allow lists available methods", function () {
+        const methods = (res.getHeader("allow") || "").split(",").map(method => method.trim());
+        expect(methods).to.include.members(allow.expected);
+        expect(methods).not.to.include(allow.method);
+      });
+      if (empty) test("304 has no representation", function () { expect([undefined, null, ""]).to.include(res.body); });
+      if (status >= 400 || [200, 201, 202].includes(status)) test("Response media type", function () {
+        expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal(status >= 400 ? "application/problem+json" : "application/hal+json");
+      });
+      if (cache) test("GET cache contract", function () {
+        const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+        expect(tokens("cache-control").filter(Boolean)).to.have.members(cache.control);
+        expect(tokens("vary")).to.include.members(cache.vary);
+        if (cache.etag) expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+      });
+      if (status === 202 || location) test(status + " requires a non-empty Location header", function () {
+        expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+      });
+      if (singleton !== undefined) test("Generated ID matches Location and self", function () {
+        const id = res.body?.id;
+        expect(id).to.be.a("string").and.not.empty;
+        if (singleton) {
+          const path = href => href.replace(/^https?:[/][/][^/]+/i, "").split(/[?#]/)[0];
+          expect(path(res.getHeader("location"))).to.equal(path(req.getUrl()));
+          expect(path(res.body._links.self.href)).to.equal(path(req.getUrl()));
+        } else {
+          const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+          expect(resourceId(res.getHeader("location"))).to.equal(id);
+          expect(resourceId(res.body._links.self.href)).to.equal(id);
+        }
+      });
+      for (const rel of required) {
+        test("HAL link " + rel, function () {
+          const value = res.body?._links?.[rel];
+          expect(rel === "curies"
+            ? Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === curieHref && link.templated === true)
+            : (Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+        });
+      }
+      for (const rel of forbidden) {
+        test("HAL link " + rel + " is absent", function () {
+          expect(res.body?._links?.[rel]).to.equal(undefined);
+        });
+      }
+    },
+    value(name, actual, expected, deep) {
+      test(name, function () {
+        const assertion = expect(actual()).to;
+        if (deep) assertion.deep.equal(expected());
+        else assertion.equal(expected());
+      });
+    },
+    summary(rel, encoded) {
+      test("HAL collection summaries match the published schema", function () {
+        const items = res.body?._embedded?.[rel];
+        expect(items).to.be.an("array").and.not.empty;
+        const schema = JSON.parse(encoded);
+        for (const item of items) expect(item).to.have.jsonSchema(schema, { strict: false });
+      });
+    }
+  };
+}
+
 docs {
   Generated from domain stories. Do not edit. Test environment only.
 }

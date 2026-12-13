@@ -11,7 +11,6 @@ get {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
   x-evidence-actor: primary
@@ -29,19 +28,8 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("GET cache contract", function () {
-    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
-    const cacheControl = tokens("cache-control");
-    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
-    expect(tokens("vary")).to.include.members(["accept"]);
-    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
-  });
-  test("$[\"name\"]", function () {
-    expect(res.body?.name).to.equal("绿茶");
-  });
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+  evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "绿茶", false);
 }
 
 settings {
