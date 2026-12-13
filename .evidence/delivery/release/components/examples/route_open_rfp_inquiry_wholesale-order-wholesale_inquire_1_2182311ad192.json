@@ -1,8 +1,1 @@
-{
-  "summary": "wholesale-order-wholesale#inquire",
-  "value": {
-    "quantity": 50,
-    "sku": "tea",
-    "sku_id": "tea"
-  }
-}
+{"summary":"wholesale-order-wholesale#inquire","value":{"quantity":50,"sku":"tea","sku_id":"tea"}}
