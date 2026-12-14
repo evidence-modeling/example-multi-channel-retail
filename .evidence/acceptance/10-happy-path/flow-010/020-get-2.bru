@@ -1,0 +1,31 @@
+meta {
+  name: read.context-online-e021cafa7277#get-2
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{host}}/carts/{{capture_12_3_1}}/purchase-orders
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 2d4845b0-fda5-59af-8691-7f710791e112
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

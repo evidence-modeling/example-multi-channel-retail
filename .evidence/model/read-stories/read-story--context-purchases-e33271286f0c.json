@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-purchases-e33271286f0c",
+  "title": "查阅发货逾期后退回货款 · 采购订单",
+  "origin": "ai_derived",
+  "primaryContextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "prerequisites": [
+    {
+      "storyId": "overdue-refund"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "overdue-refund#refunded"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "overdue-refund#refunded"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "overdue-refund#refund"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "overdue-refund#refund"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "overdue-refund#refunded"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "overdue-refund#refunded"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "overdue-refund#refund"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "9842b2e5-eaba-5f34-b864-95d82149f293",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "overdue-refund#refund"
+    }
+  ]
+}

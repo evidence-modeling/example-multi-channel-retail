@@ -1,0 +1,124 @@
+{
+  "activatedByStories": [
+    "read.context-wholesale-699913e541b4"
+  ],
+  "sliceKey": "readProposalFinalQuotation",
+  "tier": "happy",
+  "dependsOn": [
+    "proposeProposalFinalQuotation"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "wholesale-order",
+    "flowFolder": "10-happy-path/flow-008",
+    "stepSeq": 9,
+    "stepRef": "wholesale-order#sign#discover",
+    "bruFile": "10-happy-path/flow-008/009-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.caed3679-0cee-53a5-a97b-08410f5abe32",
+      "operation": ".evidence/delivery/release/paths/final-quotations--finalQuotationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/proposal_final-quotation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.final-quotation-deadline",
+        "file": ".evidence/model/rules/rule--proposal-final-quotation-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+    "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+    "purpose": "read",
+    "allowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:rfp",
+      "ev:sign-purchase-order",
+      "ev:contracts"
+    ],
+    "targetSlices": [
+      "read-from-proposal.final-quotationContractPurchaseOrder",
+      "readRfpCounterInquiry",
+      "sign-from-proposal.final-quotationContractPurchaseOrder"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-008",
+    "prefixFiles": [
+      "10-happy-path/flow-008/001-tea.bru",
+      "10-happy-path/flow-008/002-inquire.bru",
+      "10-happy-path/flow-008/003-discover.bru",
+      "10-happy-path/flow-008/004-initial.bru",
+      "10-happy-path/flow-008/005-discover.bru",
+      "10-happy-path/flow-008/006-counter.bru",
+      "10-happy-path/flow-008/007-discover.bru",
+      "10-happy-path/flow-008/008-final.bru",
+      "10-happy-path/flow-008/009-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-008/001-tea.bru 10-happy-path/flow-008/002-inquire.bru 10-happy-path/flow-008/003-discover.bru 10-happy-path/flow-008/004-initial.bru 10-happy-path/flow-008/005-discover.bru 10-happy-path/flow-008/006-counter.bru 10-happy-path/flow-008/007-discover.bru 10-happy-path/flow-008/008-final.bru 10-happy-path/flow-008/009-discover.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": [
+      {
+        "id": "wholesale-order-wholesale__http__final__route.read.caed3679-0cee-53a5-a97b-08410f5abe32__auth-unauthenticated",
+        "folder": "30-derived-neg/wholesale-order-wholesale__http__final__route.read.caed3679-0cee-53a5-a97b-08410f5abe32__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.caed3679-0cee-53a5-a97b-08410f5abe32",
+        "sourceFlowId": "wholesale-order-wholesale",
+        "sourceStepRef": "wholesale-order-wholesale#final",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__http__final__route.read.caed3679-0cee-53a5-a97b-08410f5abe32__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

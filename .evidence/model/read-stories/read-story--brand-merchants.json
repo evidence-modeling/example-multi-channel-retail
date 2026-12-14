@@ -1,0 +1,23 @@
+{
+  "type": "read_story",
+  "id": "read.brand-merchants",
+  "title": "查阅品牌商家名录",
+  "origin": "authored",
+  "primaryContextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

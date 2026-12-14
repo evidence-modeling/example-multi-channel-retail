@@ -1,0 +1,113 @@
+{
+  "activatedByStories": [
+    "read.context-wholesale-699913e541b4"
+  ],
+  "sliceKey": "listRfpInquiry",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpInquiry"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-wholesale-699913e541b4",
+    "flowFolder": "10-happy-path/flow-009",
+    "stepSeq": 15,
+    "stepRef": "read.context-wholesale-699913e541b4#get-7",
+    "bruFile": "10-happy-path/flow-009/015-get-7.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.list.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "operation": ".evidence/delivery/release/paths/inquiries.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/rfp_inquiryCollection.json",
+        ".evidence/delivery/release/components/schemas/rfp_inquirySummary.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.inquiry-deadline",
+        "file": ".evidence/model/rules/rule--rfp-inquiry-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.129be43c-84c6-58d5-8472-bec9a0383c60"
+      ],
+      "variationPointIds": [
+        "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+    "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+    "purpose": "read",
+    "allowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self"
+    ],
+    "targetSlices": []
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-009",
+    "prefixFiles": [
+      "10-happy-path/flow-009/001-tea.bru",
+      "10-happy-path/flow-009/002-inquire.bru",
+      "10-happy-path/flow-009/003-discover.bru",
+      "10-happy-path/flow-009/004-initial.bru",
+      "10-happy-path/flow-009/005-discover.bru",
+      "10-happy-path/flow-009/006-counter.bru",
+      "10-happy-path/flow-009/007-discover.bru",
+      "10-happy-path/flow-009/008-final.bru",
+      "10-happy-path/flow-009/009-get-1.bru",
+      "10-happy-path/flow-009/010-get-2.bru",
+      "10-happy-path/flow-009/011-get-3.bru",
+      "10-happy-path/flow-009/012-get-4.bru",
+      "10-happy-path/flow-009/013-get-5.bru",
+      "10-happy-path/flow-009/014-get-6.bru",
+      "10-happy-path/flow-009/015-get-7.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-009/001-tea.bru 10-happy-path/flow-009/002-inquire.bru 10-happy-path/flow-009/003-discover.bru 10-happy-path/flow-009/004-initial.bru 10-happy-path/flow-009/005-discover.bru 10-happy-path/flow-009/006-counter.bru 10-happy-path/flow-009/007-discover.bru 10-happy-path/flow-009/008-final.bru 10-happy-path/flow-009/009-get-1.bru 10-happy-path/flow-009/010-get-2.bru 10-happy-path/flow-009/011-get-3.bru 10-happy-path/flow-009/012-get-4.bru 10-happy-path/flow-009/013-get-5.bru 10-happy-path/flow-009/014-get-6.bru 10-happy-path/flow-009/015-get-7.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

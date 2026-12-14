@@ -1,0 +1,38 @@
+meta {
+  name: cart-checkout-online#tea
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/skus/tea
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: c7ba9636-e235-5ef9-b04e-7f0214558855
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  capture_7_1_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "tea"
+  res.body?.price_minor: eq 1200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+  evidenceChecks.value("$[\"name\"]", () => res.body?.name, () => "绿茶", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

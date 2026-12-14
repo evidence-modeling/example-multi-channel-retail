@@ -1,16 +1,20 @@
 {
+  "activatedByStories": [
+    "cart-checkout"
+  ],
   "sliceKey": "sign-from-proposal.cartContractPurchaseOrder",
   "tier": "happy",
   "dependsOn": [
-    "proposeProposalCart"
+    "proposeProposalCart",
+    "readProposalCart"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "cart-checkout",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-007",
     "stepSeq": 5,
     "stepRef": "cart-checkout#sign",
-    "bruFile": "10-happy-path/flow-001/005-sign.bru",
+    "bruFile": "10-happy-path/flow-007/005-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -103,6 +107,13 @@
       "ev:request-shipment"
     ],
     "targetSlices": [
+      "read-from-contract.purchase-orderRequestPayment",
+      "read-from-contract.purchase-orderRequestReceipt",
+      "read-from-contract.purchase-orderRequestShipment",
+      "readContractPurchaseOrder",
+      "readProposalCart",
+      "readProposalFinalQuotation",
+      "readThingSku",
       "requestRequestPayment",
       "requestRequestReceipt",
       "requestRequestShipment"
@@ -110,15 +121,15 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-007",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-tea.bru",
-      "10-happy-path/flow-001/002-cup.bru",
-      "10-happy-path/flow-001/003-cart.bru",
-      "10-happy-path/flow-001/004-discover.bru",
-      "10-happy-path/flow-001/005-sign.bru"
+      "10-happy-path/flow-007/001-tea.bru",
+      "10-happy-path/flow-007/002-cup.bru",
+      "10-happy-path/flow-007/003-cart.bru",
+      "10-happy-path/flow-007/004-discover.bru",
+      "10-happy-path/flow-007/005-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru 10-happy-path/flow-001/002-cup.bru 10-happy-path/flow-001/003-cart.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-tea.bru 10-happy-path/flow-007/002-cup.bru 10-happy-path/flow-007/003-cart.bru 10-happy-path/flow-007/004-discover.bru 10-happy-path/flow-007/005-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cart-checkout__neg__sign__auth-forbidden-role",

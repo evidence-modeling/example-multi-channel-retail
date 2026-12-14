@@ -1,0 +1,52 @@
+meta {
+  name: wholesale-order-wholesale#final
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "unit_price_minor": 950
+  }
+}
+
+vars:post-response {
+  capture_15_8_1: res.body?.id
+  address_15_8: req.getUrl()
+  address_15_8_1: res.headers.location
+  identity_15_8: res.body?.id
+  collection_15_8: req.getUrl()
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-04-04T09:00:00Z"
+  res.body?.started_at: eq "2026-04-03T09:00:00Z"
+  res.body?.unit_price_minor: eq 950
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_15_7", "address_15_7_1", "ev:propose-final-quotation", null, {"inquiryId":"capture_15_6_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:rfp"],"forbidden":["ev:sign-purchase-order"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

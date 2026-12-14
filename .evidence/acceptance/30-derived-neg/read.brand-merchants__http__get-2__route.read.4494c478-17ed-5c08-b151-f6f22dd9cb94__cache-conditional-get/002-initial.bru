@@ -1,0 +1,35 @@
+meta {
+  name: read.brand-merchants__http__get-2__route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get#check#initial
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/brands/{{capture_26_1_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 59a508ab-7eb2-532e-996f-6de929a06d52
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

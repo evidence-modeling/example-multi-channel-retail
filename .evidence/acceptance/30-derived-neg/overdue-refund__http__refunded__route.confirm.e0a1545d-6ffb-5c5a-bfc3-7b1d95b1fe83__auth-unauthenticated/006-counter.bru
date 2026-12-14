@@ -24,10 +24,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_80_6_1: res.body?.id
-  address_80_6: req.getUrl()
-  address_80_6_1: res.headers.location
-  identity_80_6: res.body?.id
+  capture_99_6_1: res.body?.id
+  address_99_6: req.getUrl()
+  address_99_6_1: res.headers.location
+  identity_99_6: res.body?.id
 }
 
 assert {
@@ -38,7 +38,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_80_5", "address_80_5_1", "ev:open-counter-inquiry", null, {"initialQuotationId":"capture_80_4_1"});
+  globalThis.followEvidenceLink("address_99_5", "address_99_5_1", "ev:open-counter-inquiry", null, {"initialQuotationId":"capture_99_4_1"});
 }
 
 tests {

@@ -12,7 +12,7 @@ get {
 
 headers {
   Content-Type: application/json
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-asof: {{asOf_3}}
 }
 
 assert {
@@ -22,7 +22,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_77_18", "address_77_18_1", null);
+  globalThis.followEvidenceLink("address_96_18", "address_96_18_1", null);
 }
 
 tests {

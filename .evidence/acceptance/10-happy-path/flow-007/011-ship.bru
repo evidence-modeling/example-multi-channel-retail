@@ -1,0 +1,48 @@
+meta {
+  name: cart-checkout#ship
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_9_11_1: res.body?.id
+  address_9_11: req.getUrl()
+  address_9_11_1: res.headers.location
+  identity_9_11: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-04-04T09:00:00Z"
+  res.body?.started_at: eq "2026-04-03T09:00:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_9_9", "address_9_9_1", "ev:request-shipment", null, {"contractId":"capture_9_5_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:compensate-refund","ev:confirm-shipment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

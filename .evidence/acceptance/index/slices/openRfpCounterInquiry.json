@@ -1,8 +1,12 @@
 {
+  "activatedByStories": [
+    "wholesale-order-wholesale"
+  ],
   "sliceKey": "openRfpCounterInquiry",
   "tier": "smoke",
   "dependsOn": [
-    "proposeProposalInitialQuotation"
+    "proposeProposalInitialQuotation",
+    "readProposalInitialQuotation"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
@@ -99,7 +103,10 @@
       "ev:propose-final-quotation"
     ],
     "targetSlices": [
-      "proposeProposalFinalQuotation"
+      "listProposalFinalQuotation",
+      "proposeProposalFinalQuotation",
+      "readProposalInitialQuotation",
+      "readRfpCounterInquiry"
     ]
   },
   "bruno": {

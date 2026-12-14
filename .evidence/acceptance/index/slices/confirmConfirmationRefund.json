@@ -1,16 +1,20 @@
 {
+  "activatedByStories": [
+    "overdue-refund"
+  ],
   "sliceKey": "confirmConfirmationRefund",
   "tier": "happy",
   "dependsOn": [
-    "branch-relation.request.refund-request.shipmentRequestRefund"
+    "branch-relation.request.refund-request.shipmentRequestRefund",
+    "readRequestRefund"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "overdue-refund",
-    "flowFolder": "10-happy-path/flow-003",
+    "flowFolder": "10-happy-path/flow-011",
     "stepSeq": 21,
     "stepRef": "overdue-refund#refunded",
-    "bruFile": "10-happy-path/flow-003/021-refunded.bru",
+    "bruFile": "10-happy-path/flow-011/021-refunded.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -99,35 +103,39 @@
       "ev:contract",
       "ev:request"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "readConfirmationRefund",
+      "readContractPurchaseOrder",
+      "readRequestRefund"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-003",
+    "flowFolder": "10-happy-path/flow-011",
     "prefixFiles": [
-      "10-happy-path/flow-003/001-tea.bru",
-      "10-happy-path/flow-003/002-inquire.bru",
-      "10-happy-path/flow-003/003-discover.bru",
-      "10-happy-path/flow-003/004-initial.bru",
-      "10-happy-path/flow-003/005-discover.bru",
-      "10-happy-path/flow-003/006-counter.bru",
-      "10-happy-path/flow-003/007-discover.bru",
-      "10-happy-path/flow-003/008-final.bru",
-      "10-happy-path/flow-003/009-discover.bru",
-      "10-happy-path/flow-003/010-sign.bru",
-      "10-happy-path/flow-003/011-discover.bru",
-      "10-happy-path/flow-003/012-pay.bru",
-      "10-happy-path/flow-003/013-discover.bru",
-      "10-happy-path/flow-003/014-paid.bru",
-      "10-happy-path/flow-003/015-pay.bru",
-      "10-happy-path/flow-003/016-ship.bru",
-      "10-happy-path/flow-003/017-discover.bru",
-      "10-happy-path/flow-003/018-refund.bru",
-      "10-happy-path/flow-003/019-remedies.bru",
-      "10-happy-path/flow-003/020-discover.bru",
-      "10-happy-path/flow-003/021-refunded.bru"
+      "10-happy-path/flow-011/001-tea.bru",
+      "10-happy-path/flow-011/002-inquire.bru",
+      "10-happy-path/flow-011/003-discover.bru",
+      "10-happy-path/flow-011/004-initial.bru",
+      "10-happy-path/flow-011/005-discover.bru",
+      "10-happy-path/flow-011/006-counter.bru",
+      "10-happy-path/flow-011/007-discover.bru",
+      "10-happy-path/flow-011/008-final.bru",
+      "10-happy-path/flow-011/009-discover.bru",
+      "10-happy-path/flow-011/010-sign.bru",
+      "10-happy-path/flow-011/011-discover.bru",
+      "10-happy-path/flow-011/012-pay.bru",
+      "10-happy-path/flow-011/013-discover.bru",
+      "10-happy-path/flow-011/014-paid.bru",
+      "10-happy-path/flow-011/015-pay.bru",
+      "10-happy-path/flow-011/016-ship.bru",
+      "10-happy-path/flow-011/017-discover.bru",
+      "10-happy-path/flow-011/018-refund.bru",
+      "10-happy-path/flow-011/019-remedies.bru",
+      "10-happy-path/flow-011/020-discover.bru",
+      "10-happy-path/flow-011/021-refunded.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-tea.bru 10-happy-path/flow-003/002-inquire.bru 10-happy-path/flow-003/003-discover.bru 10-happy-path/flow-003/004-initial.bru 10-happy-path/flow-003/005-discover.bru 10-happy-path/flow-003/006-counter.bru 10-happy-path/flow-003/007-discover.bru 10-happy-path/flow-003/008-final.bru 10-happy-path/flow-003/009-discover.bru 10-happy-path/flow-003/010-sign.bru 10-happy-path/flow-003/011-discover.bru 10-happy-path/flow-003/012-pay.bru 10-happy-path/flow-003/013-discover.bru 10-happy-path/flow-003/014-paid.bru 10-happy-path/flow-003/015-pay.bru 10-happy-path/flow-003/016-ship.bru 10-happy-path/flow-003/017-discover.bru 10-happy-path/flow-003/018-refund.bru 10-happy-path/flow-003/019-remedies.bru 10-happy-path/flow-003/020-discover.bru 10-happy-path/flow-003/021-refunded.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-011/001-tea.bru 10-happy-path/flow-011/002-inquire.bru 10-happy-path/flow-011/003-discover.bru 10-happy-path/flow-011/004-initial.bru 10-happy-path/flow-011/005-discover.bru 10-happy-path/flow-011/006-counter.bru 10-happy-path/flow-011/007-discover.bru 10-happy-path/flow-011/008-final.bru 10-happy-path/flow-011/009-discover.bru 10-happy-path/flow-011/010-sign.bru 10-happy-path/flow-011/011-discover.bru 10-happy-path/flow-011/012-pay.bru 10-happy-path/flow-011/013-discover.bru 10-happy-path/flow-011/014-paid.bru 10-happy-path/flow-011/015-pay.bru 10-happy-path/flow-011/016-ship.bru 10-happy-path/flow-011/017-discover.bru 10-happy-path/flow-011/018-refund.bru 10-happy-path/flow-011/019-remedies.bru 10-happy-path/flow-011/020-discover.bru 10-happy-path/flow-011/021-refunded.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "overdue-refund__neg__refunded__auth-forbidden-role",

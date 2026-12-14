@@ -1,0 +1,21 @@
+{
+  "type": "read_story",
+  "id": "read.context-catalog-6bcd83a298c8",
+  "title": "查阅消费者选购两件商品并签约：线上组合下单 · 商品目录",
+  "origin": "ai_derived",
+  "primaryContextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "prerequisites": [
+    {
+      "storyId": "cart-checkout-online"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
+      "targetEntityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

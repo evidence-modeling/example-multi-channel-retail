@@ -14,12 +14,12 @@ headers {
   Content-Type: application/json
   x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-asof: {{asOf_3}}
 }
 
 vars:post-response {
-  address_75_17: req.getUrl()
-  address_75_17_1: res.body?._links?.["ev:compensate-refund"]
+  address_94_17: req.getUrl()
+  address_94_17_1: res.body?._links?.["ev:compensate-refund"]
 }
 
 assert {
@@ -28,7 +28,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_75_16", "address_75_16_1", null);
+  globalThis.followEvidenceLink("address_94_16", "address_94_16_1", null);
 }
 
 tests {

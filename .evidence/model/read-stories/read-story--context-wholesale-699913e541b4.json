@@ -1,0 +1,142 @@
+{
+  "type": "read_story",
+  "id": "read.context-wholesale-699913e541b4",
+  "title": "查阅企业买家经过两轮还价后签约：企业采购协商 · 企业采购协商",
+  "origin": "ai_derived",
+  "primaryContextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "prerequisites": [
+    {
+      "storyId": "wholesale-order-wholesale"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "wholesale-order-wholesale#final"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "wholesale-order-wholesale#final"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "wholesale-order-wholesale#initial"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "wholesale-order-wholesale#initial"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "wholesale-order-wholesale#counter"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "wholesale-order-wholesale#counter"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "wholesale-order-wholesale#inquire"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "wholesale-order-wholesale#inquire"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#final"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#final"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#initial"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#initial"
+    },
+    {
+      "id": "get-13",
+      "sequence": 13,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#counter"
+    },
+    {
+      "id": "get-14",
+      "sequence": 14,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#counter"
+    },
+    {
+      "id": "get-15",
+      "sequence": 15,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#inquire"
+    },
+    {
+      "id": "get-16",
+      "sequence": 16,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "wholesale-order-wholesale#inquire"
+    }
+  ]
+}

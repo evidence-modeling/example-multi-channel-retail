@@ -1,8 +1,12 @@
 {
+  "activatedByStories": [
+    "wholesale-order-wholesale"
+  ],
   "sliceKey": "proposeProposalFinalQuotation",
   "tier": "smoke",
   "dependsOn": [
-    "openRfpCounterInquiry"
+    "openRfpCounterInquiry",
+    "readRfpCounterInquiry"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
@@ -98,6 +102,9 @@
       "ev:contracts"
     ],
     "targetSlices": [
+      "read-from-proposal.final-quotationContractPurchaseOrder",
+      "readProposalFinalQuotation",
+      "readRfpCounterInquiry",
       "sign-from-proposal.final-quotationContractPurchaseOrder"
     ]
   },

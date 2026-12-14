@@ -1,0 +1,40 @@
+meta {
+  name: wholesale-order-wholesale#counter#discover
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  address_13_5: req.getUrl()
+  address_13_5_1: res.body?._links?.["ev:open-counter-inquiry"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_13_4", "address_13_4_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self","curies","ev:rfp","ev:rfps","ev:open-counter-inquiry"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -11,10 +11,28 @@
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
   },
+  "activatedByStories": [
+    "cart-checkout",
+    "cart-checkout-online",
+    "overdue-refund",
+    "read.brand-merchants",
+    "read.business-buyers",
+    "read.catalog-products",
+    "read.consumers",
+    "read.context-catalog-6bcd83a298c8",
+    "read.context-online-6bcd83a298c8",
+    "read.context-online-e021cafa7277",
+    "read.context-purchases-e021cafa7277",
+    "read.context-purchases-e33271286f0c",
+    "read.context-wholesale-699913e541b4",
+    "read.context-wholesale-e33271286f0c",
+    "wholesale-order",
+    "wholesale-order-wholesale"
+  ],
   "model": {
     "id": "multi-channel-retail",
     "name": "多渠道零售",
-    "digest": "sha256:8cebfad43e7305c843be033f80f0074bf041ebd3acf6cf4ce6561f0ee7f50c15",
+    "digest": "sha256:17ede31f8fd4eb5898348ebbcb62799e817f64f44b6a0517d4af8f01e4748ab5",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -49,9 +67,9 @@
   ],
   "tierCounts": {
     "smoke": 2,
-    "happy": 3,
+    "happy": 14,
     "rule_counterexample": 0,
-    "derived_negative": 78
+    "derived_negative": 94
   },
   "contract": {
     "readOnlyPaths": [
@@ -188,107 +206,187 @@
     "routes": [
       {
         "routeId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "activatedByStories": [
+          "read.brand-merchants"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/brands.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.brand-merchants",
+              "file": "10-happy-path/flow-001/001-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "activatedByStories": [
+          "read.business-buyers"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/business-buyers.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.business-buyers",
+              "file": "10-happy-path/flow-002/001-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "activatedByStories": [
+          "read.consumers"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/consumers.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.consumers",
+              "file": "10-happy-path/flow-003/001-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "activatedByStories": [
+          "read.catalog-products"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/skus.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.catalog-products",
+              "file": "10-happy-path/flow-004/004-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-tea.bru 10-happy-path/flow-004/002-cup.bru 10-happy-path/flow-004/003-cart.bru 10-happy-path/flow-004/004-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "c7ba9636-e235-5ef9-b04e-7f0214558855"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "activatedByStories": [
+          "read.brand-merchants"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/brands--brandId.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.brand-merchants",
+              "file": "10-happy-path/flow-001/002-get-2.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-get-1.bru 10-happy-path/flow-001/002-get-2.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
         "outgoingLinks": [
-          "collection",
-          "self"
+          "self",
+          "collection"
         ]
       },
       {
         "routeId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "activatedByStories": [
+          "read.business-buyers"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/business-buyers--buyerId.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.business-buyers",
+              "file": "10-happy-path/flow-002/002-get-2.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-get-1.bru 10-happy-path/flow-002/002-get-2.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
         "outgoingLinks": [
-          "collection",
-          "self"
+          "self",
+          "collection"
         ]
       },
       {
         "routeId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "activatedByStories": [
+          "read.consumers"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/consumers--consumerId.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.consumers",
+              "file": "10-happy-path/flow-003/002-get-2.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-get-1.bru 10-happy-path/flow-003/002-get-2.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
         "outgoingLinks": [
-          "collection",
-          "self"
+          "self",
+          "collection"
         ]
       },
       {
         "routeId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "activatedByStories": [
+          "read.context-catalog-6bcd83a298c8"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/skus--skuId.json#/get"
         },
@@ -310,24 +408,94 @@
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-tea.bru --env test --bail)"
             },
             {
-              "flowId": "cart-checkout",
-              "file": "10-happy-path/flow-001/001-tea.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru --env test --bail)"
+              "flowId": "read.catalog-products",
+              "file": "10-happy-path/flow-004/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.catalog-products",
+              "file": "10-happy-path/flow-004/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-tea.bru 10-happy-path/flow-004/002-cup.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-catalog-6bcd83a298c8",
+              "file": "10-happy-path/flow-005/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-catalog-6bcd83a298c8",
+              "file": "10-happy-path/flow-005/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-tea.bru 10-happy-path/flow-005/002-cup.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-catalog-6bcd83a298c8",
+              "file": "10-happy-path/flow-005/004-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-tea.bru 10-happy-path/flow-005/002-cup.bru 10-happy-path/flow-005/003-cart.bru 10-happy-path/flow-005/004-get-1.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-online-6bcd83a298c8",
+              "file": "10-happy-path/flow-006/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-online-6bcd83a298c8",
+              "file": "10-happy-path/flow-006/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-tea.bru 10-happy-path/flow-006/002-cup.bru --env test --bail)"
             },
             {
               "flowId": "cart-checkout",
-              "file": "10-happy-path/flow-001/002-cup.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru 10-happy-path/flow-001/002-cup.bru --env test --bail)"
+              "file": "10-happy-path/flow-007/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "cart-checkout",
+              "file": "10-happy-path/flow-007/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-tea.bru 10-happy-path/flow-007/002-cup.bru --env test --bail)"
             },
             {
               "flowId": "wholesale-order",
-              "file": "10-happy-path/flow-002/001-tea.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-tea.bru --env test --bail)"
+              "file": "10-happy-path/flow-008/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-008/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-wholesale-699913e541b4",
+              "file": "10-happy-path/flow-009/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-009/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-online-e021cafa7277",
+              "file": "10-happy-path/flow-010/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-online-e021cafa7277",
+              "file": "10-happy-path/flow-010/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-tea.bru 10-happy-path/flow-010/002-cup.bru --env test --bail)"
             },
             {
               "flowId": "overdue-refund",
-              "file": "10-happy-path/flow-003/001-tea.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-tea.bru --env test --bail)"
+              "file": "10-happy-path/flow-011/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-011/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-purchases-e021cafa7277",
+              "file": "10-happy-path/flow-012/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-purchases-e021cafa7277",
+              "file": "10-happy-path/flow-012/002-cup.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-tea.bru 10-happy-path/flow-012/002-cup.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-wholesale-e33271286f0c",
+              "file": "10-happy-path/flow-013/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-013/001-tea.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-purchases-e33271286f0c",
+              "file": "10-happy-path/flow-014/001-tea.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-014/001-tea.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -377,10 +545,12 @@
             }
           ]
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "c7ba9636-e235-5ef9-b04e-7f0214558855"
+        ],
         "outgoingLinks": [
-          "collection",
-          "self"
+          "self",
+          "collection"
         ]
       }
     ],
@@ -398,7 +568,12 @@
         "instanceId": "tea",
         "flowIds": [
           "cart-checkout-online",
-          "cart-checkout"
+          "read.catalog-products",
+          "read.context-catalog-6bcd83a298c8",
+          "read.context-online-6bcd83a298c8",
+          "cart-checkout",
+          "read.context-online-e021cafa7277",
+          "read.context-purchases-e021cafa7277"
         ]
       },
       {
@@ -414,7 +589,12 @@
         "instanceId": "cup",
         "flowIds": [
           "cart-checkout-online",
-          "cart-checkout"
+          "read.catalog-products",
+          "read.context-catalog-6bcd83a298c8",
+          "read.context-online-6bcd83a298c8",
+          "cart-checkout",
+          "read.context-online-e021cafa7277",
+          "read.context-purchases-e021cafa7277"
         ]
       },
       {
@@ -431,13 +611,19 @@
         "flowIds": [
           "wholesale-order-wholesale",
           "wholesale-order",
-          "overdue-refund"
+          "read.context-wholesale-699913e541b4",
+          "overdue-refund",
+          "read.context-wholesale-e33271286f0c",
+          "read.context-purchases-e33271286f0c"
         ]
       }
     ]
   },
   "slices": [
     {
+      "activatedByStories": [
+        "overdue-refund"
+      ],
       "sliceKey": "branch-relation.request.refund-request.shipmentRequestRefund",
       "routeId": "route.branch-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
       "method": "POST",
@@ -445,13 +631,18 @@
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
       "tier": "happy",
       "dependsOn": [
+        "readRequestShipment",
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4df89aee077bee7374692e7bf30e3542b818b6b33d5c32079618da052b5f7d0c",
+      "digest": "sha256:f8ba3e20178a9b3afec9f7e597769c92032642ec2633679d55d6c6d168b1c846",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.refund-request.shipmentRequestRefund.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout",
+        "wholesale-order"
+      ],
       "sliceKey": "confirmConfirmationPayment",
       "routeId": "route.confirm.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
       "method": "POST",
@@ -459,13 +650,18 @@
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
       "tier": "happy",
       "dependsOn": [
+        "readRequestPayment",
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cd442798363dd66406c903301319411a4fea4a2a7c48a7b6e77cbea9411e6763",
+      "digest": "sha256:e7922ecdbd8a12a1dc5951e643aabef7d2971efb49ab55c8915ad87764b088a7",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout",
+        "wholesale-order"
+      ],
       "sliceKey": "confirmConfirmationReceipt",
       "routeId": "route.confirm.3768b04f-29a2-5e02-bd05-c8297ccec28b",
       "method": "POST",
@@ -473,13 +669,17 @@
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
       "tier": "happy",
       "dependsOn": [
+        "readRequestReceipt",
         "requestRequestReceipt"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cf35dee565cf4692ae3cd71dbdd1a64f42c0e2944d495c3f1a3cf235af79dc24",
+      "digest": "sha256:487f2a47d6718d2f36764a0d9094b7a6703e2aa6ab5134673ab9d83eb091c5e2",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationReceipt.json"
     },
     {
+      "activatedByStories": [
+        "overdue-refund"
+      ],
       "sliceKey": "confirmConfirmationRefund",
       "routeId": "route.confirm.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
       "method": "POST",
@@ -487,13 +687,18 @@
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
       "tier": "happy",
       "dependsOn": [
-        "branch-relation.request.refund-request.shipmentRequestRefund"
+        "branch-relation.request.refund-request.shipmentRequestRefund",
+        "readRequestRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6c3d613988aae87a8b5f31a557bcca0360f40b175246bacfde1608806ed6eec0",
+      "digest": "sha256:d0a3d4dcb85f1fe84b3082db3269f2ef04d50cea3c6b8b9f3ad946cb8c19e5e9",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRefund.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout",
+        "wholesale-order"
+      ],
       "sliceKey": "confirmConfirmationShipment",
       "routeId": "route.confirm.d39986b0-95c6-5834-807c-54ec6ef60ffd",
       "method": "POST",
@@ -501,13 +706,165 @@
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
       "tier": "happy",
       "dependsOn": [
+        "readRequestShipment",
         "requestRequestShipment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bb49ed910559becf7d084ebd3c6693d97d4173d3a900aadf6f9c4c4c7889947f",
+      "digest": "sha256:850c95e81e4a71128a0b242faf8346fcbcf9d558a7fa24212840dfefd1017ee0",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationShipment.json"
     },
     {
+      "activatedByStories": [
+        "read.brand-merchants"
+      ],
+      "sliceKey": "listPartyBrand",
+      "routeId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+      "method": "GET",
+      "path": "/brands",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:2a4bf1a7fb5a127ae60070fac84f4aba1c7ead7723d1162e8fcec17cd64ae6d6",
+      "file": ".evidence/acceptance/index/slices/listPartyBrand.json"
+    },
+    {
+      "activatedByStories": [
+        "read.business-buyers"
+      ],
+      "sliceKey": "listPartyBusinessBuyer",
+      "routeId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+      "method": "GET",
+      "path": "/business-buyers",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d2155871d12081e240311b62f7b29d628ed9f646a0b3ecbb1c32e1ef3f95889f",
+      "file": ".evidence/acceptance/index/slices/listPartyBusinessBuyer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.consumers"
+      ],
+      "sliceKey": "listPartyConsumer",
+      "routeId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+      "method": "GET",
+      "path": "/consumers",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e139f3b0b1f4a3776473cae95629942c0e6ffd36ad2f90c2c8bf1adf9f6195ac",
+      "file": ".evidence/acceptance/index/slices/listPartyConsumer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-online-6bcd83a298c8"
+      ],
+      "sliceKey": "listProposalCart",
+      "routeId": "route.list.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "method": "GET",
+      "path": "/carts",
+      "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalCart"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0233c0628b664b139ece81d20dcdec95836d584c29ee452e73852f9cddac1ddf",
+      "file": ".evidence/acceptance/index/slices/listProposalCart.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "listProposalFinalQuotation",
+      "routeId": "route.list.caed3679-0cee-53a5-a97b-08410f5abe32",
+      "method": "GET",
+      "path": "/counter-inquiries/{inquiryId}/final-quotations",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpCounterInquiry",
+        "proposeProposalFinalQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a4c49682aada7c3198681c912e006f8488653d9b63dbbb4d825a44d7545aa9d6",
+      "file": ".evidence/acceptance/index/slices/listProposalFinalQuotation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "listProposalInitialQuotation",
+      "routeId": "route.list.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "method": "GET",
+      "path": "/inquiries/{inquiryId}/initial-quotations",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpInquiry",
+        "proposeProposalInitialQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:558dd878b955d3dcabad1518377dfc087a94248cdf9c969e31883ed26b5c1ba9",
+      "file": ".evidence/acceptance/index/slices/listProposalInitialQuotation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "listRfpCounterInquiry",
+      "routeId": "route.list.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "method": "GET",
+      "path": "/initial-quotations/{initialQuotationId}/counter-inquiries",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpCounterInquiry",
+        "proposeProposalInitialQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a22c08e125095ff1cefc0112dd656302b8cc5f407b7b565ae7ef54465ace592a",
+      "file": ".evidence/acceptance/index/slices/listRfpCounterInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "listRfpInquiry",
+      "routeId": "route.list.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "method": "GET",
+      "path": "/inquiries",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:886c636c9dc080fb0b697432eaf3c690b29eae457b2872f9a45b2db0d36c6ab5",
+      "file": ".evidence/acceptance/index/slices/listRfpInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "read.catalog-products"
+      ],
+      "sliceKey": "listThingSku",
+      "routeId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "method": "GET",
+      "path": "/skus",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ee73d16c7d5eba7013d08590f52cf1deea0f5c1ae1d79c8b8864f551a71a391a",
+      "file": ".evidence/acceptance/index/slices/listThingSku.json"
+    },
+    {
+      "activatedByStories": [
+        "wholesale-order-wholesale"
+      ],
       "sliceKey": "openRfpCounterInquiry",
       "routeId": "route.open.3b63de4b-407e-58f0-9fa3-2e898837437c",
       "method": "POST",
@@ -515,13 +872,17 @@
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
       "tier": "smoke",
       "dependsOn": [
-        "proposeProposalInitialQuotation"
+        "proposeProposalInitialQuotation",
+        "readProposalInitialQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9e99064db55e868514d1b0730b16919d220be7e4698332ecdb56ad3c1da2fb26",
+      "digest": "sha256:46690a2ddb54be5d4ab94f58fbb09a00c3c6acb7c4920b1d99cd8f2a638f1b95",
       "file": ".evidence/acceptance/index/slices/openRfpCounterInquiry.json"
     },
     {
+      "activatedByStories": [
+        "wholesale-order-wholesale"
+      ],
       "sliceKey": "openRfpInquiry",
       "routeId": "route.open.129be43c-84c6-58d5-8472-bec9a0383c60",
       "method": "POST",
@@ -530,10 +891,13 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:ae51a27c58c1f4516c8f15d2be4357d0821755004c4cbfa7bc19d4e936374fb3",
+      "digest": "sha256:7634cbbac65bb580b431d47646f56dbeae38af55e0dfca49e8dbde6714c6cfbb",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout-online"
+      ],
       "sliceKey": "proposeProposalCart",
       "routeId": "route.propose.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
       "method": "POST",
@@ -542,10 +906,13 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:7ee2ac5c8c4ddb04d08391aed214a38fb09e6070df2d0c335733a734701b9c59",
+      "digest": "sha256:af171b0187c739712a6035dadffc67105789ff75fb98eabee9401af703b59041",
       "file": ".evidence/acceptance/index/slices/proposeProposalCart.json"
     },
     {
+      "activatedByStories": [
+        "wholesale-order-wholesale"
+      ],
       "sliceKey": "proposeProposalFinalQuotation",
       "routeId": "route.propose.caed3679-0cee-53a5-a97b-08410f5abe32",
       "method": "POST",
@@ -553,13 +920,17 @@
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
       "tier": "smoke",
       "dependsOn": [
-        "openRfpCounterInquiry"
+        "openRfpCounterInquiry",
+        "readRfpCounterInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0a05ad2d64c2227da603f812a466ccc32e89e4264a43406755cdadd36075c921",
+      "digest": "sha256:42449fcb5a74318f3d1a75dc86654b6a33eaa33a6b60b3465f65bf70b31e10e5",
       "file": ".evidence/acceptance/index/slices/proposeProposalFinalQuotation.json"
     },
     {
+      "activatedByStories": [
+        "wholesale-order-wholesale"
+      ],
       "sliceKey": "proposeProposalInitialQuotation",
       "routeId": "route.propose.bc73858b-3167-5fbc-ac3b-826934247dd2",
       "method": "POST",
@@ -567,13 +938,501 @@
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
       "tier": "smoke",
       "dependsOn": [
-        "openRfpInquiry"
+        "openRfpInquiry",
+        "readRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b5bcfb63f1b96e5828c5345b4dd7c7a9337d4590172e544c6d2519e5d1d917c2",
+      "digest": "sha256:324299f506797922429f75286c99374995eba2eae23a2f0e773cfaae29ec43c3",
       "file": ".evidence/acceptance/index/slices/proposeProposalInitialQuotation.json"
     },
     {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "read-from-contract.purchase-orderRequestPayment",
+      "routeId": "route.read-from-9eb1434d-9d8d-5b54-8fb7-931fe424b16c.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/payment",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestPayment",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1fe16f8c0387d2abbf78f45f0fc35ac5bec1fd6b8d756f0ca0bdb7088c3f0dbb",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.purchase-orderRequestPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "read-from-contract.purchase-orderRequestReceipt",
+      "routeId": "route.read-from-9eb1434d-9d8d-5b54-8fb7-931fe424b16c.6a2fe91f-5d04-55bb-9639-48addee84653",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/receipt",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestReceipt",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9a721aa83047b0e1c5bcc06fab03841c8eccd2b397fd71d7cf9cf8fd0acf1371",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.purchase-orderRequestReceipt.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "read-from-contract.purchase-orderRequestShipment",
+      "routeId": "route.read-from-9eb1434d-9d8d-5b54-8fb7-931fe424b16c.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/shipment",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestShipment",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d4cd05a58970951f11004f9a555c3ade61264f2747700af5a5368f9dfa8647d5",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.purchase-orderRequestShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-online-e021cafa7277"
+      ],
+      "sliceKey": "read-from-proposal.cartContractPurchaseOrder",
+      "routeId": "route.read-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "method": "GET",
+      "path": "/carts/{cartId}/purchase-orders",
+      "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalCart",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:17d25e5bba8dac160bf6ecd4e1c7132d9c825c7e7600e434cbfc9741e698e258",
+      "file": ".evidence/acceptance/index/slices/read-from-proposal.cartContractPurchaseOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-e33271286f0c"
+      ],
+      "sliceKey": "read-from-proposal.final-quotationContractPurchaseOrder",
+      "routeId": "route.read-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "method": "GET",
+      "path": "/final-quotations/{finalQuotationId}/purchase-orders",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalFinalQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:dd837673a4e21d0a4c65f4ee8610652adefaf7926f017dd9e480ca172acd6f90",
+      "file": ".evidence/acceptance/index/slices/read-from-proposal.final-quotationContractPurchaseOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "read-from-request.paymentConfirmationPayment",
+      "routeId": "route.read-from-c9ffb4af-49c8-5844-9ab2-7b73994fd8af.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/payment/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPayment",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:42b1cecf37d1afd61af40c2971dc79d0f46ffcce800c1caadd8b9405cace2779",
+      "file": ".evidence/acceptance/index/slices/read-from-request.paymentConfirmationPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "read-from-request.receiptConfirmationReceipt",
+      "routeId": "route.read-from-6a2fe91f-5d04-55bb-9639-48addee84653.3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/receipt/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationReceipt",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a2f3c0683876ece5346e6eacef33fad04dbe7116868e841b7dd6ad2654fb0f07",
+      "file": ".evidence/acceptance/index/slices/read-from-request.receiptConfirmationReceipt.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e33271286f0c"
+      ],
+      "sliceKey": "read-from-request.refundConfirmationRefund",
+      "routeId": "route.read-from-9842b2e5-eaba-5f34-b864-95d82149f293.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "method": "GET",
+      "path": "/refund-requests/{refundRequestId}/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "branch-relation.request.refund-request.shipmentRequestRefund",
+        "confirmConfirmationRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:91e705323b6c54710ea548e30a830044d354f91919b3a2db15ea3da5ee15da31",
+      "file": ".evidence/acceptance/index/slices/read-from-request.refundConfirmationRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e33271286f0c"
+      ],
+      "sliceKey": "read-from-request.shipment-relation.request.refund-request.shipmentRequestRefund",
+      "routeId": "route.read-from-e8b2ae2b-b0e5-5efa-8267-de912f8c796c-relation.request.refund-request.shipment.9842b2e5-eaba-5f34-b864-95d82149f293",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/shipment/compensations/refund",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "branch-relation.request.refund-request.shipmentRequestRefund",
+        "sign-from-proposal.final-quotationContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:2d02e1490ccf29bec18c89aeb999f58175ab9eb590d587878e3ac102373d76e9",
+      "file": ".evidence/acceptance/index/slices/read-from-request.shipment-relation.request.refund-request.shipmentRequestRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "read-from-request.shipmentConfirmationShipment",
+      "routeId": "route.read-from-e8b2ae2b-b0e5-5efa-8267-de912f8c796c.d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}/shipment/confirmation",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationShipment",
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:87916de96e155d1e138bed0b5e575edc8f69f9b3c52589bb9e73ceb112980c7b",
+      "file": ".evidence/acceptance/index/slices/read-from-request.shipmentConfirmationShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readConfirmationPayment",
+      "routeId": "route.read.a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "method": "GET",
+      "path": "/payment-confirmations/{paymentConfirmationId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:dfa0cdc5b57671e667ed4a6e73768f48622ec2684695e8d727a8a1d422e56112",
+      "file": ".evidence/acceptance/index/slices/readConfirmationPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readConfirmationReceipt",
+      "routeId": "route.read.3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "method": "GET",
+      "path": "/receipt-confirmations/{receiptConfirmationId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationReceipt"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:17d2b4d64ef8df27311ab335886e6677490d4dfb0e218ec706db9cea1f28e4f1",
+      "file": ".evidence/acceptance/index/slices/readConfirmationReceipt.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e33271286f0c"
+      ],
+      "sliceKey": "readConfirmationRefund",
+      "routeId": "route.read.e0a1545d-6ffb-5c5a-bfc3-7b1d95b1fe83",
+      "method": "GET",
+      "path": "/refund-confirmations/{refundConfirmationId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:22d019b6891cc0f88396bd4b3ac674cd1ee679a72136739ab7ff05749c430fad",
+      "file": ".evidence/acceptance/index/slices/readConfirmationRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readConfirmationShipment",
+      "routeId": "route.read.d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "method": "GET",
+      "path": "/shipment-confirmations/{shipmentConfirmationId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ed6e69694bc2882c0265e4bd1a7dd8730717ae5389e7821a7ae03f1166548ea9",
+      "file": ".evidence/acceptance/index/slices/readConfirmationShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readContractPurchaseOrder",
+      "routeId": "route.read.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "method": "GET",
+      "path": "/purchase-orders/{contractId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.cartContractPurchaseOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4e6f5f83e9439f5ec494bd525b3fe37fb852e236651d1baf71b17c83b8bcf3c6",
+      "file": ".evidence/acceptance/index/slices/readContractPurchaseOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.brand-merchants"
+      ],
+      "sliceKey": "readPartyBrand",
+      "routeId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+      "method": "GET",
+      "path": "/brands/{brandId}",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [
+        "listPartyBrand"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d49a89a0414dcd2dd78418bb96fea125c50077e3b608f31f79cb8a623e4e6d01",
+      "file": ".evidence/acceptance/index/slices/readPartyBrand.json"
+    },
+    {
+      "activatedByStories": [
+        "read.business-buyers"
+      ],
+      "sliceKey": "readPartyBusinessBuyer",
+      "routeId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+      "method": "GET",
+      "path": "/business-buyers/{buyerId}",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [
+        "listPartyBusinessBuyer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1befe273b442090eaac11df21019edef421c1a63636c4cc1b45310e1ea0ae49c",
+      "file": ".evidence/acceptance/index/slices/readPartyBusinessBuyer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.consumers"
+      ],
+      "sliceKey": "readPartyConsumer",
+      "routeId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+      "method": "GET",
+      "path": "/consumers/{consumerId}",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "happy",
+      "dependsOn": [
+        "listPartyConsumer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:fd92b636378af2977c07ae6fb87a87fb6398ad52053f2b52d8e34598666064aa",
+      "file": ".evidence/acceptance/index/slices/readPartyConsumer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-online-6bcd83a298c8"
+      ],
+      "sliceKey": "readProposalCart",
+      "routeId": "route.read.854e7e15-5c7a-541d-843d-4cb5d68a42ab",
+      "method": "GET",
+      "path": "/carts/{cartId}",
+      "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalCart"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:2e5e6ee56e58449543c237e255404ce64ba6713ad9cd9a7fa4b5a42ea3de42cc",
+      "file": ".evidence/acceptance/index/slices/readProposalCart.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "readProposalFinalQuotation",
+      "routeId": "route.read.caed3679-0cee-53a5-a97b-08410f5abe32",
+      "method": "GET",
+      "path": "/final-quotations/{finalQuotationId}",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalFinalQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1a4fc2fdff29d23b5f2cb327e1011cb89d97a1235630385165c993bfca4dc1ba",
+      "file": ".evidence/acceptance/index/slices/readProposalFinalQuotation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "readProposalInitialQuotation",
+      "routeId": "route.read.bc73858b-3167-5fbc-ac3b-826934247dd2",
+      "method": "GET",
+      "path": "/initial-quotations/{initialQuotationId}",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "smoke",
+      "dependsOn": [
+        "proposeProposalInitialQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:fc35c9b4d79d1a201fb798636c447ffc4cdf6b2766fee1ca85890fa90d72054a",
+      "file": ".evidence/acceptance/index/slices/readProposalInitialQuotation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readRequestPayment",
+      "routeId": "route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "method": "GET",
+      "path": "/payment-requests/{paymentRequestId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9f84e64d49e99ece3a7b3ec6fa75053efb960f92e125c4ce114ac61b3a9e5ec9",
+      "file": ".evidence/acceptance/index/slices/readRequestPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readRequestReceipt",
+      "routeId": "route.read.6a2fe91f-5d04-55bb-9639-48addee84653",
+      "method": "GET",
+      "path": "/receipt-requests/{receiptRequestId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestReceipt"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:606b19bc9df610a723133d470ead1afcf31c74b1611686ca6bdbdf3c1acab650",
+      "file": ".evidence/acceptance/index/slices/readRequestReceipt.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e33271286f0c"
+      ],
+      "sliceKey": "readRequestRefund",
+      "routeId": "route.read.9842b2e5-eaba-5f34-b864-95d82149f293",
+      "method": "GET",
+      "path": "/refund-requests/{refundRequestId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "branch-relation.request.refund-request.shipmentRequestRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:45110ba6dae1da133e9042f4f8e11e4fc4651ba2067408402ace547281d7986c",
+      "file": ".evidence/acceptance/index/slices/readRequestRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-purchases-e021cafa7277"
+      ],
+      "sliceKey": "readRequestShipment",
+      "routeId": "route.read.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "method": "GET",
+      "path": "/shipment-requests/{shipmentRequestId}",
+      "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestShipment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:14d8f51030105bd0b12f279cda034d222bae9f62d50d0a36e3e74ed67fc1c19d",
+      "file": ".evidence/acceptance/index/slices/readRequestShipment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "readRfpCounterInquiry",
+      "routeId": "route.read.3b63de4b-407e-58f0-9fa3-2e898837437c",
+      "method": "GET",
+      "path": "/counter-inquiries/{inquiryId}",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpCounterInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e89fc9b2187f1696f23f88a2c18db457c7eea3205a98ad88a1e32794b51a7e5c",
+      "file": ".evidence/acceptance/index/slices/readRfpCounterInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-wholesale-699913e541b4"
+      ],
+      "sliceKey": "readRfpInquiry",
+      "routeId": "route.read.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "method": "GET",
+      "path": "/inquiries/{inquiryId}",
+      "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:115f763f9c2635c4c27459f9ce2457ee057c745ba72d36b610d520d9853e9e9c",
+      "file": ".evidence/acceptance/index/slices/readRfpInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-catalog-6bcd83a298c8"
+      ],
+      "sliceKey": "readThingSku",
+      "routeId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "method": "GET",
+      "path": "/skus/{skuId}",
+      "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:df8f8f82394746bfe83815a586abbd680e421766ed90a07dfd40b857a7e85c9d",
+      "file": ".evidence/acceptance/index/slices/readThingSku.json"
+    },
+    {
+      "activatedByStories": [
+        "cart-checkout",
+        "wholesale-order"
+      ],
       "sliceKey": "requestRequestPayment",
       "routeId": "route.request.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
       "method": "POST",
@@ -581,13 +1440,18 @@
       "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
       "tier": "happy",
       "dependsOn": [
+        "readContractPurchaseOrder",
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:94077582174f584904c91acc40318fa513e1ce07c9e128a9327939c99cc7595b",
+      "digest": "sha256:a2747674bd4a0f07d756a387d1dfd278e25a54ea72c77bafec253f950a32cf34",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout",
+        "wholesale-order"
+      ],
       "sliceKey": "requestRequestReceipt",
       "routeId": "route.request.6a2fe91f-5d04-55bb-9639-48addee84653",
       "method": "POST",
@@ -599,10 +1463,14 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7b03f1dff2e7fd63969ade85b1db14ab273302c741e6f5dd46eb8ae7bc71ad49",
+      "digest": "sha256:d106d6c2f5066c3cc0b4e145307d1f64f6024ea3044c43e5f97f6c79141dad14",
       "file": ".evidence/acceptance/index/slices/requestRequestReceipt.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout",
+        "wholesale-order"
+      ],
       "sliceKey": "requestRequestShipment",
       "routeId": "route.request.e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
       "method": "POST",
@@ -614,10 +1482,13 @@
         "sign-from-proposal.cartContractPurchaseOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a29e4bff525a7648c3ec07c8964b3a6f967f43e9c1a4785db645659d4e9a8c0b",
+      "digest": "sha256:9920ddee5fdbcdac8f05a9932e8794d0be2a561956427d32418b22fc81dce76b",
       "file": ".evidence/acceptance/index/slices/requestRequestShipment.json"
     },
     {
+      "activatedByStories": [
+        "cart-checkout"
+      ],
       "sliceKey": "sign-from-proposal.cartContractPurchaseOrder",
       "routeId": "route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
       "method": "POST",
@@ -625,13 +1496,17 @@
       "contextRef": "44964faf-c639-59ad-aab2-ce8728a5f56f",
       "tier": "happy",
       "dependsOn": [
-        "proposeProposalCart"
+        "proposeProposalCart",
+        "readProposalCart"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1dd9142e5b66189ebf1fe11d58d0e5d8f7e49eba99dad71ca10d71835a5385b0",
+      "digest": "sha256:b86f5370e1bd434ae528bb4de846b8e86fc4fbf6751de2655bdb9a046bfd793c",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.cartContractPurchaseOrder.json"
     },
     {
+      "activatedByStories": [
+        "wholesale-order"
+      ],
       "sliceKey": "sign-from-proposal.final-quotationContractPurchaseOrder",
       "routeId": "route.sign-from-caed3679-0cee-53a5-a97b-08410f5abe32.9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
       "method": "POST",
@@ -639,10 +1514,11 @@
       "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
       "tier": "happy",
       "dependsOn": [
-        "proposeProposalFinalQuotation"
+        "proposeProposalFinalQuotation",
+        "readProposalFinalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:992baae8361cd4876aa176b6a231c1ec8ea51044f28b5141bdb449f00c2ab7f5",
+      "digest": "sha256:8442a0080f375dad74ffffd1bb3b808c51ec63bb5f5e8dbd74fc066902dded7a",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.final-quotationContractPurchaseOrder.json"
     }
   ],

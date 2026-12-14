@@ -1,0 +1,31 @@
+meta {
+  name: read.context-wholesale-699913e541b4#get-4
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{host}}/inquiries/{{capture_11_2_1}}/initial-quotations
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

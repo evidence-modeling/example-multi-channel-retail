@@ -1,0 +1,45 @@
+meta {
+  name: overdue-refund#refunded
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 59a508ab-7eb2-532e-996f-6de929a06d52
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_109_21_1: res.body?.id
+  identity_109_21: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-04-05T09:00:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_109_20", "address_109_20_1", "ev:confirm-refund", null, {"refundRequestId":"capture_109_18_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

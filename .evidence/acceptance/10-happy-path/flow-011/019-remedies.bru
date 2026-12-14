@@ -1,0 +1,36 @@
+meta {
+  name: overdue-refund#refund#remedies
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_3}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "breached"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_13_16", "address_13_16_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self","curies","ev:child-compensations-refund","ev:contract","ev:remedy"],"forbidden":["ev:compensate-refund","ev:confirm-shipment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

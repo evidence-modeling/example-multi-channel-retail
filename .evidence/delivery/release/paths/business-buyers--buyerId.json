@@ -130,6 +130,25 @@
           }
         }
       },
+      "403": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "无权查阅",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "404": {
         "content": {
           "application/problem+json": {

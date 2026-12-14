@@ -1,0 +1,125 @@
+{
+  "activatedByStories": [
+    "read.context-purchases-e021cafa7277"
+  ],
+  "sliceKey": "readRequestPayment",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestPayment"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "cart-checkout",
+    "flowFolder": "10-happy-path/flow-007",
+    "stepSeq": 8,
+    "stepRef": "cart-checkout#paid#discover",
+    "bruFile": "10-happy-path/flow-007/008-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "operation": ".evidence/delivery/release/paths/payment-requests--paymentRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_payment.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.payment-deadline",
+        "file": ".evidence/model/rules/rule--request-payment-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.c9ffb4af-49c8-5844-9ab2-7b73994fd8af"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+    "contextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+    "purpose": "read",
+    "allowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-payment",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationPayment",
+      "read-from-request.paymentConfirmationPayment",
+      "readConfirmationPayment",
+      "readContractPurchaseOrder"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-007",
+    "prefixFiles": [
+      "10-happy-path/flow-007/001-tea.bru",
+      "10-happy-path/flow-007/002-cup.bru",
+      "10-happy-path/flow-007/003-cart.bru",
+      "10-happy-path/flow-007/004-discover.bru",
+      "10-happy-path/flow-007/005-sign.bru",
+      "10-happy-path/flow-007/006-discover.bru",
+      "10-happy-path/flow-007/007-pay.bru",
+      "10-happy-path/flow-007/008-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-tea.bru 10-happy-path/flow-007/002-cup.bru 10-happy-path/flow-007/003-cart.bru 10-happy-path/flow-007/004-discover.bru 10-happy-path/flow-007/005-sign.bru 10-happy-path/flow-007/006-discover.bru 10-happy-path/flow-007/007-pay.bru 10-happy-path/flow-007/008-discover.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "cart-checkout__http__pay__route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated",
+        "folder": "30-derived-neg/cart-checkout__http__pay__route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+        "sourceFlowId": "cart-checkout",
+        "sourceStepRef": "cart-checkout#pay",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__pay__route.read.c9ffb4af-49c8-5844-9ab2-7b73994fd8af__auth-unauthenticated --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "activatedByStories": [
+    "read.brand-merchants"
+  ],
+  "sliceKey": "readPartyBrand",
+  "tier": "happy",
+  "dependsOn": [
+    "listPartyBrand"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.brand-merchants",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 2,
+    "stepRef": "read.brand-merchants#get-2",
+    "bruFile": "10-happy-path/flow-001/002-get-2.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+      "operation": ".evidence/delivery/release/paths/brands--brandId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/party_brand.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "4494c478-17ed-5c08-b151-f6f22dd9cb94",
+    "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+    "purpose": "read",
+    "allowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "name",
+        "reason": "service-value"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "59a508ab-7eb2-532e-996f-6de929a06d52"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "collection"
+    ],
+    "targetSlices": [
+      "listPartyBrand"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-get-1.bru",
+      "10-happy-path/flow-001/002-get-2.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-get-1.bru 10-happy-path/flow-001/002-get-2.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.brand-merchants__http__get-2__route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get",
+        "folder": "30-derived-neg/read.brand-merchants__http__get-2__route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "sourceFlowId": "read.brand-merchants",
+        "sourceStepRef": "read.brand-merchants#get-2",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.brand-merchants__http__get-2__route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

@@ -1,0 +1,35 @@
+meta {
+  name: read.catalog-products__http__get-1__route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get#check#initial
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/skus
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: c7ba9636-e235-5ef9-b04e-7f0214558855
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

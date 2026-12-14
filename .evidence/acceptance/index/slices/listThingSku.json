@@ -1,0 +1,101 @@
+{
+  "activatedByStories": [
+    "read.catalog-products"
+  ],
+  "sliceKey": "listThingSku",
+  "tier": "happy",
+  "dependsOn": [],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.catalog-products",
+    "flowFolder": "10-happy-path/flow-004",
+    "stepSeq": 4,
+    "stepRef": "read.catalog-products#get-1",
+    "bruFile": "10-happy-path/flow-004/004-get-1.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+      "operation": ".evidence/delivery/release/paths/skus.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/thing_skuCollection.json",
+        ".evidence/delivery/release/components/schemas/thing_skuSummary.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+    "contextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+    "purpose": "read",
+    "allowedRoles": [
+      "c7ba9636-e235-5ef9-b04e-7f0214558855"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "name",
+        "reason": "service-value"
+      },
+      {
+        "name": "price_minor",
+        "reason": "service-value"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "c7ba9636-e235-5ef9-b04e-7f0214558855"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self"
+    ],
+    "targetSlices": []
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-004",
+    "prefixFiles": [
+      "10-happy-path/flow-004/001-tea.bru",
+      "10-happy-path/flow-004/002-cup.bru",
+      "10-happy-path/flow-004/003-cart.bru",
+      "10-happy-path/flow-004/004-get-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-tea.bru 10-happy-path/flow-004/002-cup.bru 10-happy-path/flow-004/003-cart.bru 10-happy-path/flow-004/004-get-1.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.catalog-products__http__get-1__route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+        "folder": "30-derived-neg/read.catalog-products__http__get-1__route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "sourceFlowId": "read.catalog-products",
+        "sourceStepRef": "read.catalog-products#get-1",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.catalog-products__http__get-1__route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

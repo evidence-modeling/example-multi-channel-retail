@@ -12,7 +12,18 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 try {
   const target = `http://127.0.0.1:${server.address().port}`;
-  const [role, { actor }] = Object.entries(fixtureProfiles().primary)[0];
+  const profiles = fixtureProfiles().primary;
+  const { roles } = JSON.parse(
+    (await import('node:fs')).readFileSync(
+      new URL(
+        '../.evidence/delivery/release/interaction-map.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  );
+  const role = roles.find((item) => item.entryRels.includes('ev:skus')).roleRef;
+  const { actor } = profiles[role];
   const headers = { 'x-evidence-role': role, 'x-evidence-actor': actor };
   const rootResponse = await fetch(target, { headers });
   assert.match(

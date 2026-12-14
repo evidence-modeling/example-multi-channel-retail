@@ -1,0 +1,31 @@
+meta {
+  name: read.business-buyers#get-2
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/business-buyers/{{capture_4_1_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 59a508ab-7eb2-532e-996f-6de929a06d52
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

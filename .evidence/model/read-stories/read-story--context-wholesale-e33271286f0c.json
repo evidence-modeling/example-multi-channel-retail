@@ -1,0 +1,28 @@
+{
+  "type": "read_story",
+  "id": "read.context-wholesale-e33271286f0c",
+  "title": "查阅发货逾期后退回货款 · 企业采购协商",
+  "origin": "ai_derived",
+  "primaryContextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+  "prerequisites": [
+    {
+      "storyId": "overdue-refund"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
+      "targetEntityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
+      "targetEntityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "readKind": "contextual_collection"
+    }
+  ]
+}

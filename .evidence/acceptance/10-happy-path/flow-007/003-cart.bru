@@ -1,0 +1,53 @@
+meta {
+  name: cart-checkout-online#cart
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/carts
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: c7ba9636-e235-5ef9-b04e-7f0214558855
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "sku_ids": [
+      "tea",
+      "cup"
+    ]
+  }
+}
+
+vars:post-response {
+  capture_9_3_1: res.body?.id
+  address_9_3: req.getUrl()
+  address_9_3_1: res.headers.location
+  identity_9_3: res.body?.id
+  collection_9_3: req.getUrl()
+}
+
+assert {
+  res.status: eq 201
+  res.body?.basket_total_minor: eq 1800
+  res.body?.expired_at: eq "2026-04-04T09:00:00Z"
+  res.body?.started_at: eq "2026-04-03T09:00:00Z"
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:subject"],"forbidden":["ev:sign-purchase-order"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"selected_skus\"]", () => res.body?.selected_skus, () => JSON.parse("[\"tea\",\"cup\"]"), true);
+  evidenceChecks.value("$[\"sku_ids\"]", () => res.body?.sku_ids, () => JSON.parse("[\"tea\",\"cup\"]"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

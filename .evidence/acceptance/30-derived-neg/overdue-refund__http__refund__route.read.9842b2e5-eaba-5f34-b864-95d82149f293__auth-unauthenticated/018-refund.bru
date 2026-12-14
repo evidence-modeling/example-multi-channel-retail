@@ -14,7 +14,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: a7a243b8-7207-5c83-8243-f3fd17caa3c7
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-asof: {{asOf_3}}
 }
 
 body:json {
@@ -22,10 +22,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_77_18_1: res.body?.id
-  address_77_18: req.getUrl()
-  address_77_18_1: res.headers.location
-  identity_77_18: res.body?.id
+  capture_96_18_1: res.body?.id
+  address_96_18: req.getUrl()
+  address_96_18_1: res.headers.location
+  identity_96_18: res.body?.id
 }
 
 assert {
@@ -35,7 +35,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_77_17", "address_77_17_1", "ev:compensate-refund", null, {"contractId":"capture_77_10_1"});
+  globalThis.followEvidenceLink("address_96_17", "address_96_17_1", "ev:compensate-refund", null, {"contractId":"capture_96_10_1"});
 }
 
 tests {

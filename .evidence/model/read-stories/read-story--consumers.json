@@ -1,0 +1,23 @@
+{
+  "type": "read_story",
+  "id": "read.consumers",
+  "title": "查阅消费者名录",
+  "origin": "authored",
+  "primaryContextRef": "bbf6ce40-b19b-5336-a961-ddd9c13a4851",
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

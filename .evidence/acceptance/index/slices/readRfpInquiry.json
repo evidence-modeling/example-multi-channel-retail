@@ -1,0 +1,122 @@
+{
+  "activatedByStories": [
+    "read.context-wholesale-699913e541b4"
+  ],
+  "sliceKey": "readRfpInquiry",
+  "tier": "smoke",
+  "dependsOn": [
+    "openRfpInquiry"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "wholesale-order-wholesale",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 3,
+    "stepRef": "wholesale-order-wholesale#initial#discover",
+    "bruFile": "00-smoke/flow-002/003-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.129be43c-84c6-58d5-8472-bec9a0383c60",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/rfp_inquiry.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.inquiry-deadline",
+        "file": ".evidence/model/rules/rule--rfp-inquiry-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.129be43c-84c6-58d5-8472-bec9a0383c60"
+      ],
+      "variationPointIds": [
+        "vp.channel.3e5ac374-d9a7-5377-9bac-4b31c1774b9e.10fbc096-7fb0-5f67-8234-98460e7b119a"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
+    "contextRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
+    "purpose": "read",
+    "allowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "6963f9e2-5109-5870-830b-d00525570fed",
+      "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "collection",
+      "ev:proposals",
+      "ev:subject",
+      "ev:propose-initial-quotation"
+    ],
+    "targetSlices": [
+      "listProposalInitialQuotation",
+      "listRfpInquiry",
+      "proposeProposalInitialQuotation",
+      "readThingSku"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-tea.bru",
+      "00-smoke/flow-002/002-inquire.bru",
+      "00-smoke/flow-002/003-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-tea.bru 00-smoke/flow-002/002-inquire.bru 00-smoke/flow-002/003-discover.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "wholesale-order-wholesale__http__inquire__route.read.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated",
+        "folder": "30-derived-neg/wholesale-order-wholesale__http__inquire__route.read.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.129be43c-84c6-58d5-8472-bec9a0383c60",
+        "sourceFlowId": "wholesale-order-wholesale",
+        "sourceStepRef": "wholesale-order-wholesale#inquire",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/wholesale-order-wholesale__http__inquire__route.read.129be43c-84c6-58d5-8472-bec9a0383c60__auth-unauthenticated --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

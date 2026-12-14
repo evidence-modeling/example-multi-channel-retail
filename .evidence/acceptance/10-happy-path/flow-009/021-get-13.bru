@@ -1,0 +1,31 @@
+meta {
+  name: read.context-wholesale-699913e541b4#get-13
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{host}}/counter-inquiries/{{capture_11_6_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 6963f9e2-5109-5870-830b-d00525570fed
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

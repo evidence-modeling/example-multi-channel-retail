@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "wholesale-order-wholesale"
+  ],
   "sliceKey": "openRfpInquiry",
   "tier": "smoke",
   "dependsOn": [],
@@ -104,7 +107,11 @@
       "ev:propose-initial-quotation"
     ],
     "targetSlices": [
-      "proposeProposalInitialQuotation"
+      "listProposalInitialQuotation",
+      "listRfpInquiry",
+      "proposeProposalInitialQuotation",
+      "readRfpInquiry",
+      "readThingSku"
     ]
   },
   "bruno": {

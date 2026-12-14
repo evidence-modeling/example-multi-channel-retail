@@ -1,0 +1,40 @@
+meta {
+  name: cart-checkout#sign#discover
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 2d4845b0-fda5-59af-8691-7f710791e112
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  address_108_4: req.getUrl()
+  address_108_4_1: res.body?._links?.["ev:sign-purchase-order"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_108_3", "address_108_3_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":false},"required":["self","curies","collection","ev:subject","ev:sign-purchase-order"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,222 @@
+{
+  "type": "read_story",
+  "id": "read.context-purchases-e021cafa7277",
+  "title": "查阅消费者选购两件商品并签约 · 采购订单",
+  "origin": "ai_derived",
+  "primaryContextRef": "10fbc096-7fb0-5f67-8234-98460e7b119a",
+  "prerequisites": [
+    {
+      "storyId": "cart-checkout"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#pay"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#pay"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#receive"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#receive"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#ship"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#ship"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#paid"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#paid"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#received"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#received"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#sent"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "cart-checkout#sent"
+    },
+    {
+      "id": "get-13",
+      "sequence": 13,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#paid"
+    },
+    {
+      "id": "get-14",
+      "sequence": 14,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#paid"
+    },
+    {
+      "id": "get-15",
+      "sequence": 15,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#received"
+    },
+    {
+      "id": "get-16",
+      "sequence": 16,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#received"
+    },
+    {
+      "id": "get-17",
+      "sequence": 17,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#sent"
+    },
+    {
+      "id": "get-18",
+      "sequence": 18,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#sent"
+    },
+    {
+      "id": "get-19",
+      "sequence": 19,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#sign"
+    },
+    {
+      "id": "get-20",
+      "sequence": 20,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#sign"
+    },
+    {
+      "id": "get-21",
+      "sequence": 21,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#pay"
+    },
+    {
+      "id": "get-22",
+      "sequence": 22,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#pay"
+    },
+    {
+      "id": "get-23",
+      "sequence": 23,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#receive"
+    },
+    {
+      "id": "get-24",
+      "sequence": 24,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#receive"
+    },
+    {
+      "id": "get-25",
+      "sequence": 25,
+      "actorRef": "59a508ab-7eb2-532e-996f-6de929a06d52",
+      "targetEntityRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#ship"
+    },
+    {
+      "id": "get-26",
+      "sequence": 26,
+      "actorRef": "a7a243b8-7207-5c83-8243-f3fd17caa3c7",
+      "targetEntityRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "cart-checkout#ship"
+    }
+  ]
+}

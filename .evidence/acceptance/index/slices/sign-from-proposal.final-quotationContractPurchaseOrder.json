@@ -1,16 +1,20 @@
 {
+  "activatedByStories": [
+    "wholesale-order"
+  ],
   "sliceKey": "sign-from-proposal.final-quotationContractPurchaseOrder",
   "tier": "happy",
   "dependsOn": [
-    "proposeProposalFinalQuotation"
+    "proposeProposalFinalQuotation",
+    "readProposalFinalQuotation"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "wholesale-order",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-008",
     "stepSeq": 10,
     "stepRef": "wholesale-order#sign",
-    "bruFile": "10-happy-path/flow-002/010-sign.bru",
+    "bruFile": "10-happy-path/flow-008/010-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -103,6 +107,13 @@
       "ev:request-shipment"
     ],
     "targetSlices": [
+      "read-from-contract.purchase-orderRequestPayment",
+      "read-from-contract.purchase-orderRequestReceipt",
+      "read-from-contract.purchase-orderRequestShipment",
+      "readContractPurchaseOrder",
+      "readProposalCart",
+      "readProposalFinalQuotation",
+      "readThingSku",
       "requestRequestPayment",
       "requestRequestReceipt",
       "requestRequestShipment"
@@ -110,20 +121,20 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-008",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-tea.bru",
-      "10-happy-path/flow-002/002-inquire.bru",
-      "10-happy-path/flow-002/003-discover.bru",
-      "10-happy-path/flow-002/004-initial.bru",
-      "10-happy-path/flow-002/005-discover.bru",
-      "10-happy-path/flow-002/006-counter.bru",
-      "10-happy-path/flow-002/007-discover.bru",
-      "10-happy-path/flow-002/008-final.bru",
-      "10-happy-path/flow-002/009-discover.bru",
-      "10-happy-path/flow-002/010-sign.bru"
+      "10-happy-path/flow-008/001-tea.bru",
+      "10-happy-path/flow-008/002-inquire.bru",
+      "10-happy-path/flow-008/003-discover.bru",
+      "10-happy-path/flow-008/004-initial.bru",
+      "10-happy-path/flow-008/005-discover.bru",
+      "10-happy-path/flow-008/006-counter.bru",
+      "10-happy-path/flow-008/007-discover.bru",
+      "10-happy-path/flow-008/008-final.bru",
+      "10-happy-path/flow-008/009-discover.bru",
+      "10-happy-path/flow-008/010-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-tea.bru 10-happy-path/flow-002/002-inquire.bru 10-happy-path/flow-002/003-discover.bru 10-happy-path/flow-002/004-initial.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-counter.bru 10-happy-path/flow-002/007-discover.bru 10-happy-path/flow-002/008-final.bru 10-happy-path/flow-002/009-discover.bru 10-happy-path/flow-002/010-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-008/001-tea.bru 10-happy-path/flow-008/002-inquire.bru 10-happy-path/flow-008/003-discover.bru 10-happy-path/flow-008/004-initial.bru 10-happy-path/flow-008/005-discover.bru 10-happy-path/flow-008/006-counter.bru 10-happy-path/flow-008/007-discover.bru 10-happy-path/flow-008/008-final.bru 10-happy-path/flow-008/009-discover.bru 10-happy-path/flow-008/010-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "wholesale-order__neg__sign__auth-forbidden-role",

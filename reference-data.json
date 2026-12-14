@@ -1,0 +1,5 @@
+{
+  "party.brand": [{ "id": "brand-demo", "name": "示例品牌" }],
+  "party.consumer": [{ "id": "consumer-demo", "name": "零售客户" }],
+  "party.business-buyer": [{ "id": "buyer-demo", "name": "企业采购部" }]
+}

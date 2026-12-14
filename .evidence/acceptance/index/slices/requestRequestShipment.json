@@ -1,4 +1,8 @@
 {
+  "activatedByStories": [
+    "cart-checkout",
+    "wholesale-order"
+  ],
   "sliceKey": "requestRequestShipment",
   "tier": "happy",
   "dependsOn": [
@@ -8,10 +12,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "cart-checkout",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-007",
     "stepSeq": 11,
     "stepRef": "cart-checkout#ship",
-    "bruFile": "10-happy-path/flow-001/011-ship.bru",
+    "bruFile": "10-happy-path/flow-007/011-ship.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -119,26 +123,32 @@
     ],
     "targetSlices": [
       "branch-relation.request.refund-request.shipmentRequestRefund",
-      "confirmConfirmationShipment"
+      "confirmConfirmationShipment",
+      "read-from-request.shipment-relation.request.refund-request.shipmentRequestRefund",
+      "read-from-request.shipmentConfirmationShipment",
+      "readConfirmationShipment",
+      "readContractPurchaseOrder",
+      "readRequestRefund",
+      "readRequestShipment"
     ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-007",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-tea.bru",
-      "10-happy-path/flow-001/002-cup.bru",
-      "10-happy-path/flow-001/003-cart.bru",
-      "10-happy-path/flow-001/004-discover.bru",
-      "10-happy-path/flow-001/005-sign.bru",
-      "10-happy-path/flow-001/006-discover.bru",
-      "10-happy-path/flow-001/007-pay.bru",
-      "10-happy-path/flow-001/008-discover.bru",
-      "10-happy-path/flow-001/009-paid.bru",
-      "10-happy-path/flow-001/010-pay.bru",
-      "10-happy-path/flow-001/011-ship.bru"
+      "10-happy-path/flow-007/001-tea.bru",
+      "10-happy-path/flow-007/002-cup.bru",
+      "10-happy-path/flow-007/003-cart.bru",
+      "10-happy-path/flow-007/004-discover.bru",
+      "10-happy-path/flow-007/005-sign.bru",
+      "10-happy-path/flow-007/006-discover.bru",
+      "10-happy-path/flow-007/007-pay.bru",
+      "10-happy-path/flow-007/008-discover.bru",
+      "10-happy-path/flow-007/009-paid.bru",
+      "10-happy-path/flow-007/010-pay.bru",
+      "10-happy-path/flow-007/011-ship.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-tea.bru 10-happy-path/flow-001/002-cup.bru 10-happy-path/flow-001/003-cart.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-pay.bru 10-happy-path/flow-001/008-discover.bru 10-happy-path/flow-001/009-paid.bru 10-happy-path/flow-001/010-pay.bru 10-happy-path/flow-001/011-ship.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-tea.bru 10-happy-path/flow-007/002-cup.bru 10-happy-path/flow-007/003-cart.bru 10-happy-path/flow-007/004-discover.bru 10-happy-path/flow-007/005-sign.bru 10-happy-path/flow-007/006-discover.bru 10-happy-path/flow-007/007-pay.bru 10-happy-path/flow-007/008-discover.bru 10-happy-path/flow-007/009-paid.bru 10-happy-path/flow-007/010-pay.bru 10-happy-path/flow-007/011-ship.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "cart-checkout__neg__ship__auth-forbidden-role",
