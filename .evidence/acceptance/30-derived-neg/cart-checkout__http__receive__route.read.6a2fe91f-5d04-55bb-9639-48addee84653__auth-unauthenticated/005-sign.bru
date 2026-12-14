@@ -18,14 +18,20 @@ headers {
 }
 
 body:json {
-  {}
+  {
+    "basket_total_minor": 1800,
+    "selected_skus": [
+      "tea",
+      "cup"
+    ]
+  }
 }
 
 vars:post-response {
-  capture_71_5_1: res.body?.id
-  address_71_5: req.getUrl()
-  address_71_5_1: res.headers.location
-  identity_71_5: res.body?.id
+  capture_67_5_1: res.body?.id
+  address_67_5: req.getUrl()
+  address_67_5_1: res.headers.location
+  identity_67_5: res.body?.id
 }
 
 assert {
@@ -35,7 +41,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_71_4", "address_71_4_1", "ev:sign-purchase-order", null, {"cartId":"capture_71_3_1"});
+  globalThis.followEvidenceLink("address_67_4", "address_67_4_1", "ev:sign-purchase-order", null, {"cartId":"capture_67_3_1"});
 }
 
 tests {

@@ -156,10 +156,6 @@ export function createReferenceServer() {
       return 'breached';
     return 'open';
   }
-  function findInquiry(fact) {
-    for (let node = fact; node; node = node.parent)
-      if (node.kind === 'inquiry') return node;
-  }
   function render(fact, role, clock) {
     const { path, kind, parent, order, values } = fact;
     const links = selfLinks(path);
@@ -464,36 +460,23 @@ export function createReferenceServer() {
         req,
         direct ? orderParties : [cart ? 'shopper' : 'wholesale-buyer'],
       );
-      let terms = await inputs(
+      const terms = await inputs(
         req,
         {},
         {
-          ...(direct || cart ? { sku: knownSku, unit_price_minor: isInt } : {}),
-          ...(direct || !cart
-            ? { selected_skus: skuList, basket_total_minor: isInt }
-            : {}),
+          sku: knownSku,
+          unit_price_minor: isInt,
+          selected_skus: skuList,
+          basket_total_minor: isInt,
         },
       );
       const parent = direct ? undefined : get(`/${collection}/${id}`);
-      if (parent) {
-        if (
-          slots.has(path) ||
-          Date.parse(clock) > Date.parse(parent.values.expired_at)
-        )
-          reject(409, 'state.conflict');
-        terms = {
-          ...terms,
-          ...(cart
-            ? {
-                selected_skus: parent.values.selected_skus,
-                basket_total_minor: parent.values.basket_total_minor,
-              }
-            : {
-                sku: findInquiry(parent).values.sku,
-                unit_price_minor: parent.values.unit_price_minor,
-              }),
-        };
-      }
+      if (
+        parent &&
+        (slots.has(path) ||
+          Date.parse(clock) > Date.parse(parent.values.expired_at))
+      )
+        reject(409, 'state.conflict');
       return record(res, role, clock, {
         kind: 'purchase-order',
         collection: 'purchase-orders',

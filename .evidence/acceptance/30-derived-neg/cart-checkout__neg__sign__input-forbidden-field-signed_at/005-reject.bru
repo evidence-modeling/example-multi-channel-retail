@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/carts/{{capture_39_3_1}}/purchase-orders
+  url: {{host}}/carts/{{capture_37_3_1}}/purchase-orders
   body: json
   auth: none
 }
@@ -19,6 +19,11 @@ headers {
 
 body:json {
   {
+    "basket_total_minor": 1800,
+    "selected_skus": [
+      "tea",
+      "cup"
+    ],
     "signed_at": "forged-value"
   }
 }

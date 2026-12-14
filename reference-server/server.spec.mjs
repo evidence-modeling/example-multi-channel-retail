@@ -147,15 +147,17 @@ try {
     const assertion = step?.assertions.find(
       ({ path }) => path === `jsonpath.$["${field}"]`,
     );
-    assert.deepEqual(assertion?.actual, expected, `${name} inherits ${field}`);
+    const submitted = projection.flows
+      .filter(({ origin }) => origin === 'authored')
+      .flatMap(({ steps }) => steps)
+      .find(({ ref }) => ref === name);
+    assert.deepEqual(
+      submitted?.inputs[field],
+      expected,
+      `${name} submits ${field}`,
+    );
+    assert.deepEqual(assertion?.actual, expected, `${name} records ${field}`);
   }
-  assert.ok(
-    steps.some(
-      (step) =>
-        step.flow.endsWith('__input-forbidden-field-unit_price_minor') &&
-        step.status === 422,
-    ),
-  );
   console.log(
     `PASS: multi-channel-retail (${projection.flows.length} flows, ${steps.length} HTTP steps)`,
   );

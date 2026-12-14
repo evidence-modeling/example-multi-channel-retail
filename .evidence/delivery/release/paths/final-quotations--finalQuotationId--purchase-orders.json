@@ -208,6 +208,16 @@
                 "items": {},
                 "title": "选购商品",
                 "type": "array"
+              },
+              "sku": {
+                "description": "成交商品",
+                "title": "成交商品",
+                "type": "string"
+              },
+              "unit_price_minor": {
+                "description": "成交单价（分）",
+                "title": "成交单价（分）",
+                "type": "integer"
               }
             },
             "type": "object"

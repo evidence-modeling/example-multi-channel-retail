@@ -16,7 +16,10 @@ headers {
 }
 
 body:json {
-  {}
+  {
+    "sku": "tea",
+    "unit_price_minor": 950
+  }
 }
 
 assert {
@@ -26,7 +29,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_51_9", "address_51_9_1", "ev:sign-purchase-order", null, {"finalQuotationId":"capture_51_8_1"});
+  globalThis.followEvidenceLink("address_49_9", "address_49_9_1", "ev:sign-purchase-order", null, {"finalQuotationId":"capture_49_8_1"});
 }
 
 tests {

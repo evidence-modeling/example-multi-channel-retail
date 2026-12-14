@@ -18,8 +18,8 @@ headers {
 }
 
 vars:post-response {
-  address_87_7: req.getUrl()
-  address_87_7_1: res.body?._links?.["ev:propose-final-quotation"]
+  address_83_7: req.getUrl()
+  address_83_7_1: res.body?._links?.["ev:propose-final-quotation"]
 }
 
 assert {
@@ -27,7 +27,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_87_6", "address_87_6_1", null);
+  globalThis.followEvidenceLink("address_83_6", "address_83_6_1", null);
 }
 
 tests {

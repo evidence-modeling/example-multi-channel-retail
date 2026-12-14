@@ -18,8 +18,8 @@ headers {
 }
 
 vars:post-response {
-  address_83_5: req.getUrl()
-  address_83_5_1: res.body?._links?.["ev:open-counter-inquiry"]
+  address_79_5: req.getUrl()
+  address_79_5_1: res.body?._links?.["ev:open-counter-inquiry"]
 }
 
 assert {
@@ -27,7 +27,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_83_4", "address_83_4_1", null);
+  globalThis.followEvidenceLink("address_79_4", "address_79_4_1", null);
 }
 
 tests {

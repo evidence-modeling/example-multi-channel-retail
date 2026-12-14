@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/final-quotations/{{capture_49_8_1}}/purchase-orders
+  url: {{host}}/final-quotations/{{capture_47_8_1}}/purchase-orders
   body: json
   auth: none
 }
@@ -18,7 +18,10 @@ headers {
 }
 
 body:json {
-  {}
+  {
+    "sku": "tea",
+    "unit_price_minor": 950
+  }
 }
 
 assert {

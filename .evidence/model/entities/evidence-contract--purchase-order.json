@@ -29,48 +29,28 @@
       "label": "成交商品",
       "meaning": "成交商品",
       "valueType": "id",
-      "required": false,
-      "source": {
-        "kind": "reference",
-        "entityRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
-        "attribute": "sku"
-      }
+      "required": false
     },
     {
       "name": "unit_price_minor",
       "label": "成交单价（分）",
       "meaning": "成交单价（分）",
       "valueType": "int",
-      "required": false,
-      "source": {
-        "kind": "reference",
-        "entityRef": "3e5ac374-d9a7-5377-9bac-4b31c1774b9e",
-        "attribute": "unit_price_minor"
-      }
+      "required": false
     },
     {
       "name": "selected_skus",
       "label": "选购商品",
       "meaning": "选购商品",
       "valueType": "list",
-      "required": false,
-      "source": {
-        "kind": "reference",
-        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-        "attribute": "selected_skus"
-      }
+      "required": false
     },
     {
       "name": "basket_total_minor",
       "label": "组合成交额（分）",
       "meaning": "组合成交额（分）",
       "valueType": "int",
-      "required": false,
-      "source": {
-        "kind": "reference",
-        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-        "attribute": "basket_total_minor"
-      }
+      "required": false
     }
   ],
   "roleRefs": [

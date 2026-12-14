@@ -18,14 +18,17 @@ headers {
 }
 
 body:json {
-  {}
+  {
+    "sku": "tea",
+    "unit_price_minor": 950
+  }
 }
 
 vars:post-response {
-  capture_87_10_1: res.body?.id
-  address_87_10: req.getUrl()
-  address_87_10_1: res.headers.location
-  identity_87_10: res.body?.id
+  capture_83_10_1: res.body?.id
+  address_83_10: req.getUrl()
+  address_83_10_1: res.headers.location
+  identity_83_10: res.body?.id
 }
 
 assert {
@@ -36,7 +39,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_87_9", "address_87_9_1", "ev:sign-purchase-order", null, {"finalQuotationId":"capture_87_8_1"});
+  globalThis.followEvidenceLink("address_83_9", "address_83_9_1", "ev:sign-purchase-order", null, {"finalQuotationId":"capture_83_8_1"});
 }
 
 tests {

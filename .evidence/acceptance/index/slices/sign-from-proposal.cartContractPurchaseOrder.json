@@ -59,14 +59,6 @@
         "reason": "service-id"
       },
       {
-        "name": "selected_skus",
-        "reason": "service-value"
-      },
-      {
-        "name": "basket_total_minor",
-        "reason": "service-value"
-      },
-      {
         "name": "signed_at",
         "reason": "service-time"
       }
@@ -92,18 +84,6 @@
     ],
     "capabilities": [],
     "channelBasisRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-    "inheritedFields": [
-      {
-        "name": "selected_skus",
-        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-        "attribute": "selected_skus"
-      },
-      {
-        "name": "basket_total_minor",
-        "entityRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-        "attribute": "basket_total_minor"
-      }
-    ],
     "readAllowedRoles": [
       "59a508ab-7eb2-532e-996f-6de929a06d52",
       "a7a243b8-7207-5c83-8243-f3fd17caa3c7"
@@ -161,28 +141,6 @@
         "sourceStepRef": "cart-checkout#sign",
         "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__http__sign__route.sign-from-854e7e15-5c7a-541d-843d-4cb5d68a42ab.9eb1434d-9d8d-5b54-8fb7-931fe424b16c__auth-unauthenticated --env test --bail)"
-      },
-      {
-        "id": "cart-checkout__neg__sign__input-forbidden-field-basket_total_minor",
-        "folder": "30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-basket_total_minor",
-        "origin": "derived",
-        "rule": "input.forbidden_field",
-        "key": "basket_total_minor",
-        "sourceFlowId": "cart-checkout",
-        "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-basket_total_minor --env test --bail)"
-      },
-      {
-        "id": "cart-checkout__neg__sign__input-forbidden-field-selected_skus",
-        "folder": "30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-selected_skus",
-        "origin": "derived",
-        "rule": "input.forbidden_field",
-        "key": "selected_skus",
-        "sourceFlowId": "cart-checkout",
-        "sourceStepRef": "cart-checkout#sign",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/cart-checkout__neg__sign__input-forbidden-field-selected_skus --env test --bail)"
       },
       {
         "id": "cart-checkout__neg__sign__input-forbidden-field-signed_at",
