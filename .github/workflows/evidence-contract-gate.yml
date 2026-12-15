@@ -64,8 +64,8 @@ jobs:
         run: echo "$RUNNER_TEMP/evidence-cli/bin" >> "$GITHUB_PATH"
       - name: Check the model and generated deliverables
         run: |
-          evidence check
-          evidence export --verify
+          evidence check --strict
+          evidence export --verify --strict
   contract-diff:
     runs-on: ubuntu-latest
     needs: model-and-sync

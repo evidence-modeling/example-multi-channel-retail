@@ -71,10 +71,8 @@
       "targetRef": "caed3679-0cee-53a5-a97b-08410f5abe32"
     }
   ],
-  "mode": "draft",
-  "modelDigest": "sha256:3c8f094a436ecf3af2b65d3577684e63d2b5ed25d0483b3eca4afd2e5acd7f28",
+  "modelDigest": "sha256:17ede31f8fd4eb5898348ebbcb62799e817f64f44b6a0517d4af8f01e4748ab5",
   "modelId": "multi-channel-retail",
-  "releaseAuthorized": false,
-  "sourceKey": "../model",
+  "pendingAssumptions": [],
   "status": "synced"
 }
