@@ -31,22 +31,11 @@
       "actorRef": "c7ba9636-e235-5ef9-b04e-7f0214558855",
       "activity": "核定组合价",
       "workObjectRef": "854e7e15-5c7a-541d-843d-4cb5d68a42ab",
-      "basedOn": [
-        "tea",
-        "cup"
-      ],
+      "basedOn": ["tea", "cup"],
       "values": {
-        "sku_ids": [
-          "tea",
-          "cup"
-        ],
-        "selected_skus": [
-          "tea",
-          "cup"
-        ],
-        "basket_total_minor": 1800,
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
+        "sku_ids": ["tea", "cup"],
+        "selected_skus": ["tea", "cup"],
+        "basket_total_minor": 1800
       },
       "asOf": "2026-04-03T09:00:00Z"
     }

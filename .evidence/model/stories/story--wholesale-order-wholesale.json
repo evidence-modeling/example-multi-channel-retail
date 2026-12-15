@@ -22,15 +22,11 @@
       "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
       "activity": "询问批量采购条件",
       "workObjectRef": "129be43c-84c6-58d5-8472-bec9a0383c60",
-      "basedOn": [
-        "tea"
-      ],
+      "basedOn": ["tea"],
       "values": {
         "sku_id": "tea",
         "sku": "tea",
-        "quantity": 50,
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
+        "quantity": 50
       },
       "asOf": "2026-04-03T09:00:00Z"
     },
@@ -40,13 +36,9 @@
       "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
       "activity": "提交首轮报价",
       "workObjectRef": "bc73858b-3167-5fbc-ac3b-826934247dd2",
-      "basedOn": [
-        "inquire"
-      ],
+      "basedOn": ["inquire"],
       "values": {
-        "unit_price_minor": 1100,
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
+        "unit_price_minor": 1100
       },
       "asOf": "2026-04-03T09:00:00Z"
     },
@@ -56,13 +48,9 @@
       "actorRef": "6963f9e2-5109-5870-830b-d00525570fed",
       "activity": "提出还价",
       "workObjectRef": "3b63de4b-407e-58f0-9fa3-2e898837437c",
-      "basedOn": [
-        "initial"
-      ],
+      "basedOn": ["initial"],
       "values": {
-        "unit_price_minor": 900,
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
+        "unit_price_minor": 900
       },
       "asOf": "2026-04-03T09:00:00Z"
     },
@@ -72,13 +60,9 @@
       "actorRef": "8dbeb348-0dc3-56e2-bfe8-5dcabd5a6a39",
       "activity": "确认成交报价",
       "workObjectRef": "caed3679-0cee-53a5-a97b-08410f5abe32",
-      "basedOn": [
-        "counter"
-      ],
+      "basedOn": ["counter"],
       "values": {
-        "unit_price_minor": 950,
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
+        "unit_price_minor": 950
       },
       "asOf": "2026-04-03T09:00:00Z"
     }

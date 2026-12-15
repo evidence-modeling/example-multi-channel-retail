@@ -13,7 +13,6 @@
       "workObjectRef": "9eb1434d-9d8d-5b54-8fb7-931fe424b16c",
       "basedOn": ["wholesale-order-wholesale#final"],
       "values": {
-        "signed_at": "2026-04-03T09:00:00Z",
         "sku": "tea",
         "unit_price_minor": 950
       },
@@ -26,10 +25,7 @@
       "activity": "请支付",
       "workObjectRef": "c9ffb4af-49c8-5844-9ab2-7b73994fd8af",
       "basedOn": ["sign"],
-      "values": {
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
-      },
+      "values": {},
       "asOf": "2026-04-03T09:00:00Z"
     },
     {
@@ -39,9 +35,7 @@
       "activity": "确认支付",
       "workObjectRef": "a7a51170-5d3e-5b01-b3e1-0a8696bbd313",
       "basedOn": ["pay"],
-      "values": {
-        "confirmed_at": "2026-04-03T09:00:00Z"
-      },
+      "values": {},
       "asOf": "2026-04-03T09:00:00Z"
     },
     {
@@ -51,10 +45,7 @@
       "activity": "要求发货",
       "workObjectRef": "e8b2ae2b-b0e5-5efa-8267-de912f8c796c",
       "basedOn": ["sign", "paid"],
-      "values": {
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
-      },
+      "values": {},
       "asOf": "2026-04-03T09:00:00Z"
     },
     {
@@ -64,9 +55,7 @@
       "activity": "确认发货",
       "workObjectRef": "d39986b0-95c6-5834-807c-54ec6ef60ffd",
       "basedOn": ["ship"],
-      "values": {
-        "confirmed_at": "2026-04-03T09:00:00Z"
-      },
+      "values": {},
       "asOf": "2026-04-03T09:00:00Z"
     },
     {
@@ -76,10 +65,7 @@
       "activity": "请签收",
       "workObjectRef": "6a2fe91f-5d04-55bb-9639-48addee84653",
       "basedOn": ["sign", "sent"],
-      "values": {
-        "started_at": "2026-04-03T09:00:00Z",
-        "expired_at": "2026-04-04T09:00:00Z"
-      },
+      "values": {},
       "asOf": "2026-04-03T09:00:00Z"
     },
     {
@@ -89,9 +75,7 @@
       "activity": "确认收货",
       "workObjectRef": "3768b04f-29a2-5e02-bd05-c8297ccec28b",
       "basedOn": ["receive"],
-      "values": {
-        "confirmed_at": "2026-04-03T09:00:00Z"
-      },
+      "values": {},
       "asOf": "2026-04-03T09:00:00Z"
     }
   ],
