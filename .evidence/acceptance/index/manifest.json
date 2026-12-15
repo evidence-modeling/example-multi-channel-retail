@@ -32,7 +32,7 @@
   "model": {
     "id": "multi-channel-retail",
     "name": "多渠道零售",
-    "digest": "sha256:17ede31f8fd4eb5898348ebbcb62799e817f64f44b6a0517d4af8f01e4748ab5",
+    "digest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
     "mediaType": "application/hal+json"
   },
   "env": {
