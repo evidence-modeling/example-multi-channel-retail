@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { execFile } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { text } from 'node:stream/consumers';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
 import { createReferenceServer, fixtureProfiles } from './server.mjs';
 import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
 
@@ -107,7 +107,7 @@ try {
     }
   }
   assert.equal((await send('/__reset', buyer, {})).status, 200);
-  const { stdout } = await promisify(execFile)(
+  const child = spawn(
     process.execPath,
     [
       'apps/cli/dist/cli.js',
@@ -120,16 +120,31 @@ try {
     ],
     {
       cwd: root,
-      maxBuffer: 16 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'inherit'],
       env: {
         ...process.env,
         EVIDENCE_ACCEPTANCE_AUTH_PROFILES: JSON.stringify(fixtureProfiles()),
       },
     },
   );
+  const [[code, signal], stdout] = await Promise.all([
+    once(child, 'close'),
+    text(child.stdout),
+  ]);
   const report = JSON.parse(stdout);
+  const validation = report.suites?.[0]?.validation?.data;
+  assert.equal(
+    code,
+    0,
+    `Acceptance exited with ${code ?? signal}: ${report.error ?? validation?.conclusion}`,
+  );
   assert.equal(report.passed, true);
+  assert.equal(validation.conclusion, 'passed');
+  assert.equal(validation.coverage.executed, validation.coverage.required);
+  assert.equal(validation.coverage.passed, validation.coverage.required);
   const steps = report.suites.flatMap((suite) => suite.steps);
+  assert.equal(projection.flows.length, 110);
+  assert.equal(steps.length, 1255);
   assert.deepEqual(
     new Set(steps.map(({ flow }) => flow)),
     new Set(projection.flows.map(({ id }) => id)),
@@ -172,10 +187,6 @@ try {
   console.log(
     `PASS: multi-channel-retail (${projection.flows.length} flows, ${steps.length} HTTP steps)`,
   );
-} catch (error) {
-  if (error.stdout || error.stderr)
-    console.error(error.stdout ?? '', error.stderr ?? '');
-  throw error;
 } finally {
   await new Promise((resolve) => server.close(resolve));
 }
