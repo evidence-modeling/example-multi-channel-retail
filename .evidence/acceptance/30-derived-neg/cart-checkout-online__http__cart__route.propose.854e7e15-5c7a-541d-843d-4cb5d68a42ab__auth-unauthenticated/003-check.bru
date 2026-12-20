@@ -28,6 +28,7 @@ assert {
   res.status: eq 401
   res.body?.code: eq "auth.unauthenticated"
   res.body?.status: eq 401
+  res.body?.type: eq "https://evidence.local/problems/auth.unauthenticated"
 }
 
 tests {

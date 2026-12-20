@@ -21,6 +21,7 @@ assert {
   res.status: eq 404
   res.body?.code: eq "resource.missing"
   res.body?.status: eq 404
+  res.body?.type: eq "https://evidence.local/problems/resource.missing"
 }
 
 tests {

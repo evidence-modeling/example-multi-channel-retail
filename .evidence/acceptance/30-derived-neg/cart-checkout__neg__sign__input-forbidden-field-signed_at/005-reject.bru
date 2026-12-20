@@ -34,6 +34,7 @@ assert {
   res.body?.errors?.[0]?.code: eq "input.forbiddenField"
   res.body?.errors?.[0]?.pointer: eq "/signed_at"
   res.body?.status: eq 422
+  res.body?.type: eq "https://evidence.local/problems/input.forbiddenField"
 }
 
 tests {

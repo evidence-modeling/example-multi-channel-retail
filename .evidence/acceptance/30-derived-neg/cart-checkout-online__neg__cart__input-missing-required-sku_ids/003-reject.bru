@@ -27,6 +27,7 @@ assert {
   res.body?.errors?.[0]?.code: eq "input.invalid"
   res.body?.errors?.[0]?.pointer: eq "/sku_ids"
   res.body?.status: eq 422
+  res.body?.type: eq "https://evidence.local/problems/input.invalid"
 }
 
 tests {

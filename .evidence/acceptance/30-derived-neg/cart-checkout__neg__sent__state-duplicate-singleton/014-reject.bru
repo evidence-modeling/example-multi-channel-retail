@@ -25,6 +25,7 @@ assert {
   res.status: eq 409
   res.body?.code: eq "state.conflict"
   res.body?.status: eq 409
+  res.body?.type: eq "https://evidence.local/problems/state.conflict"
 }
 
 tests {

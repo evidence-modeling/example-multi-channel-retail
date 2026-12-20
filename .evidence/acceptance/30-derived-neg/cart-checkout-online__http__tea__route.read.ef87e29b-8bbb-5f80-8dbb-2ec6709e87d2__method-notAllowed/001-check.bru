@@ -25,6 +25,7 @@ assert {
   res.status: eq 405
   res.body?.code: eq "route.methodNotAllowed"
   res.body?.status: eq 405
+  res.body?.type: eq "https://evidence.local/problems/route.methodNotAllowed"
 }
 
 tests {

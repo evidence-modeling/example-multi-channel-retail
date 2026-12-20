@@ -25,6 +25,7 @@ assert {
   res.status: eq 403
   res.body?.code: eq "role.forbidden"
   res.body?.status: eq 403
+  res.body?.type: eq "https://evidence.local/problems/role.forbidden"
 }
 
 tests {
