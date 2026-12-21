@@ -119,12 +119,11 @@
     }
   },
   "kind": "ImplementationProtocol",
-  "schemaVersion": 1,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
     "modelId": "multi-channel-retail",
-    "planDigest": "sha256:036cefa12695aade4143b291dcc92310810ea07de38913cacad4ea3157478350",
+    "planDigest": "sha256:5a2bd58d989f8bcacfd80d3321a1f992822172ac55a3c9895390103f871d3272",
     "policyDigest": "sha256:87b70d4933327fc23bba3313d91ab8797701fdb717facd1c36869c91c987b4a9"
   }
 }

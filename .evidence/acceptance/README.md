@@ -1,6 +1,6 @@
 # Bruno acceptance
 
-Plan digest `sha256:036cefa12695aade4143b291dcc92310810ea07de38913cacad4ea3157478350`. The collection runs with official Bruno CLI 4.3.0 in its safe sandbox.
+Plan digest `sha256:5a2bd58d989f8bcacfd80d3321a1f992822172ac55a3c9895390103f871d3272`. The collection runs with official Bruno CLI 4.3.0 in its safe sandbox.
 
 Pass `--env-var "host=$BRUNO_TEST_HOST"` to target a different test service origin. Set `BRUNO_TEST_HOST` to that origin, for example `http://127.0.0.1:8080`. Evidence manages `environments/test.bru` and its business clocks.
 
@@ -42,4 +42,5 @@ Use tier commands when the test environment provides per-flow isolation.
 - Location and generated identity checks in Bruno cover conventional ASCII HTTP(S) hostnames and dotted-decimal IPv4. Full URL semantics, including IPv6, internationalized or escaped hostnames, and noncanonical address syntax, require formal acceptance.
 - Request counts cover plan-mapped requests. The collection can also contain auxiliary summary checks.
 
-Use the failed request name and its assertion to locate the occurrence. From the project root, open `.evidence/delivery/implementation/manifest.json` to find cards with runnable prefixes and negative cases. `.evidence/delivery/implementation/triage.json` lists common failure causes.
+For client verification, read interaction-acceptance.json and copy client-binding.example.json outside the managed directory into the client project. Set kind to ClientBinding, supply build identity and locators, and check stable IDs after each export. Keep credentials separate.
+Use the failed request name and its assertion to locate the occurrence. From the project root, open `.evidence/delivery/implementation/manifest.json` to find a capability's slice key. Look up that key under `bySlice` in `bruno-tool-binding.json` for runnable prefixes and negative cases. `.evidence/delivery/implementation/triage.json` lists common failure causes.

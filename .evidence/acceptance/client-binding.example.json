@@ -1,0 +1,1208 @@
+{
+  "data": {
+    "bindings": [
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e07b41802d858836567c85f4eeef8253720f9a13f0aaf81f7f56232629b8f8aa"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-9edb0f8a52b3887fd326fe42f7bcb76b26c0d80aac70530b858294ab5bbdc12a",
+        "inputs": [],
+        "interactionId": "interaction-9799fdbbd7a97cf7a7022b1f3eed58920d9381993b6ff9cf2eac3700c744c8c2",
+        "observations": [],
+        "occurrenceId": "overdue-refund#refund"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bb6570d761a6d53391c78725328c65ee0badbefe718aeec7fd16ae8537b0059d"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-9edb0f8a52b3887fd326fe42f7bcb76b26c0d80aac70530b858294ab5bbdc12a",
+        "inputs": [],
+        "interactionId": "interaction-9799fdbbd7a97cf7a7022b1f3eed58920d9381993b6ff9cf2eac3700c744c8c2",
+        "observations": [],
+        "occurrenceId": "overdue-refund#refund"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-04b854917c1fff52be223e22d2526a0ce6146af7f6b956792f53ba1418c10ad2"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-9edb0f8a52b3887fd326fe42f7bcb76b26c0d80aac70530b858294ab5bbdc12a",
+        "inputs": [],
+        "interactionId": "interaction-9799fdbbd7a97cf7a7022b1f3eed58920d9381993b6ff9cf2eac3700c744c8c2",
+        "observations": [],
+        "occurrenceId": "overdue-refund#refund"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-90be7057962f5d749351f4fe480836e8439852c7e1e46cb4d96496d7cd2d6447"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-e8ecb421d8a185583727b69af46c1deb24189aaea2effb4d7d9f9d884e6dded4",
+        "inputs": [],
+        "interactionId": "interaction-5714cc7d082c9e42a78b1193bee70618541647cea04e1181d6fbe4b2c899c5ea",
+        "observations": [],
+        "occurrenceId": "wholesale-order#received"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2154776154179d97e52efb24257743899df98aae4ed848cc3e83dd0641b21dde"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-e8ecb421d8a185583727b69af46c1deb24189aaea2effb4d7d9f9d884e6dded4",
+        "inputs": [],
+        "interactionId": "interaction-f801eed82cd9e751980a4f7ff8059b2853f1611ae87e08d2befeccf5bcb6168f",
+        "observations": [],
+        "occurrenceId": "cart-checkout#received"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bb8d34062c0eb346f58316aa2f0e1b3dbf57375ce986c43e1b7e00b50c5bec6d"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-e8ecb421d8a185583727b69af46c1deb24189aaea2effb4d7d9f9d884e6dded4",
+        "inputs": [],
+        "interactionId": "interaction-f801eed82cd9e751980a4f7ff8059b2853f1611ae87e08d2befeccf5bcb6168f",
+        "observations": [],
+        "occurrenceId": "cart-checkout#received"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f2a7dc0cc885a095a74ada64a7de3d97e4943293cb96a86d901c488cdb5ce0c0"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-e8ecb421d8a185583727b69af46c1deb24189aaea2effb4d7d9f9d884e6dded4",
+        "inputs": [],
+        "interactionId": "interaction-f801eed82cd9e751980a4f7ff8059b2853f1611ae87e08d2befeccf5bcb6168f",
+        "observations": [],
+        "occurrenceId": "cart-checkout#received"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-5a23c1d050517bc56fb3d12d9703522c823d941354dda98dc1c7d3b4623732e6"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-2727514240083028a91954c4fd1f1030477a361f3dc2a605467cf46ff6de0978",
+        "observations": [],
+        "occurrenceId": "wholesale-order#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-181bd7c24342b145fd5b9658e3edf78e98b4b50726cada89d3a949ba0f101fba"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-2727514240083028a91954c4fd1f1030477a361f3dc2a605467cf46ff6de0978",
+        "observations": [],
+        "occurrenceId": "wholesale-order#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0500ed268c3c05e8c728047fa15b528b17ac62ef3aa2b021326509131181afc7"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-2727514240083028a91954c4fd1f1030477a361f3dc2a605467cf46ff6de0978",
+        "observations": [],
+        "occurrenceId": "wholesale-order#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2734ec3591d6f5260a25d796265bbec05d59e7667e309bb8e64f100463a27e75"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-5e90c5985bedc456d0efc227ecfc673fe0e9f8e12d7c7895e3dce4e085f1ffaa",
+        "observations": [],
+        "occurrenceId": "wholesale-order#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-87e2d7df93cf31ebf043e3f1cae3ee43693c75d4529618f19c00abfa43a78679"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-d0ce53996a2d7453c5e932aa9d36652d933876bdd2bf620705cdbd4e2eedbd6e",
+        "observations": [],
+        "occurrenceId": "cart-checkout#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-391b9f5ef9228ea4f78c3efe486fde6b710d1247ac511e7963d9642d08c46ca2"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-d0ce53996a2d7453c5e932aa9d36652d933876bdd2bf620705cdbd4e2eedbd6e",
+        "observations": [],
+        "occurrenceId": "cart-checkout#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d0fa2889029cf5ba534be9faa0310ab66483af8f32c77efa764c206c772ae14f"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-04cdfae4de8bd06fd3530f3a76fbe527b6737e5c4d7f31bd07ba3ad8812ad498",
+        "inputs": [],
+        "interactionId": "interaction-d0ce53996a2d7453c5e932aa9d36652d933876bdd2bf620705cdbd4e2eedbd6e",
+        "observations": [],
+        "occurrenceId": "cart-checkout#paid"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3b56ac2be9bb6d47b8bf4fef5c94d1abdc0a8234d26afee71a5ba3803d3412a0"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-c364bab1a43f9b485a83e254c977136b76afb3797c0f4b1976a8b82043d0abc0",
+        "inputs": [],
+        "interactionId": "interaction-16ae069e10681f05186bfec059ddb421cf87911b75c0c2a2a41afbfd8d2ab741",
+        "observations": [],
+        "occurrenceId": "wholesale-order#sent"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-69b4665d2e9f81d2614c7f7b4ebde26d8e36248fad3df040aff78b5a25676c50"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-c364bab1a43f9b485a83e254c977136b76afb3797c0f4b1976a8b82043d0abc0",
+        "inputs": [],
+        "interactionId": "interaction-2261f17e01a76994b6128894661719219dd83c865643c2032756621e01a9b9e1",
+        "observations": [],
+        "occurrenceId": "cart-checkout#sent"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-9e2c80350b92d51b72560536dfb0a42b9f27beaf58d9e15c9e833c44e9491842"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-c364bab1a43f9b485a83e254c977136b76afb3797c0f4b1976a8b82043d0abc0",
+        "inputs": [],
+        "interactionId": "interaction-2261f17e01a76994b6128894661719219dd83c865643c2032756621e01a9b9e1",
+        "observations": [],
+        "occurrenceId": "cart-checkout#sent"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e01a93eef9425ef4d940acb08f9ce32c4a8227e14394ca319bf9ddadd424f054"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-c364bab1a43f9b485a83e254c977136b76afb3797c0f4b1976a8b82043d0abc0",
+        "inputs": [],
+        "interactionId": "interaction-2261f17e01a76994b6128894661719219dd83c865643c2032756621e01a9b9e1",
+        "observations": [],
+        "occurrenceId": "cart-checkout#sent"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-444be47500759522e3493788a9dc966bf611485854b9557ee9aa7f572e288e6f"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-7cb4ac5de408469f03390cf75b2698bb31a27ac69b8c7eb2420ee312c5d08385",
+        "inputs": [],
+        "interactionId": "interaction-7b979f634789535f3a6754fdfc4ca1e04866e7e7459f4e975e389694361fef30",
+        "observations": [],
+        "occurrenceId": "overdue-refund#refunded"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-143f2e897ea3a78ca6e238a77d1f345a1c14780daa40d681e55234a0f16032ac"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-7cb4ac5de408469f03390cf75b2698bb31a27ac69b8c7eb2420ee312c5d08385",
+        "inputs": [],
+        "interactionId": "interaction-7b979f634789535f3a6754fdfc4ca1e04866e7e7459f4e975e389694361fef30",
+        "observations": [],
+        "occurrenceId": "overdue-refund#refunded"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-02bd157d96c6f53a1825736f16d4562efc17145f0cbed4c535506230679c88ab"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-7cb4ac5de408469f03390cf75b2698bb31a27ac69b8c7eb2420ee312c5d08385",
+        "inputs": [],
+        "interactionId": "interaction-7b979f634789535f3a6754fdfc4ca1e04866e7e7459f4e975e389694361fef30",
+        "observations": [],
+        "occurrenceId": "overdue-refund#refunded"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-34f41a74da29083653c784f206e23e0273868647fe55d61c6afbf5dcf93f0921"
+        ],
+        "flowId": "wholesale-order-wholesale",
+        "implementationTaskRef": "implementation-task-baa414a05440ca711b054072e4664c4cc332f3c54f940948936ffca4f05555c0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku_id"
+          }
+        ],
+        "interactionId": "interaction-74ea779fd6ada3899fbaf0f838a19cf81239d0eedf0a0b1f104aea6df13a03f2",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bd758db087c6ca9c96608e23bf3ba6f7fb83cf9bed14d5ef367bab9d1e52aef2"
+        ],
+        "flowId": "read.context-wholesale-699913e541b4",
+        "implementationTaskRef": "implementation-task-baa414a05440ca711b054072e4664c4cc332f3c54f940948936ffca4f05555c0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku_id"
+          }
+        ],
+        "interactionId": "interaction-74ea779fd6ada3899fbaf0f838a19cf81239d0eedf0a0b1f104aea6df13a03f2",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-127c82e24ebaedb5631f0e0b6206429481c811f2c304a06ca380dca28eea98e2"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-baa414a05440ca711b054072e4664c4cc332f3c54f940948936ffca4f05555c0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku_id"
+          }
+        ],
+        "interactionId": "interaction-ecf4d9aa78166634539a90886f1983bfc76dbfa9bdbe47547a38759b8efa7e96",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3d48236c8281244fade0418876440f25829815f59b572774cc375f21b995f70f"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-baa414a05440ca711b054072e4664c4cc332f3c54f940948936ffca4f05555c0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku_id"
+          }
+        ],
+        "interactionId": "interaction-ecf4d9aa78166634539a90886f1983bfc76dbfa9bdbe47547a38759b8efa7e96",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-1a138ab75740e12ae2f6b2a06327d08e7d239a96cc4e5d447b2b4add5b382d39"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-baa414a05440ca711b054072e4664c4cc332f3c54f940948936ffca4f05555c0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku_id"
+          }
+        ],
+        "interactionId": "interaction-ecf4d9aa78166634539a90886f1983bfc76dbfa9bdbe47547a38759b8efa7e96",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-229adfab641872cf9bf70fc4329264c3cb408d29983ebf33825827cd25f33fc8"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-baa414a05440ca711b054072e4664c4cc332f3c54f940948936ffca4f05555c0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku_id"
+          }
+        ],
+        "interactionId": "interaction-ecf4d9aa78166634539a90886f1983bfc76dbfa9bdbe47547a38759b8efa7e96",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ff15bc6d6393a13dacbb7dd2b1e4df0ba94234873f5bcd5709f80a8b7df9dcb7"
+        ],
+        "flowId": "wholesale-order-wholesale",
+        "implementationTaskRef": "implementation-task-99bc785b7f8ff187370132fa803bf3a575e9765847d58308cdddd771016cbb14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-867cf6feba1e873b57e18743c01181975e106a964e6afaee0d12be15547be815",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#counter"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-88db60dc69d3acfaa79e3532ef74775a00ac02a93724f4352d4bfc9129dbd504"
+        ],
+        "flowId": "read.context-wholesale-699913e541b4",
+        "implementationTaskRef": "implementation-task-99bc785b7f8ff187370132fa803bf3a575e9765847d58308cdddd771016cbb14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-867cf6feba1e873b57e18743c01181975e106a964e6afaee0d12be15547be815",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#counter"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-79e9e3799d0bec0d3358f36399a8366046b46bfe5d95b061fac97644a274e610"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-99bc785b7f8ff187370132fa803bf3a575e9765847d58308cdddd771016cbb14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-bd118e1e9b8aa801f41ddc0a8bed91407693dd24ac38e952e5f02b30b9ebacb8",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#counter"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-48d8d1dd846852be30ac701abe76d1545657605203eb321686a1eaa5594068a4"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-99bc785b7f8ff187370132fa803bf3a575e9765847d58308cdddd771016cbb14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-bd118e1e9b8aa801f41ddc0a8bed91407693dd24ac38e952e5f02b30b9ebacb8",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#counter"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ffbac2679af327319540922047619b3412ad3bac5f6da918bbd30683757fe76a"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-99bc785b7f8ff187370132fa803bf3a575e9765847d58308cdddd771016cbb14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-bd118e1e9b8aa801f41ddc0a8bed91407693dd24ac38e952e5f02b30b9ebacb8",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#counter"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-7a9bc641e3030bc64f99d881a4e32a3c6ff5b3462a83cc6780d6d9573e78f338"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-99bc785b7f8ff187370132fa803bf3a575e9765847d58308cdddd771016cbb14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-bd118e1e9b8aa801f41ddc0a8bed91407693dd24ac38e952e5f02b30b9ebacb8",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#counter"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4eca36a63b505937895d8428847e28dd631bad924da6ed5ab202c56f317e6bb6"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-1ee630119c83bed54a1bdb44465233fa182203dcd932a58bdf6b84f04cceaff9",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-458de6af052e0915fbda6b88fbf68674efd5b6f4702fd2a413b82f74ed7fdb60"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-1ee630119c83bed54a1bdb44465233fa182203dcd932a58bdf6b84f04cceaff9",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-c0bf53510303708d0ca6badfcca2d7eddbef0af6035f5c26e9321f4f3c0a96f8"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-1ee630119c83bed54a1bdb44465233fa182203dcd932a58bdf6b84f04cceaff9",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b65e8850bd1f4c9a6dc7d1b423520c5fb896dbd39a16ff8e32f34d1be1e16489"
+        ],
+        "flowId": "cart-checkout-online",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-999f36ea89d52216bde346707cf290d022da757c692fa4059ceeb327677ab4e8",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d68442fa05ffbb063a1d5fed4d50968666ce554d8ce824c170c47b6d06e4b37a"
+        ],
+        "flowId": "read.catalog-products",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-999f36ea89d52216bde346707cf290d022da757c692fa4059ceeb327677ab4e8",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-c0014a7ed57bc6297bcfe8cf4b530018aeb3a706de2db252c2b03c6f1f333f36"
+        ],
+        "flowId": "read.context-catalog-6bcd83a298c8",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-999f36ea89d52216bde346707cf290d022da757c692fa4059ceeb327677ab4e8",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d75eb61062fcf031678d58784d6a014d204a866bcf9ce5e734d360f6f6105ed5"
+        ],
+        "flowId": "read.context-online-6bcd83a298c8",
+        "implementationTaskRef": "implementation-task-0f9831ea42ac6892401709d1003410fdda383d5b7535d321292904a5058260f2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku_ids"
+          }
+        ],
+        "interactionId": "interaction-999f36ea89d52216bde346707cf290d022da757c692fa4059ceeb327677ab4e8",
+        "observations": [],
+        "occurrenceId": "cart-checkout-online#cart"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-39b6c23864d8e6fb93e8950836ec112f1b6f9859424370cdccd48c1bde24150f"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-e7c0b72905b21d157299d7191e2466904871e1a3080e12739925f6a7bcd6829b",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-06a1222b2e8e0cf03cdd12517e2858f922e06ed976768d7344f71d823bca571e",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#initial"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-7524879c25b13be0b23942a3c6f50318acf060ca79a2ec45bac71f3951ec7ab0"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-e7c0b72905b21d157299d7191e2466904871e1a3080e12739925f6a7bcd6829b",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-06a1222b2e8e0cf03cdd12517e2858f922e06ed976768d7344f71d823bca571e",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#initial"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-571f821da03609780ecf1ccf6e0aae2637d8d0109f55c4bc0d4035c90795ae9f"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-e7c0b72905b21d157299d7191e2466904871e1a3080e12739925f6a7bcd6829b",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-06a1222b2e8e0cf03cdd12517e2858f922e06ed976768d7344f71d823bca571e",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#initial"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6f61a3d0b0a0e731074da2cdf7cdbbf23e5d22dd7834fa7185ff960d0227e493"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-e7c0b72905b21d157299d7191e2466904871e1a3080e12739925f6a7bcd6829b",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-06a1222b2e8e0cf03cdd12517e2858f922e06ed976768d7344f71d823bca571e",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#initial"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d391e0bdf1848107e1075c208efdd164a1c7cdff0a9c68d2606223ebe6b59971"
+        ],
+        "flowId": "wholesale-order-wholesale",
+        "implementationTaskRef": "implementation-task-e7c0b72905b21d157299d7191e2466904871e1a3080e12739925f6a7bcd6829b",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-64410ab72866b501731ac559e9a3c54828557eac280f076f4d2276521715aa55",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#initial"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2c09007477b34b41a20492164df441ce0a7cf891d8302ec5bc6e3c657e0d2df5"
+        ],
+        "flowId": "read.context-wholesale-699913e541b4",
+        "implementationTaskRef": "implementation-task-e7c0b72905b21d157299d7191e2466904871e1a3080e12739925f6a7bcd6829b",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-64410ab72866b501731ac559e9a3c54828557eac280f076f4d2276521715aa55",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#initial"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0db72f68c664fcad95a3ca0d2d7836a8c133d85249d2b4f9271913641d01201c"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-c42cbe4c3642af1ba13309d8b459d902533fccc57d961b1d6669204501433c14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-23b887f1d482833a4feaaaee3c949351dc4e3bd65ef1cf30368b76113021249d",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#final"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-9f356ec4e7dafcc3a511231ba4d9ff22fbbca78181d991d7d1cbc7f346e4d0c5"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-c42cbe4c3642af1ba13309d8b459d902533fccc57d961b1d6669204501433c14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-23b887f1d482833a4feaaaee3c949351dc4e3bd65ef1cf30368b76113021249d",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#final"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-9e229706ced1a2a7375071beb3062c27257e302da20e182c98a37320ab8b6ccf"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-c42cbe4c3642af1ba13309d8b459d902533fccc57d961b1d6669204501433c14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-23b887f1d482833a4feaaaee3c949351dc4e3bd65ef1cf30368b76113021249d",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#final"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-052571a9bcc102ffef5e1955f7a702c6cf3b3e67303bf0971a5d0140a7826157"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-c42cbe4c3642af1ba13309d8b459d902533fccc57d961b1d6669204501433c14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-23b887f1d482833a4feaaaee3c949351dc4e3bd65ef1cf30368b76113021249d",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#final"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-33634f34a9dd51f63b76ffc87285f2a6e96135e1f2c1ca1544f94336ba827128"
+        ],
+        "flowId": "wholesale-order-wholesale",
+        "implementationTaskRef": "implementation-task-c42cbe4c3642af1ba13309d8b459d902533fccc57d961b1d6669204501433c14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-6c34c2247386270edf4e0cab2adca8299f96e247bf8488f4eb0096401d61a848",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#final"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6d19821dc7be86bccd11049f2a1acedac2beae3e84f9f00116ac3c483aa3a0e2"
+        ],
+        "flowId": "read.context-wholesale-699913e541b4",
+        "implementationTaskRef": "implementation-task-c42cbe4c3642af1ba13309d8b459d902533fccc57d961b1d6669204501433c14",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-6c34c2247386270edf4e0cab2adca8299f96e247bf8488f4eb0096401d61a848",
+        "observations": [],
+        "occurrenceId": "wholesale-order-wholesale#final"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-067480398966d57afd1cd0d17adbd2e024bb31f9d20af62031cfcc775e741ba4"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-da32e7425c13200fd4c056409656d01cf7068079e680104b59e6501fa9210851",
+        "inputs": [],
+        "interactionId": "interaction-782360f1bb72df0f3575832ebcd335d5dcfaf7ec1586f28248b26dfa79faca56",
+        "observations": [],
+        "occurrenceId": "wholesale-order#receive"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a6b7949ddcff362f28f73cc36245683f50d199c4f79fc4e22a9b0b9878f10077"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-da32e7425c13200fd4c056409656d01cf7068079e680104b59e6501fa9210851",
+        "inputs": [],
+        "interactionId": "interaction-deb1dc641dbda9f72ef55f2faeda5f1fa012213260e9f37b88d1caaa25268023",
+        "observations": [],
+        "occurrenceId": "cart-checkout#receive"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8d2db85bf3077394ae084136c3b127b9c28a053e5e7a6eec4af134a3646c7e9a"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-da32e7425c13200fd4c056409656d01cf7068079e680104b59e6501fa9210851",
+        "inputs": [],
+        "interactionId": "interaction-deb1dc641dbda9f72ef55f2faeda5f1fa012213260e9f37b88d1caaa25268023",
+        "observations": [],
+        "occurrenceId": "cart-checkout#receive"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3389dbc02b9f3d06935993254f82dadd6e502cc3fe331c29842258ad784d857b"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-da32e7425c13200fd4c056409656d01cf7068079e680104b59e6501fa9210851",
+        "inputs": [],
+        "interactionId": "interaction-deb1dc641dbda9f72ef55f2faeda5f1fa012213260e9f37b88d1caaa25268023",
+        "observations": [],
+        "occurrenceId": "cart-checkout#receive"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-53045fe771f099cf1ee1ad6975882b5b79bdf23ad30d89be38bec388956cc0fc"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-1bb646fb0b692b33ef39e14709cfb5c70a61448514425b5c77cc8b84d54692f4",
+        "observations": [],
+        "occurrenceId": "cart-checkout#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-432dd4f65b9f8e159638655f42616e598f31608e6eb5c49e99f5944a375ec921"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-1bb646fb0b692b33ef39e14709cfb5c70a61448514425b5c77cc8b84d54692f4",
+        "observations": [],
+        "occurrenceId": "cart-checkout#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-90d19916d4734f0898b972bac577dd97c24429a247107c56636583a798f02d42"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-1bb646fb0b692b33ef39e14709cfb5c70a61448514425b5c77cc8b84d54692f4",
+        "observations": [],
+        "occurrenceId": "cart-checkout#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-77f34bed59830a6a5e8d2efba91f9139824faf3e0c8af6e044401a1f556578bb"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-5eea71054a39db36d1e0aa6e5945630caf5200938ad161df96e48b1832496487",
+        "observations": [],
+        "occurrenceId": "wholesale-order#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-18b3e0a933692276942effd0e5ebf707c0162f9a83fe526ff112a27c9846d8cb"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-c2ff4ac231f6684bb0c1be7e46df3e8c3d9566a693b9b9b46cb6c2e9b3328a53",
+        "observations": [],
+        "occurrenceId": "wholesale-order#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b52568efbbefab513a17a84d4c89446813d312281dc110b35d4f756e37d4e852"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-c2ff4ac231f6684bb0c1be7e46df3e8c3d9566a693b9b9b46cb6c2e9b3328a53",
+        "observations": [],
+        "occurrenceId": "wholesale-order#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-985ff3409a7304501a5a081d7bd5ebf2187fd55c820901d52f4059ce644494ec"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-229e033438987ccdbfef3718a529f992eafefeb359b04f36d65c0d29ade51f42",
+        "inputs": [],
+        "interactionId": "interaction-c2ff4ac231f6684bb0c1be7e46df3e8c3d9566a693b9b9b46cb6c2e9b3328a53",
+        "observations": [],
+        "occurrenceId": "wholesale-order#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-222ace499754184209df88b38b1c5f329114ac8d284e3c8a8d5b12c4ecd89230"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-0d1a9a1af25fe36dc7c1558b3536338a046358ba68efd15d181bfd0866e81578",
+        "observations": [],
+        "occurrenceId": "wholesale-order#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-35595458d4a049071f43ee68e1c39b92fddb6cebbbaac61bb6d93b0d8998c13a"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-0d1a9a1af25fe36dc7c1558b3536338a046358ba68efd15d181bfd0866e81578",
+        "observations": [],
+        "occurrenceId": "wholesale-order#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-98f0da5402e7105cbfec6919b373ebbcbbd273bc204371e5de67f9b7f3fedcbf"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-0d1a9a1af25fe36dc7c1558b3536338a046358ba68efd15d181bfd0866e81578",
+        "observations": [],
+        "occurrenceId": "wholesale-order#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b148f26e27cd5098b896d7d9babaa711b3bf8d74d37086935573c1e7e87e46cf"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-26611dca926f7d4c494ef5f2e5ed13634a414f96ca71e2b90cd56c8a16faac62",
+        "observations": [],
+        "occurrenceId": "cart-checkout#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-ae48d0371dba575256aa7646739c95e69bf797780d3b97166e9b75bc0f752fc7"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-26611dca926f7d4c494ef5f2e5ed13634a414f96ca71e2b90cd56c8a16faac62",
+        "observations": [],
+        "occurrenceId": "cart-checkout#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-87faca6b2149ac831732c9faadec8e17211624752b11ea3cac1c9d1d48c45d50"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-26611dca926f7d4c494ef5f2e5ed13634a414f96ca71e2b90cd56c8a16faac62",
+        "observations": [],
+        "occurrenceId": "cart-checkout#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f9833cd05816f7558ee9486ebae870d9e0568c661478fe1274a5845c1e5d378a"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-c8b4f35c693c1186c7de8b6b91daea67bef5198d2d274938d9853d6fae8b50cb",
+        "inputs": [],
+        "interactionId": "interaction-c544d5c805133a737a7ca57d3969de3fa4d173207790fa31d7c43a74a7bb7051",
+        "observations": [],
+        "occurrenceId": "wholesale-order#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3e6965e7ae70d6c556cfeb93d849dfab0e88340f74cd0a2f758e04c22e832aaa"
+        ],
+        "flowId": "cart-checkout",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/basket_total_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/selected_skus"
+          }
+        ],
+        "interactionId": "interaction-05f089f62d3cb5dc5132b9d988fac97e97fbf4396e47012e2fe6277b3c5a886b",
+        "observations": [],
+        "occurrenceId": "cart-checkout#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3f76e3af51f9cd2d9d8a02e94cac45a8d2522c9eb90cd6e25b9fc9abd1b489bb"
+        ],
+        "flowId": "read.context-online-e021cafa7277",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/basket_total_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/selected_skus"
+          }
+        ],
+        "interactionId": "interaction-05f089f62d3cb5dc5132b9d988fac97e97fbf4396e47012e2fe6277b3c5a886b",
+        "observations": [],
+        "occurrenceId": "cart-checkout#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6c10be3dc593795f7a3af9adb5f3d90ef985662c27b24e4c67d1cb97883f9e2a"
+        ],
+        "flowId": "read.context-purchases-e021cafa7277",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/basket_total_minor"
+          },
+          {
+            "locator": null,
+            "pointer": "/selected_skus"
+          }
+        ],
+        "interactionId": "interaction-05f089f62d3cb5dc5132b9d988fac97e97fbf4396e47012e2fe6277b3c5a886b",
+        "observations": [],
+        "occurrenceId": "cart-checkout#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-21149fdfc92ec01f4c9b908286a2b8c71caaf8f639da73429cbc4a30e805be3e"
+        ],
+        "flowId": "wholesale-order",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-28b7d72ad427ed22bde5e99bc8d6a626dc0ed8eff6f9a4957a34a191af5fa013",
+        "observations": [],
+        "occurrenceId": "wholesale-order#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-51b4510c2ea3fe4cac740e51d8076c4de859499f111f4c16ed8ee8675fcbe500"
+        ],
+        "flowId": "overdue-refund",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-c227ea358e8470bdcb1b5525b3dcbbf750ed1d1a8cadc4fe0ba448e6d24611db",
+        "observations": [],
+        "occurrenceId": "wholesale-order#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f1c41452bdf2e7e4080a8e5ea2972d869518249b368f40ca6763e789f08531bb"
+        ],
+        "flowId": "read.context-purchases-e33271286f0c",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-c227ea358e8470bdcb1b5525b3dcbbf750ed1d1a8cadc4fe0ba448e6d24611db",
+        "observations": [],
+        "occurrenceId": "wholesale-order#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-319b55f87f66b227a5ea6b6aa616ad81fa069ece3c0051a02ae6edd98107dbc7"
+        ],
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "implementationTaskRef": "implementation-task-f8efdd999480238465735fdd9528774ae13f104e3ce228b1cf0d7a9269e5f10c",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-c227ea358e8470bdcb1b5525b3dcbbf750ed1d1a8cadc4fe0ba448e6d24611db",
+        "observations": [],
+        "occurrenceId": "wholesale-order#sign"
+      }
+    ],
+    "build": null,
+    "identity": null,
+    "platform": null,
+    "ready": null,
+    "specificationDigest": "sha256:8fbc2379e0ba5c0dd97e0e6f72baac7f6933e063711ecac38ed4ebfeaf1a56bb"
+  },
+  "kind": "ClientBindingTemplate",
+  "source": {
+    "kind": "workspace",
+    "modelDigest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
+    "modelId": "multi-channel-retail",
+    "policyDigest": "sha256:87b70d4933327fc23bba3313d91ab8797701fdb717facd1c36869c91c987b4a9"
+  }
+}

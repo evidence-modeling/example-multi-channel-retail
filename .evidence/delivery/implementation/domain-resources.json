@@ -1,6 +1,5 @@
 {
   "data": {
-    "bindingIndex": "bruno-tool-binding.json",
     "reads": [
       {
         "allowedRoles": [
@@ -403,7 +402,7 @@
         "sliceKey": "cap-read-route-read-ff79329a-d50e-52c1-8dc2--0a0d10f5c0cced4e25e1316698b011f44aff33af129ae96d79ab899c6da724cc"
       }
     ],
-    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries. When isolation is manual, run one folder at a time.",
+    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries.",
     "seeds": [
       {
         "captures": {},
@@ -688,12 +687,11 @@
     ]
   },
   "kind": "ImplementationDomainResources",
-  "schemaVersion": 2,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
     "modelId": "multi-channel-retail",
-    "planDigest": "sha256:036cefa12695aade4143b291dcc92310810ea07de38913cacad4ea3157478350",
+    "planDigest": "sha256:5a2bd58d989f8bcacfd80d3321a1f992822172ac55a3c9895390103f871d3272",
     "policyDigest": "sha256:87b70d4933327fc23bba3313d91ab8797701fdb717facd1c36869c91c987b4a9"
   }
 }
