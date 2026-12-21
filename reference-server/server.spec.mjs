@@ -109,8 +109,8 @@ try {
       'utf8',
     ),
   );
+  assert.deepEqual(Object.keys(plan).sort(), ['data', 'kind', 'source']);
   assert.equal(plan.kind, 'AcceptancePlan');
-  assert.equal(plan.schemaVersion, 1);
   const { flows } = plan.data;
   const roleFor = (method, path) =>
     flows
