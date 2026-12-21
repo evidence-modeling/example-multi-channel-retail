@@ -22,13 +22,16 @@ const roles = new Map(
       return [key.slice(5), id];
     }),
 );
-const online = ['shopper', 'online-merchant'];
-const wholesale = ['wholesale-buyer', 'wholesale-merchant'];
-const orderParties = ['purchaser', 'merchant'];
-const catalog = new Map([
-  ['tea', { id: 'tea', name: '绿茶', price_minor: 1200 }],
-  ['cup', { id: 'cup', name: '茶杯', price_minor: 800 }],
-]);
+const catalog = new Map(
+  surface.seeds.map(({ path, instanceId, values }) => {
+    if (
+      path !== `/skus/${encodeURIComponent(instanceId)}` ||
+      values.id !== instanceId
+    )
+      throw new Error(`Invalid SKU seed: ${path}`);
+    return [instanceId, values];
+  }),
+);
 const singletonDirectory = (id, name) => new Map([[id, { id, name }]]);
 const directories = new Map([
   ['skus', catalog],
@@ -37,10 +40,10 @@ const directories = new Map([
   ['brands', singletonDirectory('brand-demo', '示例品牌')],
 ]);
 const obligations = {
-  payment: { holder: 'merchant', obligor: 'purchaser' },
-  shipment: { holder: 'purchaser', obligor: 'merchant', after: 'payment' },
-  receipt: { holder: 'merchant', obligor: 'purchaser', after: 'shipment' },
-  refund: { holder: 'purchaser', obligor: 'merchant' },
+  payment: { obligor: 'purchaser' },
+  shipment: { obligor: 'merchant', after: 'payment' },
+  receipt: { obligor: 'purchaser', after: 'shipment' },
+  refund: { obligor: 'merchant' },
 };
 const hal = 'application/hal+json';
 const link = (href) => ({ href });
@@ -110,7 +113,7 @@ function authorize(req, allowed) {
   if (!id || (actor !== 'primary' && actor !== `fixture:${id}`))
     reject(401, 'auth.unauthenticated');
   const role = [...roles].find(([, value]) => id === value)?.[0];
-  if (!role || (allowed.length && !allowed.includes(role)))
+  if (!role || (allowed.length && !allowed.includes(id)))
     reject(403, 'role.forbidden');
   return role;
 }
@@ -304,18 +307,12 @@ export function createReferenceServer() {
       .replace('.000Z', 'Z'),
   });
   const roundWrites = {
-    'inquiries/initial-quotations': ['initial-quotation', 'wholesale-merchant'],
-    'initial-quotations/counter-inquiries': [
-      'counter-inquiry',
-      'wholesale-buyer',
-    ],
-    'counter-inquiries/final-quotations': [
-      'final-quotation',
-      'wholesale-merchant',
-    ],
+    'inquiries/initial-quotations': 'initial-quotation',
+    'initial-quotations/counter-inquiries': 'counter-inquiry',
+    'counter-inquiries/final-quotations': 'final-quotation',
   };
   async function handle(req, res) {
-    const path = new URL(req.url, 'http://localhost').pathname;
+    const path = req.url.split('?')[0];
     if (path === '/__reset' && req.method === 'POST') {
       facts.clear();
       slots.clear();
@@ -326,17 +323,16 @@ export function createReferenceServer() {
       return;
     }
     if (!surface.prepare(req, res)) return;
-    if (path === '/') {
-      const role = authorize(req, []);
-      return surface.root(res, roles.get(role));
-    }
+    const method = req.method === 'HEAD' ? 'GET' : req.method;
+    const operation = surface.routeFor(method, path);
+    const role = authorize(req, operation.roles);
+    if (path === '/') return surface.root(res, roles.get(role));
     const [, collection, id, child, fourth, fifth] = path.split('/');
     const clock = req.headers['x-evidence-asof'] ?? new Date().toISOString();
     if (!Number.isFinite(Date.parse(clock))) reject(422, 'input.invalid');
-    if (req.method === 'GET' || req.method === 'HEAD') {
+    if (method === 'GET') {
       const directory = directories.get(collection);
       if (directory && !child) {
-        authorize(req, []);
         if (!id)
           return read(
             req,
@@ -359,18 +355,6 @@ export function createReferenceServer() {
           true,
         );
       }
-      const channel =
-        collection === 'carts'
-          ? online
-          : [
-                'inquiries',
-                'initial-quotations',
-                'counter-inquiries',
-                'final-quotations',
-              ].includes(collection)
-            ? wholesale
-            : orderParties;
-      const role = authorize(req, channel);
       if (surface.collectionOf(path)) {
         const parent = child ? get(`/${collection}/${id}`) : undefined;
         return read(
@@ -403,9 +387,8 @@ export function createReferenceServer() {
         fact.kind.endsWith('-confirmation'),
       );
     }
-    if (req.method !== 'POST') reject(404, 'resource.missing');
+    if (method !== 'POST') reject(404, 'resource.missing');
     if (path === '/carts') {
-      const role = authorize(req, ['online-merchant']);
       const { sku_ids } = await inputs(req, { sku_ids: skuList });
       const subtotal = sku_ids.reduce(
         (sum, sku) => sum + catalog.get(sku).price_minor,
@@ -423,7 +406,6 @@ export function createReferenceServer() {
       });
     }
     if (path === '/inquiries') {
-      const role = authorize(req, ['wholesale-buyer']);
       const body = await inputs(req, {
         sku: knownSku,
         sku_id: knownSku,
@@ -436,10 +418,8 @@ export function createReferenceServer() {
         values: timed(clock, body),
       });
     }
-    const round = roundWrites[`${collection}/${child}`];
-    if (round) {
-      const [kind, actor] = round;
-      const role = authorize(req, [actor]);
+    const kind = roundWrites[`${collection}/${child}`];
+    if (kind) {
       const body = await inputs(req, { unit_price_minor: isInt });
       const parent = get(`/${collection}/${id}`);
       if (Date.parse(clock) > Date.parse(parent.values.expired_at))
@@ -456,10 +436,6 @@ export function createReferenceServer() {
       const direct = path === '/purchase-orders';
       if (!direct && !cart && collection !== 'final-quotations')
         reject(404, 'resource.missing');
-      const role = authorize(
-        req,
-        direct ? orderParties : [cart ? 'shopper' : 'wholesale-buyer'],
-      );
       const terms = await inputs(
         req,
         {},
@@ -496,8 +472,7 @@ export function createReferenceServer() {
     )
       reject(404, 'resource.missing');
     const confirming = refundConfirmation || fourth === 'confirmation';
-    const { holder, obligor, after } = obligations[tag];
-    const role = authorize(req, [confirming ? obligor : holder]);
+    const { after } = obligations[tag];
     await inputs(req, {});
     if (slots.has(path)) reject(409, 'state.conflict');
     if (confirming) {
