@@ -21,4 +21,4 @@ pnpm example:multi-channel-retail:accept
 
 `accept` 在随机本地端口启动零依赖 Node.js 参考服务，对生成的正向故事和派生负向用例执行黑盒验收。也可运行 `pnpm example:multi-channel-retail:server` 单独启动；参考服务的角色头只是本地测试用的身份代理，不用于生产鉴权。
 
-[故事报告](.evidence/stories/story.md) · [OpenAPI](.evidence/delivery/release/openapi.json) · [验收套件](.evidence/acceptance/evidence-acceptance.json)
+[故事报告](.evidence/stories/story.md) · [OpenAPI](.evidence/delivery/release/openapi.json) · [HTTP 验收计划](.evidence/acceptance/evidence-acceptance.json)
