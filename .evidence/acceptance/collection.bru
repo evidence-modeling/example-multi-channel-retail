@@ -34,8 +34,66 @@ script:pre-request {
 
 tests {
   globalThis.evidenceChecks = {
-    response(status, { strongVersion, allow, empty, cache, location, singleton, required = [], forbidden = [], curieHref } = {}) {
-      if (strongVersion) test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
+    // The safe sandbox has no WHATWG URL. Handle conventional ASCII HTTP(S) addresses.
+    httpAddress(href, base) {
+      if (typeof href !== "string" || !href || /[^\x21-\x7e]|[{}\\#"<>\x60^]/.test(href))
+        throw new Error("Expected a supported HTTP(S) address without a fragment");
+      let address = href;
+      if (base && !/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+        if (href.startsWith("//")) address = base.protocol + href;
+        else if (href.startsWith("/")) address = base.origin + href;
+        else if (href.startsWith("?")) address = base.origin + base.pathname + href;
+        else address = base.origin + base.pathname.slice(0, base.pathname.lastIndexOf("/") + 1) + href;
+      }
+      const parts = /^(https?:)\/\/([a-z0-9_.-]+)(?::([0-9]*))?(\/[^?]*)?(\?.*)?$/i.exec(address);
+      if (!parts || Number(parts[3]) > 65535)
+        throw new Error("Expected an HTTP(S) authority with a valid port");
+      const [, scheme, hostname, portText, path, query = ""] = parts;
+      const protocol = scheme.toLowerCase();
+      const host = hostname.toLowerCase();
+      const labels = host.replace(/\.$/, "").split(".");
+      // WHATWG treats a numeric final label as IPv4, including non-decimal forms.
+      const ipv4 = /^(?:[0-9]+|0x[0-9a-f]*)$/.test(labels.at(-1));
+      if (labels.some(label => label.startsWith("xn--")) || (ipv4 &&
+          (labels.length !== 4 || labels.some(label => !/^(?:0|[1-9][0-9]{0,2})$/.test(label) || Number(label) > 255))))
+        throw new Error("Expected an ASCII hostname or a dotted-decimal IPv4 address");
+      const defaultPort = protocol === "http:" ? 80 : 443;
+      const port = portText ? Number(portText) : defaultPort;
+      const origin = protocol + "//" + (ipv4 ? labels.join(".") : host) + (port === defaultPort ? "" : ":" + port);
+      const segments = (path || "/").slice(1).split("/");
+      const normalized = [];
+      for (const [index, segment] of segments.entries()) {
+        const dots = segment.replace(/%2e/gi, ".");
+        if (dots === "..") normalized.pop();
+        if (dots === "." || dots === "..") {
+          if (index === segments.length - 1) normalized.push("");
+        } else normalized.push(segment);
+      }
+      const pathname = "/" + normalized.join("/");
+      return { protocol, origin, pathname, href: origin + pathname + query.replace(/'/g, "%27") };
+    },
+    response(status, { strongVersion, allow, empty, cache, location, singleton, required = [], forbidden = [], curieHref, previousEtag, stale, initialEtag, conditionalEtag } = {}) {
+      if (strongVersion) test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^"\s]+"$/); });
+      if (previousEtag) {
+        test("Request If-Match uses the " + (stale ? "stale" : "current") + " aggregate version", function () {
+          const previous = bru.getVar(previousEtag);
+          const sent = req.getHeader("If-Match");
+          expect(previous).to.match(/^"[^"\s]+"$/);
+          if (stale) expect(sent).to.equal('"stale"').and.not.equal(previous);
+          else expect(sent).to.equal(previous);
+        });
+        if (status < 300) test("Aggregate version advanced", function () {
+          expect(res.getHeader("etag")).not.to.equal(bru.getVar(previousEtag));
+        });
+      }
+      if (initialEtag) test("Initial ETag is present", function () {
+        expect(res.getHeader("etag")).to.be.a("string").and.not.empty;
+      });
+      if (conditionalEtag) test("Conditional request uses the captured ETag", function () {
+        const etag = bru.getVar(conditionalEtag);
+        expect(etag).to.be.a("string").and.not.empty;
+        expect(req.getHeader("If-None-Match")).to.equal(etag);
+      });
       if (allow) test("Allow lists available methods", function () {
         const methods = (res.getHeader("allow") || "").split(",").map(method => method.trim());
         expect(methods).to.include.members(allow.expected);
@@ -51,21 +109,27 @@ tests {
         expect(tokens("vary")).to.include.members(cache.vary);
         if (cache.etag) expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
       });
-      if (status === 202 || location) test(status + " requires a non-empty Location header", function () {
-        expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+      if (status >= 400) {
+        test("Problem body status", function () { expect(res.body?.status).to.equal(status); });
+        for (const field of ["type", "title", "code", "detail", "instance"])
+          test("Problem body " + field, function () { expect(res.body?.[field]).to.be.a("string").and.not.empty; });
+      }
+      if (status === 201 || status === 202 || location) test(status + " requires a valid Location header", function () {
+        evidenceChecks.httpAddress(res.getHeader("location"), evidenceChecks.httpAddress(req.getUrl()));
       });
       if (singleton !== undefined) test("Generated ID matches Location and self", function () {
         const id = res.body?.id;
         expect(id).to.be.a("string").and.not.empty;
-        if (singleton) {
-          const path = href => href.replace(/^https?:[/][/][^/]+/i, "").split(/[?#]/)[0];
-          expect(path(res.getHeader("location"))).to.equal(path(req.getUrl()));
-          expect(path(res.body._links.self.href)).to.equal(path(req.getUrl()));
-        } else {
-          const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
-          expect(resourceId(res.getHeader("location"))).to.equal(id);
-          expect(resourceId(res.body._links.self.href)).to.equal(id);
-        }
+        expect([".", ".."]).not.to.include(id);
+        const value = res.body?._links?.self;
+        const self = (Array.isArray(value) ? value : [value]).find(link =>
+          typeof link?.href === "string" && link.href && !/[\\\s]/.test(link.href));
+        expect(self?.templated).not.to.equal(true);
+        const request = evidenceChecks.httpAddress(req.getUrl());
+        const location = evidenceChecks.httpAddress(res.getHeader("location"), request);
+        expect(evidenceChecks.httpAddress(self?.href, request).href).to.equal(location.href);
+        if (singleton) expect(location.pathname).to.equal(request.pathname);
+        else expect(decodeURIComponent(location.pathname.split("/").pop())).to.equal(id);
       });
       for (const rel of required) {
         test("HAL link " + rel, function () {

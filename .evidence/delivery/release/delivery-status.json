@@ -1,4 +1,10 @@
 {
+  "documentation": {
+    "index.html": "5c0b162587d0431d2a8f093e6a7a99fe2c7d3142318739f90b2accc6beae71f0",
+    "reference.js": "9be3e3bdfddd8ea54673a6c81ec60d617f85e11244fcea5b9e4a53725884ef3c",
+    "scalar.LICENSE.txt": "380cd0a6ad700e1f821f2a509f0dd9ff835041cee2d43daf5dedc1adb2bcc620",
+    "scalar.js": "022dce79c4b43771ac3cc1e2e258c6c6267eab683aaa00369e9a358aa7ba1ecd"
+  },
   "issues": [
     {
       "code": "API_ROLE_ISOLATED_STEP",
@@ -73,6 +79,11 @@
   ],
   "modelDigest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
   "modelId": "multi-channel-retail",
+  "outputs": {
+    "interaction-map.json": "ad0fdd1a0ae453a1d8db8140e628a7b463b46d93297bd8046db01748fd6ceadd",
+    "openapi.json": "ac3097798edbb27dcda3e20d1a6ab3a34cb213f1b8c3f03b931f6288f6e9afa6",
+    "topology.json": "c3e78ffb23211b1ea894fe0a9c0487dcadf85175b61fcfbd3882197fef5518fe"
+  },
   "pendingAssumptions": [],
   "status": "synced"
 }

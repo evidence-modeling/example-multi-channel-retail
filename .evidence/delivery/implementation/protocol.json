@@ -1,0 +1,130 @@
+{
+  "data": {
+    "avoidLoadingFullFiles": [
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "backend": {
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Business flows only read domain resources. Domain stories use selected aggregate writes with the latest strong ETag in If-Match after root creation. Signing does not write back to the channel. See the manifest for Context ownership.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors."
+    },
+    "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "hypermedia": {
+      "actionContainer": "_links",
+      "curie": {
+        "href": "https://evidence.local/rels/{rel}",
+        "name": "ev",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit available POST actions as _links[rel] with href and title. Set templated to true for URI templates.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ],
+      "mediaType": "application/hal+json"
+    },
+    "nativeOnlyChecks": [
+      "idempotency.replay",
+      "idempotency.conflict",
+      "concurrency.singleton_race"
+    ],
+    "pipelineOrder": [
+      {
+        "check": "route_match",
+        "code": "route.missing",
+        "status": 404,
+        "step": 1
+      },
+      {
+        "check": "role_auth",
+        "code": "role.forbidden",
+        "status": [
+          401,
+          403
+        ],
+        "step": 2
+      },
+      {
+        "check": "forbidden_fields",
+        "code": "input.forbiddenField",
+        "status": 422,
+        "step": 3
+      },
+      {
+        "check": "schema_validation",
+        "code": "input.invalid",
+        "status": 422,
+        "step": 4
+      },
+      {
+        "check": "parent_and_state",
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ],
+        "status": [
+          404,
+          409
+        ],
+        "step": 5
+      },
+      {
+        "check": "rules_and_capabilities",
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ],
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "step": 6
+      }
+    ],
+    "problemDetails": {
+      "fieldErrors": "errors[].pointer",
+      "fields": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "mediaType": "application/problem+json"
+    },
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "requestContextHeaders": {
+      "asOf": "x-evidence-asof",
+      "auth": [
+        "x-evidence-role",
+        "x-evidence-actor"
+      ],
+      "scheme": "header"
+    }
+  },
+  "kind": "ImplementationProtocol",
+  "schemaVersion": 1,
+  "source": {
+    "kind": "publication",
+    "modelDigest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
+    "modelId": "multi-channel-retail",
+    "planDigest": "sha256:036cefa12695aade4143b291dcc92310810ea07de38913cacad4ea3157478350",
+    "policyDigest": "sha256:87b70d4933327fc23bba3313d91ab8797701fdb717facd1c36869c91c987b4a9"
+  }
+}

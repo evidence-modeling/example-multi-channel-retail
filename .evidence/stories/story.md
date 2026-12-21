@@ -25,7 +25,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（消费者）
 
-[`sign-from-proposal.cartContractPurchaseOrder`](../delivery/release/paths/carts--cartId--purchase-orders.json#/post) · `ev:sign-purchase-order`
+[`sign-from-proposal.cartContractPurchaseOrder`](../delivery/release/openapi.json#/paths/~1carts~1%7BcartId%7D~1purchase-orders/post) · `ev:sign-purchase-order`
 
 
 这一步以《购物车组合报价》为依据。
@@ -44,7 +44,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`requestRequestPayment`](../delivery/release/paths/purchase-orders--contractId--payment.json#/post) · `ev:request-payment`
+[`requestRequestPayment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1payment/post) · `ev:request-payment`
 
 - **承接第 1 步**：采购方接受组合报价并签约《采购订单合同》
 
@@ -63,7 +63,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`confirmConfirmationPayment`](../delivery/release/paths/purchase-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
+[`confirmConfirmationPayment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1payment~1confirmation/post) · `ev:confirm-payment`
 
 - **承接第 2 步**：销售方请支付《支付货款请求》
 
@@ -81,7 +81,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`requestRequestShipment`](../delivery/release/paths/purchase-orders--contractId--shipment.json#/post) · `ev:request-shipment`
+[`requestRequestShipment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1shipment/post) · `ev:request-shipment`
 
 - **承接第 1 步**：采购方接受组合报价并签约《采购订单合同》
 - **承接第 3 步**：采购方确认支付《支付货款凭证》
@@ -101,7 +101,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`confirmConfirmationShipment`](../delivery/release/paths/purchase-orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
+[`confirmConfirmationShipment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1shipment~1confirmation/post) · `ev:confirm-shipment`
 
 - **承接第 4 步**：采购方要求发货《发货请求》
 
@@ -119,7 +119,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`requestRequestReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt.json#/post) · `ev:request-receipt`
+[`requestRequestReceipt`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1receipt/post) · `ev:request-receipt`
 
 - **承接第 1 步**：采购方接受组合报价并签约《采购订单合同》
 - **承接第 5 步**：销售方确认发货《发货凭证》
@@ -139,7 +139,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`confirmConfirmationReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt--confirmation.json#/post) · `ev:confirm-receipt`
+[`confirmConfirmationReceipt`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1receipt~1confirmation/post) · `ev:confirm-receipt`
 
 - **承接第 6 步**：销售方请签收《签收请求》
 
@@ -161,7 +161,7 @@
 
 2026年4月5日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`branch-relation.request.refund-request.shipmentRequestRefund`](../delivery/release/paths/purchase-orders--contractId--shipment--compensations--refund.json#/post) · `ev:compensate-refund`
+[`branch-relation.request.refund-request.shipmentRequestRefund`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1shipment~1compensations~1refund/post) · `ev:compensate-refund`
 
 
 这一步以《发货请求》为依据。
@@ -179,7 +179,7 @@
 
 2026年4月5日 09:00 UTC · 销售方（品牌商家）
 
-[`confirmConfirmationRefund`](../delivery/release/paths/refund-requests--refundRequestId--confirmation.json#/post) · `ev:confirm-refund`
+[`confirmConfirmationRefund`](../delivery/release/openapi.json#/paths/~1refund-requests~1%7BrefundRequestId%7D~1confirmation/post) · `ev:confirm-refund`
 
 - **承接第 1 步**：采购方申请退回货款《逾期退款请求》
 
@@ -201,7 +201,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家）
 
-[`sign-from-proposal.final-quotationContractPurchaseOrder`](../delivery/release/paths/final-quotations--finalQuotationId--purchase-orders.json#/post) · `ev:sign-purchase-order`
+[`sign-from-proposal.final-quotationContractPurchaseOrder`](../delivery/release/openapi.json#/paths/~1final-quotations~1%7BfinalQuotationId%7D~1purchase-orders/post) · `ev:sign-purchase-order`
 
 
 这一步以《终版报价》为依据。
@@ -220,7 +220,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`requestRequestPayment`](../delivery/release/paths/purchase-orders--contractId--payment.json#/post) · `ev:request-payment`
+[`requestRequestPayment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1payment/post) · `ev:request-payment`
 
 - **承接第 1 步**：采购方接受终版报价并签约《采购订单合同》
 
@@ -239,7 +239,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`confirmConfirmationPayment`](../delivery/release/paths/purchase-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
+[`confirmConfirmationPayment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1payment~1confirmation/post) · `ev:confirm-payment`
 
 - **承接第 2 步**：销售方请支付《支付货款请求》
 
@@ -257,7 +257,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`requestRequestShipment`](../delivery/release/paths/purchase-orders--contractId--shipment.json#/post) · `ev:request-shipment`
+[`requestRequestShipment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1shipment/post) · `ev:request-shipment`
 
 - **承接第 1 步**：采购方接受终版报价并签约《采购订单合同》
 - **承接第 3 步**：采购方确认支付《支付货款凭证》
@@ -277,7 +277,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`confirmConfirmationShipment`](../delivery/release/paths/purchase-orders--contractId--shipment--confirmation.json#/post) · `ev:confirm-shipment`
+[`confirmConfirmationShipment`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1shipment~1confirmation/post) · `ev:confirm-shipment`
 
 - **承接第 4 步**：采购方要求发货《发货请求》
 
@@ -295,7 +295,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`requestRequestReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt.json#/post) · `ev:request-receipt`
+[`requestRequestReceipt`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1receipt/post) · `ev:request-receipt`
 
 - **承接第 1 步**：采购方接受终版报价并签约《采购订单合同》
 - **承接第 5 步**：销售方确认发货《发货凭证》
@@ -315,7 +315,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家、消费者）
 
-[`confirmConfirmationReceipt`](../delivery/release/paths/purchase-orders--contractId--receipt--confirmation.json#/post) · `ev:confirm-receipt`
+[`confirmConfirmationReceipt`](../delivery/release/openapi.json#/paths/~1purchase-orders~1%7BcontractId%7D~1receipt~1confirmation/post) · `ev:confirm-receipt`
 
 - **承接第 6 步**：销售方请签收《签收请求》
 
@@ -339,7 +339,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`proposeProposalCart`](../delivery/release/paths/carts.json#/post) · `ev:propose-cart`
+[`proposeProposalCart`](../delivery/release/openapi.json#/paths/~1carts/post) · `ev:propose-cart`
 
 2026年4月3日 09:00 UTC，销售方核定组合价《购物车组合报价》，载明组合成交额（分）为1800。
 
@@ -363,7 +363,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家）
 
-[`openRfpInquiry`](../delivery/release/paths/inquiries.json#/post) · `ev:open-inquiry`
+[`openRfpInquiry`](../delivery/release/openapi.json#/paths/~1inquiries/post) · `ev:open-inquiry`
 
 2026年4月3日 09:00 UTC，采购方询问批量采购条件《首轮询价》。
 
@@ -381,7 +381,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`proposeProposalInitialQuotation`](../delivery/release/paths/inquiries--inquiryId--initial-quotations.json#/post) · `ev:propose-initial-quotation`
+[`proposeProposalInitialQuotation`](../delivery/release/openapi.json#/paths/~1inquiries~1%7BinquiryId%7D~1initial-quotations/post) · `ev:propose-initial-quotation`
 
 - **承接第 1 步**：采购方询问批量采购条件《首轮询价》
 
@@ -401,7 +401,7 @@
 
 2026年4月3日 09:00 UTC · 采购方（企业买家）
 
-[`openRfpCounterInquiry`](../delivery/release/paths/initial-quotations--initialQuotationId--counter-inquiries.json#/post) · `ev:open-counter-inquiry`
+[`openRfpCounterInquiry`](../delivery/release/openapi.json#/paths/~1initial-quotations~1%7BinitialQuotationId%7D~1counter-inquiries/post) · `ev:open-counter-inquiry`
 
 - **承接第 2 步**：销售方提交首轮报价《首轮报价》
 
@@ -421,7 +421,7 @@
 
 2026年4月3日 09:00 UTC · 销售方（品牌商家）
 
-[`proposeProposalFinalQuotation`](../delivery/release/paths/counter-inquiries--inquiryId--final-quotations.json#/post) · `ev:propose-final-quotation`
+[`proposeProposalFinalQuotation`](../delivery/release/openapi.json#/paths/~1counter-inquiries~1%7BinquiryId%7D~1final-quotations/post) · `ev:propose-final-quotation`
 
 - **承接第 3 步**：采购方提出还价《还价单》
 

@@ -79,12 +79,17 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .evidence-baseline
           persist-credentials: false
+      - name: Require the published OpenAPI baseline
+        run: |
+          if [[ ! -f '.evidence-baseline/.evidence/delivery/release/openapi.json' ]]; then
+            echo "OPENAPI_BASELINE_MISSING: Rebuild openapi.json from the published model version." >&2
+            exit 1
+          fi
       - name: Compare the published OpenAPI contract
-        if: hashFiles('.evidence-baseline/.evidence/delivery/release/openapi.json') != ''
         uses: oasdiff/oasdiff-action/breaking@v0
         with:
           base: .evidence-baseline/.evidence/delivery/release/openapi.json
           revision: .evidence/delivery/release/openapi.json
           fail-on: WARN
           review: false
-          allow-external-refs: true
+          allow-external-refs: false

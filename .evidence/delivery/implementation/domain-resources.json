@@ -1,0 +1,699 @@
+{
+  "data": {
+    "bindingIndex": "bruno-tool-binding.json",
+    "reads": [
+      {
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.brand-merchants__http__get-1__route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get",
+            "occurrenceId": "read.brand-merchants__http__get-1__route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/brands",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+            "targetRouteId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+            "targetSliceKey": "cap-read-route-list-4494c478-17ed-5c08-b151--f2a68c55d42cc4bc067d22325f3fce0e26196010360a00e41ac3163809e59305",
+            "templated": false
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.brand-merchants",
+            "occurrenceId": "read.brand-merchants#get-1"
+          }
+        ],
+        "operationId": "listPartyBrand",
+        "pointer": "#/paths/~1brands/get",
+        "routeId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "sliceKey": "cap-read-route-list-4494c478-17ed-5c08-b151--f2a68c55d42cc4bc067d22325f3fce0e26196010360a00e41ac3163809e59305"
+      },
+      {
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.business-buyers__http__get-1__route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7__cache-conditional-get",
+            "occurrenceId": "read.business-buyers__http__get-1__route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/business-buyers",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+            "targetRouteId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+            "targetSliceKey": "cap-read-route-list-ba2a3f09-89e7-5b0c-af75--3cd546c92c77830761b937f3861d482384f6318e8aff84fce79eb4ac54e05722",
+            "templated": false
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.business-buyers",
+            "occurrenceId": "read.business-buyers#get-1"
+          }
+        ],
+        "operationId": "listPartyBusinessBuyer",
+        "pointer": "#/paths/~1business-buyers/get",
+        "routeId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "sliceKey": "cap-read-route-list-ba2a3f09-89e7-5b0c-af75--3cd546c92c77830761b937f3861d482384f6318e8aff84fce79eb4ac54e05722"
+      },
+      {
+        "allowedRoles": [
+          "c7ba9636-e235-5ef9-b04e-7f0214558855"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.catalog-products__http__get-1__route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+            "occurrenceId": "read.catalog-products__http__get-1__route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/skus",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+            "targetRouteId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+            "targetSliceKey": "cap-read-route-list-ef87e29b-8bbb-5f80-8dbb--7226172897ea94106f3526ccc5ff2e51811fbf42fefa15067ad7f4b91e634d3d",
+            "templated": false
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.catalog-products",
+            "occurrenceId": "read.catalog-products#get-1"
+          }
+        ],
+        "operationId": "listThingSku",
+        "pointer": "#/paths/~1skus/get",
+        "routeId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "sliceKey": "cap-read-route-list-ef87e29b-8bbb-5f80-8dbb--7226172897ea94106f3526ccc5ff2e51811fbf42fefa15067ad7f4b91e634d3d"
+      },
+      {
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.consumers__http__get-1__route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443__cache-conditional-get",
+            "occurrenceId": "read.consumers__http__get-1__route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/consumers",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+            "targetRouteId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+            "targetSliceKey": "cap-read-route-list-ff79329a-d50e-52c1-8dc2--81dbbbe1d472c7feba3543a499aaf77592759fa5da7b0c8aef5764c6b7932b88",
+            "templated": false
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.consumers",
+            "occurrenceId": "read.consumers#get-1"
+          }
+        ],
+        "operationId": "listPartyConsumer",
+        "pointer": "#/paths/~1consumers/get",
+        "routeId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "sliceKey": "cap-read-route-list-ff79329a-d50e-52c1-8dc2--81dbbbe1d472c7feba3543a499aaf77592759fa5da7b0c8aef5764c6b7932b88"
+      },
+      {
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.brand-merchants__http__get-2__route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get",
+            "occurrenceId": "read.brand-merchants__http__get-2__route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/brands",
+            "kind": "link",
+            "rel": "collection",
+            "sourceRouteId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+            "targetRouteId": "route.list.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+            "targetSliceKey": "cap-read-route-list-4494c478-17ed-5c08-b151--f2a68c55d42cc4bc067d22325f3fce0e26196010360a00e41ac3163809e59305",
+            "templated": false
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/brands/{brandId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+            "targetRouteId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+            "targetSliceKey": "cap-read-route-read-4494c478-17ed-5c08-b151--18c2397ddd6ea4cf22f90f79017da08bb48f13350b928f1765495fdf92f411cd",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.brand-merchants",
+            "occurrenceId": "read.brand-merchants#get-2"
+          }
+        ],
+        "operationId": "readPartyBrand",
+        "pointer": "#/paths/~1brands~1%7BbrandId%7D/get",
+        "routeId": "route.read.4494c478-17ed-5c08-b151-f6f22dd9cb94",
+        "sliceKey": "cap-read-route-read-4494c478-17ed-5c08-b151--18c2397ddd6ea4cf22f90f79017da08bb48f13350b928f1765495fdf92f411cd"
+      },
+      {
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.business-buyers__http__get-2__route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7__cache-conditional-get",
+            "occurrenceId": "read.business-buyers__http__get-2__route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/business-buyers",
+            "kind": "link",
+            "rel": "collection",
+            "sourceRouteId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+            "targetRouteId": "route.list.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+            "targetSliceKey": "cap-read-route-list-ba2a3f09-89e7-5b0c-af75--3cd546c92c77830761b937f3861d482384f6318e8aff84fce79eb4ac54e05722",
+            "templated": false
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/business-buyers/{buyerId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+            "targetRouteId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+            "targetSliceKey": "cap-read-route-read-ba2a3f09-89e7-5b0c-af75--85ce79b4e617422b19b0ab28219b61f65942af075de3eb6313fa2a6419b34562",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.business-buyers",
+            "occurrenceId": "read.business-buyers#get-2"
+          }
+        ],
+        "operationId": "readPartyBusinessBuyer",
+        "pointer": "#/paths/~1business-buyers~1%7BbuyerId%7D/get",
+        "routeId": "route.read.ba2a3f09-89e7-5b0c-af75-2d8ec552d8c7",
+        "sliceKey": "cap-read-route-read-ba2a3f09-89e7-5b0c-af75--85ce79b4e617422b19b0ab28219b61f65942af075de3eb6313fa2a6419b34562"
+      },
+      {
+        "allowedRoles": [
+          "c7ba9636-e235-5ef9-b04e-7f0214558855"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__auth-unauthenticated",
+            "occurrenceId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__auth-unauthenticated#check"
+          },
+          {
+            "flowId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+            "occurrenceId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get#check"
+          },
+          {
+            "flowId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__method-notAllowed",
+            "occurrenceId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__method-notAllowed#check"
+          },
+          {
+            "flowId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__resource-missing",
+            "occurrenceId": "cart-checkout-online__http__tea__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__resource-missing#check"
+          },
+          {
+            "flowId": "read.context-catalog-6bcd83a298c8__http__get-1__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get",
+            "occurrenceId": "read.context-catalog-6bcd83a298c8__http__get-1__route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/skus",
+            "kind": "link",
+            "rel": "collection",
+            "sourceRouteId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+            "targetRouteId": "route.list.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+            "targetSliceKey": "cap-read-route-list-ef87e29b-8bbb-5f80-8dbb--7226172897ea94106f3526ccc5ff2e51811fbf42fefa15067ad7f4b91e634d3d",
+            "templated": false
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/skus/{skuId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+            "targetRouteId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+            "targetSliceKey": "cap-read-route-read-ef87e29b-8bbb-5f80-8dbb--cd187ead7e1797239803bd6f4ddf80b4e5f26fb447df69fbfbf8ff30310d9a51",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "cart-checkout-online",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "cart-checkout-online",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "wholesale-order-wholesale",
+            "occurrenceId": "wholesale-order-wholesale#tea"
+          },
+          {
+            "flowId": "cart-checkout",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "cart-checkout",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "overdue-refund",
+            "occurrenceId": "wholesale-order-wholesale#tea"
+          },
+          {
+            "flowId": "read.catalog-products",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "read.catalog-products",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "read.context-catalog-6bcd83a298c8",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "read.context-catalog-6bcd83a298c8",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "read.context-catalog-6bcd83a298c8",
+            "occurrenceId": "read.context-catalog-6bcd83a298c8#get-1"
+          },
+          {
+            "flowId": "read.context-online-6bcd83a298c8",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "read.context-online-6bcd83a298c8",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "read.context-online-e021cafa7277",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "read.context-online-e021cafa7277",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "read.context-purchases-e021cafa7277",
+            "occurrenceId": "cart-checkout-online#tea"
+          },
+          {
+            "flowId": "read.context-purchases-e021cafa7277",
+            "occurrenceId": "cart-checkout-online#cup"
+          },
+          {
+            "flowId": "read.context-purchases-e33271286f0c",
+            "occurrenceId": "wholesale-order-wholesale#tea"
+          },
+          {
+            "flowId": "read.context-wholesale-699913e541b4",
+            "occurrenceId": "wholesale-order-wholesale#tea"
+          },
+          {
+            "flowId": "read.context-wholesale-e33271286f0c",
+            "occurrenceId": "wholesale-order-wholesale#tea"
+          },
+          {
+            "flowId": "wholesale-order",
+            "occurrenceId": "wholesale-order-wholesale#tea"
+          }
+        ],
+        "operationId": "readThingSku",
+        "pointer": "#/paths/~1skus~1%7BskuId%7D/get",
+        "routeId": "route.read.ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "sliceKey": "cap-read-route-read-ef87e29b-8bbb-5f80-8dbb--cd187ead7e1797239803bd6f4ddf80b4e5f26fb447df69fbfbf8ff30310d9a51"
+      },
+      {
+        "allowedRoles": [
+          "59a508ab-7eb2-532e-996f-6de929a06d52"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.consumers__http__get-2__route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443__cache-conditional-get",
+            "occurrenceId": "read.consumers__http__get-2__route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/consumers",
+            "kind": "link",
+            "rel": "collection",
+            "sourceRouteId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+            "targetRouteId": "route.list.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+            "targetSliceKey": "cap-read-route-list-ff79329a-d50e-52c1-8dc2--81dbbbe1d472c7feba3543a499aaf77592759fa5da7b0c8aef5764c6b7932b88",
+            "templated": false
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/consumers/{consumerId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+            "targetRouteId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+            "targetSliceKey": "cap-read-route-read-ff79329a-d50e-52c1-8dc2--0a0d10f5c0cced4e25e1316698b011f44aff33af129ae96d79ab899c6da724cc",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.consumers",
+            "occurrenceId": "read.consumers#get-2"
+          }
+        ],
+        "operationId": "readPartyConsumer",
+        "pointer": "#/paths/~1consumers~1%7BconsumerId%7D/get",
+        "routeId": "route.read.ff79329a-d50e-52c1-8dc2-8dbddafd9443",
+        "sliceKey": "cap-read-route-read-ff79329a-d50e-52c1-8dc2--0a0d10f5c0cced4e25e1316698b011f44aff33af129ae96d79ab899c6da724cc"
+      }
+    ],
+    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries. When isolation is manual, run one folder at a time.",
+    "seeds": [
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "cart-checkout",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "cart-checkout",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "cart-checkout-online",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "cart-checkout-online",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "overdue-refund",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "wholesale-order-wholesale#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.catalog-products",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.catalog-products",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-catalog-6bcd83a298c8",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-catalog-6bcd83a298c8",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-online-6bcd83a298c8",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-online-6bcd83a298c8",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-online-e021cafa7277",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-online-e021cafa7277",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-purchases-e021cafa7277",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "cart-checkout-online#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-purchases-e021cafa7277",
+        "instanceId": "cup",
+        "path": "/skus/cup",
+        "ref": "cart-checkout-online#cup",
+        "values": {
+          "id": "cup",
+          "name": "茶杯",
+          "price_minor": 800
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-purchases-e33271286f0c",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "wholesale-order-wholesale#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-wholesale-699913e541b4",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "wholesale-order-wholesale#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "read.context-wholesale-e33271286f0c",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "wholesale-order-wholesale#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "wholesale-order",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "wholesale-order-wholesale#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "ef87e29b-8bbb-5f80-8dbb-2ec6709e87d2",
+        "flowId": "wholesale-order-wholesale",
+        "instanceId": "tea",
+        "path": "/skus/tea",
+        "ref": "wholesale-order-wholesale#tea",
+        "values": {
+          "id": "tea",
+          "name": "绿茶",
+          "price_minor": 1200
+        }
+      }
+    ]
+  },
+  "kind": "ImplementationDomainResources",
+  "schemaVersion": 2,
+  "source": {
+    "kind": "publication",
+    "modelDigest": "sha256:a173c2e70f19e70d066aaf88f452ef2622dbf62c8acfa71effe8272895394472",
+    "modelId": "multi-channel-retail",
+    "planDigest": "sha256:036cefa12695aade4143b291dcc92310810ea07de38913cacad4ea3157478350",
+    "policyDigest": "sha256:87b70d4933327fc23bba3313d91ab8797701fdb717facd1c36869c91c987b4a9"
+  }
+}

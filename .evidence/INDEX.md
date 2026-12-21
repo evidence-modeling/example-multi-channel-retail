@@ -7,21 +7,22 @@
 | Need | Read First (paths from the project root) | Avoid Preloading |
 | --- | --- | --- |
 | OpenAPI entry or business async seams and variation points | `.evidence/delivery/release/openapi.json` or `.evidence/delivery/release/topology.json` | Unrelated Path Items and schemas |
+| Browse the published API offline | `.evidence/delivery/docs/index.html` | Running a server |
 | Role entry points, state-dependent HAL actions and problem categories | `.evidence/delivery/release/interaction-map.json` | Inferring permissions from examples |
 | End-to-end journeys, handoffs and operation IDs | `.evidence/stories/journeys.md` → `.evidence/stories/story.md` | Unrelated stories and acceptance flows |
-| Endpoint contract, rules and Bruno commands | `.evidence/acceptance/index/manifest.json` → one `index/slices/<sliceKey>.json` → its `refs` | All slice cards at once |
-| Scope incremental API changes (C ∪ D) | Compare `slices[].digest` and follow reverse `dependsOn` edges; use `evidence diff` for API compatibility | Full Bruno on every edit |
-| Diagnose a failing Bruno check | `.evidence/acceptance/index/triage.json` | Guessing protocol error codes |
+| Client requests, service rules or acceptance obligations | `.evidence/delivery/implementation/manifest.json` → one `slices/<sliceKey>.json` | All capability cards at once |
+| Scope incremental implementation changes (C ∪ D) | Compare `slices[].semanticDigest` and follow reverse `dependsOn` in both versions; use `evidence diff` for API compatibility | Full Bruno on every edit |
+| Run Bruno or trace a failed assertion | `.evidence/acceptance/README.md` → `.evidence/delivery/implementation/triage.json` | Guessing protocol error codes |
 | Inspect model rules or domain stories | `.evidence/model/` and `.evidence/stories/` (published story reports) | `.evidence/cache/` |
 
-Acceptance exports include the native suite, Bruno collection, contract index and output digests.
+Acceptance exports include the native suite, Bruno collection, implementation cards and output digests.
 Partial exports may omit the OpenAPI release or the complete acceptance tree.
 
 ## Frontend Clients
 
-Frontend developers and AI coding agents should use `.evidence/delivery/release/openapi.json` for schemas, `.evidence/delivery/release/interaction-map.json` for roles, transitions and problem categories, and `.evidence/stories/journeys.md` for worked sequences.
+Find the operation or story in `.evidence/delivery/implementation/manifest.json` and open its capability card. Use `evidence context <operationId> --audience frontend` for request and response constraints, `--audience backend` for rules and implementation prerequisites, or `--audience testing` for instances, obligations and gaps.
 
-- Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same entry file. Keep its relative schema and path files together.
+- Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same self-contained document.
 - Use each field's `title` as its short name and `description` for its meaning. Collection summaries omit detail fields. Follow `_links.self` for the full resource.
 - When published, start at `GET /` with `Accept: application/hal+json, application/problem+json`. Follow collection links, read `_embedded` arrays and use the advertised pagination links.
 - Show an action only while its `ev:` relation is present in the current representation's `_links`. Use its `title` and `href`, and get the method and input constraints from OpenAPI.
@@ -29,8 +30,8 @@ Frontend developers and AI coding agents should use `.evidence/delivery/release/
 
 ## Verification Rhythm
 
-1. From the project root, run each affected slice's `bruno.prefixCommand` and `bruno.inPlaceDerived[].command`. If the prefix omits the canonical GET, verify it separately against the POST result.
-2. Run `gates.smoke` from the contract index before committing.
-3. Run `gates.full` and `evidence export --verify` for release or CI checks.
+1. From the project root, follow the selected occurrence in `bindings.bruno` and use its command under `prefixCommands`. Check the canonical GET separately when the prefix omits it.
+2. Use the smoke or full command under `data.bruno.gates` in the implementation manifest.
+3. Run `evidence export --verify` for publication integrity and `evidence test` for formal acceptance.
 
 Keep request order within each flow and reset or isolate its ledger before each independent run. For another server, add `--env-var host=http://127.0.0.1:<port>` inside the generated command's parentheses.
