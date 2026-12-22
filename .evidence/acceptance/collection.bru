@@ -33,6 +33,9 @@ script:pre-request {
 }
 
 tests {
+  test("Real service target (no X-Evidence-Mock)", function () {
+    expect(res.getHeader("x-evidence-mock") == null).to.equal(true);
+  });
   globalThis.evidenceChecks = {
     // The safe sandbox has no WHATWG URL. Handle conventional ASCII HTTP(S) addresses.
     httpAddress(href, base) {

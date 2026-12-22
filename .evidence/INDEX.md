@@ -23,7 +23,7 @@ Run `evidence render` to restore Markdown from the published JSON and `.evidence
 
 Find the operation or story in `.evidence/delivery/implementation/manifest.json` and open its capability card. Use `evidence context <operationId> --audience frontend` for request and response constraints, `--audience backend` for rules and implementation prerequisites, or `--audience testing` for instances, obligations and gaps.
 
-- Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same self-contained document.
+- OpenAPI examples illustrate schemas. Only published scenario steps define replayable requests and responses. External tools can read the self-contained `.evidence/delivery/release/openapi.json` directly.
 - Use each field's `title` as its short name and `description` for its meaning. Collection summaries omit detail fields. Follow `_links.self` for the full resource.
 - When published, start at `GET /` with `Accept: application/hal+json, application/problem+json`. Follow collection links, read `_embedded` arrays and use the advertised pagination links.
 - Follow available actions through `ev:` relations in the current representation's `_links`. Use the advertised `href` and the method and input constraints from OpenAPI.
