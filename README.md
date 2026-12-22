@@ -1,5 +1,15 @@
 # 多渠道零售：购物车与企业采购
 
+在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch multi-channel-retail
+pnpm nx build cli
+```
+
 两个前期渠道共享一个采购订单合同，随后走付款、发货和签收；发货逾期时可请求退款。
 
 - **线上组合下单**：`POST /carts` 通过 `sku_ids` 选取一个或多个目录商品。组合定价能力计算成交额，两件及以上九折。签约时提交选购商品清单和组合成交额。

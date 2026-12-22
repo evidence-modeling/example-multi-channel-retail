@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+**/.evidence/cache/
+**/.evidence/reports/
+**/.evidence/delivery/components/
+**/.evidence/delivery/paths/
+**/.evidence/delivery/openapi.json
+**/.evidence/delivery/manifest.json
+**/.evidence/delivery/delivery-status.json

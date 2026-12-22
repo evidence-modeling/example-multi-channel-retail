@@ -1,0 +1,3 @@
+* text=auto eol=lf
+**/.evidence/delivery/docs/*.js -text
+**/.github/workflows/evidence-*.yml text eol=lf
