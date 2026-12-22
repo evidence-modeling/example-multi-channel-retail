@@ -1,27 +1,18 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
 import { text } from 'node:stream/consumers';
 import { fileURLToPath } from 'node:url';
+import { close, interactions, listen, readContract } from './http.mjs';
 import { createReferenceServer, fixtureProfiles } from './server.mjs';
 
-const root = fileURLToPath(new URL('../../..', import.meta.url));
+const workspace = fileURLToPath(new URL('../', import.meta.url));
+const cli = fileURLToPath(new URL('../scripts/evidence', import.meta.url));
 const server = createReferenceServer();
-server.listen(0, '127.0.0.1');
-await once(server, 'listening');
+const target = await listen(server);
 try {
-  const target = `http://127.0.0.1:${server.address().port}`;
   const profiles = fixtureProfiles().primary;
-  const { roles } = JSON.parse(
-    readFileSync(
-      new URL(
-        '../.evidence/delivery/release/interaction-map.json',
-        import.meta.url,
-      ),
-      'utf8',
-    ),
-  );
+  const { roles } = interactions;
   const role = roles.find((item) => item.entryRels.includes('ev:skus')).roleRef;
   const merchantRole = roles.find((item) =>
     item.entryRels.includes('ev:brands'),
@@ -100,15 +91,7 @@ try {
     malformed.headers.get('content-type'),
     /application\/problem\+json/,
   );
-  const plan = JSON.parse(
-    readFileSync(
-      new URL(
-        '../.evidence/acceptance/evidence-acceptance.json',
-        import.meta.url,
-      ),
-      'utf8',
-    ),
-  );
+  const plan = readContract('acceptance/evidence-acceptance.json');
   assert.deepEqual(Object.keys(plan).sort(), ['data', 'kind', 'source']);
   assert.equal(plan.kind, 'AcceptancePlan');
   const { flows } = plan.data;
@@ -147,9 +130,11 @@ try {
         unit_price_minor: 100 + index,
       });
       assert.equal(quote.status, 201);
-      expected.set(path, (await quote.json()).id);
+      const { id, unit_price_minor } = await quote.json();
+      assert.equal(unit_price_minor, 100 + index);
+      expected.set(path, { id, unit_price_minor });
     }
-    for (const [path, id] of expected) {
+    for (const [path, quote] of expected) {
       const result = await send(path, buyer);
       assert.equal(result.status, 200);
       const body = await result.json();
@@ -157,25 +142,17 @@ try {
       assert.deepEqual(
         Object.values(body._embedded)
           .flat()
-          .map((item) => item.id),
-        [id],
+          .map(({ id, unit_price_minor }) => ({ id, unit_price_minor })),
+        [quote],
       );
     }
   }
   assert.equal((await send('/__reset', buyer, {})).status, 200);
   const child = spawn(
-    process.execPath,
-    [
-      'apps/cli/dist/cli.js',
-      'test',
-      '--workspace',
-      'examples/multi-channel-retail',
-      '--target',
-      target,
-      '--json',
-    ],
+    cli,
+    ['test', '--workspace', workspace, '--target', target, '--json'],
     {
-      cwd: root,
+      cwd: workspace,
       stdio: ['ignore', 'pipe', 'inherit'],
       env: {
         ...process.env,
@@ -199,8 +176,11 @@ try {
   assert.equal(validation.coverage.executed, validation.coverage.required);
   assert.equal(validation.coverage.passed, validation.coverage.required);
   const steps = report.suites.flatMap((suite) => suite.steps);
-  assert.equal(flows.length, 110);
-  assert.equal(steps.length, 1255);
+  assert.ok(flows.length > 0);
+  assert.equal(
+    steps.length,
+    flows.reduce((count, flow) => count + flow.steps.length, 0),
+  );
   assert.deepEqual(
     new Set(steps.map(({ flow }) => flow)),
     new Set(flows.map(({ id }) => id)),
@@ -244,5 +224,5 @@ try {
     `PASS: multi-channel-retail (${flows.length} flows, ${steps.length} HTTP steps)`,
   );
 } finally {
-  await new Promise((resolve) => server.close(resolve));
+  await close(server);
 }

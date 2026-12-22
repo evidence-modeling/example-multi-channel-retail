@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+unset EVIDENCE_OASDIFF_BIN NODE_PATH
+CLI_VERSION=$(node -e '
+  const value = require("node:fs").readFileSync(".evidence-cli-version", "utf8").replace(/\r?\n$/, "");
+  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(value);
+  if (!match || match[4]?.split(".").some(part => /^0\d+$/.test(part)))
+    throw Error("Expected an exact CLI SemVer in .evidence-cli-version");
+  process.stdout.write(value);
+')
+prefix="$PWD/.evidence-cli"
+cli="$prefix/node_modules/.bin/evidence"
+if [ ! -x "$cli" ]; then
+  echo "Missing $cli. Run scripts/install-evidence to install evidence/$CLI_VERSION." >&2
+  exit 1
+fi
+actual=$("$cli" --version)
+if [ "$actual" != "evidence/$CLI_VERSION" ]; then
+  echo "Expected evidence/$CLI_VERSION, got $actual" >&2
+  exit 1
+fi
+node - "$prefix" "$CLI_VERSION" <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const root = fs.realpathSync(process.argv[2]);
+const platform = '@jayclock/evidence-cli-oasdiff-' + process.platform + '-' + process.arch;
+const cli = fs.realpathSync(path.join(root, 'node_modules/.bin/evidence'));
+const file = require('node:module').createRequire(cli).resolve(platform + '/package.json');
+if (![cli, file].every(p => p.startsWith(root + path.sep)) || require(file).version !== process.argv[3])
+  throw Error('Expected local ' + platform + '@' + process.argv[3]);
+require('node:child_process').execFileSync(path.join(path.dirname(file), 'bin', process.platform === 'win32' ? 'oasdiff.exe' : 'oasdiff'), ['--version']);
+NODE
+printf '%s\n' "$actual" >&2
+exec "$cli" "$@"

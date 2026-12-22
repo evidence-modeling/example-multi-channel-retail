@@ -11,3 +11,4 @@ __pycache__/
 **/.evidence/delivery/openapi.json
 **/.evidence/delivery/manifest.json
 **/.evidence/delivery/delivery-status.json
+/.evidence-cli/

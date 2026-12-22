@@ -1,13 +1,12 @@
 # 多渠道零售：购物车与企业采购
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
 
 ```sh
-pnpm install
-pnpm examples:fetch multi-channel-retail
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
 ```
 
 两个前期渠道共享一个采购订单合同，随后走付款、发货和签收；发货逾期时可请求退款。
@@ -23,12 +22,12 @@ pnpm nx build cli
 从仓库根目录运行：
 
 ```sh
-pnpm evidence check --workspace examples/multi-channel-retail --scope 10fbc096-7fb0-5f67-8234-98460e7b119a
-pnpm evidence story --workspace examples/multi-channel-retail --flow wholesale-order
-pnpm evidence export --workspace examples/multi-channel-retail --verify
-pnpm example:multi-channel-retail:accept
+scripts/evidence check --workspace . --scope 10fbc096-7fb0-5f67-8234-98460e7b119a
+scripts/evidence story --workspace . --flow wholesale-order
+scripts/evidence export --workspace . --verify
+node reference-server/server.spec.mjs
 ```
 
-`accept` 在随机本地端口启动零依赖 Node.js 参考服务，对生成的正向故事和派生负向用例执行黑盒验收。也可运行 `pnpm example:multi-channel-retail:server` 单独启动；参考服务的角色头只是本地测试用的身份代理，不用于生产鉴权。
+`node reference-server/server.spec.mjs` 在随机本地端口启动零依赖 Node.js 参考服务，对生成的正向故事和派生负向用例执行黑盒验收。也可运行 `node reference-server/server.mjs` 单独启动；参考服务的角色头只是本地测试用的身份代理，不用于生产鉴权。
 
 [故事报告](.evidence/stories/story.md) · [OpenAPI](.evidence/delivery/release/openapi.json) · [HTTP 验收计划](.evidence/acceptance/evidence-acceptance.json)

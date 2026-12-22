@@ -1,26 +1,33 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import {
+  halType,
   httpSurface,
+  interactions,
   sendJson as send,
   sendProblem,
   serviceLink,
-} from '../../../tools/examples/hal-http.mjs';
+} from './http.mjs';
 
-const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
-
-const entities = new URL('../.evidence/model/entities/', import.meta.url);
+const surface = httpSurface();
+const roleActions = [
+  ['shopper', '/carts/{cartId}/purchase-orders'],
+  ['merchant', '/purchase-orders/{contractId}/payment'],
+  ['wholesale-buyer', '/inquiries'],
+  ['wholesale-merchant', '/inquiries/{inquiryId}/initial-quotations'],
+  ['purchaser', '/purchase-orders/{contractId}/shipment'],
+  ['online-merchant', '/carts'],
+];
 const roles = new Map(
-  readdirSync(entities)
-    .filter((name) => name.startsWith('role-party--'))
-    .map((name) => {
-      const { key, id } = JSON.parse(
-        readFileSync(new URL(name, entities), 'utf8'),
-      );
-      return [key.slice(5), id];
-    }),
+  roleActions.map(([role, action]) => [
+    role,
+    interactions.roles.find(({ operations }) =>
+      operations.some(
+        ({ method, path }) => method === 'POST' && path === action,
+      ),
+    ).roleRef,
+  ]),
 );
 const catalog = new Map(
   surface.seeds.map(({ path, instanceId, values }) => {
@@ -45,7 +52,6 @@ const obligations = {
   receipt: { obligor: 'purchaser', after: 'shipment' },
   refund: { obligor: 'merchant' },
 };
-const hal = 'application/hal+json';
 const link = (href) => ({ href });
 const selfLinks = (path) => ({
   self: link(path),
@@ -83,7 +89,7 @@ const reject = (status, code, field) => {
 };
 function read(req, res, body, cacheable = false) {
   const headers = {
-    'content-type': hal,
+    'content-type': halType,
     'cache-control': 'private, no-cache',
     vary: 'Accept',
   };
@@ -295,7 +301,7 @@ export function createReferenceServer() {
     facts.set(path, fact);
     if (fact.slot) slots.set(fact.slot, path);
     send(res, 201, render(fact, role, clock), {
-      'content-type': hal,
+      'content-type': halType,
       location: path,
     });
   }
@@ -325,7 +331,7 @@ export function createReferenceServer() {
     if (!surface.prepare(req, res)) return;
     const method = req.method === 'HEAD' ? 'GET' : req.method;
     const operation = surface.routeFor(method, path);
-    const role = authorize(req, operation.roles);
+    const role = authorize(req, operation?.roles ?? []);
     if (path === '/') return surface.root(res, roles.get(role));
     const [, collection, id, child, fourth, fifth] = path.split('/');
     const clock = req.headers['x-evidence-asof'] ?? new Date().toISOString();

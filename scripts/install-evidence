@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+unset EVIDENCE_OASDIFF_BIN NODE_PATH
+CLI_VERSION=$(node -e '
+  const value = require("node:fs").readFileSync(".evidence-cli-version", "utf8").replace(/\r?\n$/, "");
+  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(value);
+  if (!match || match[4]?.split(".").some(part => /^0\d+$/.test(part)))
+    throw Error("Expected an exact CLI SemVer in .evidence-cli-version");
+  process.stdout.write(value);
+')
+npm install --prefix "$PWD/.evidence-cli" --no-save --no-package-lock --include=optional \
+  --registry https://registry.npmjs.org "@jayclock/evidence-cli@$CLI_VERSION"
+exec scripts/evidence --version
