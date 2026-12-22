@@ -12,13 +12,12 @@
 | End-to-end journeys, handoffs and operation IDs | `.evidence/stories/journeys.md` → `.evidence/stories/story.md` | Unrelated stories and acceptance flows |
 | Assign work by role or batch | [Tasks](delivery/implementation/tasks.md) (`.evidence/delivery/implementation/tasks.md`) and `.evidence/delivery/implementation/plan.json` | Unrelated batches |
 | Implement a client | `.evidence/delivery/implementation/tasks.md` → `.evidence/delivery/implementation/interactions.md` → the linked capability card | Inferring display requirements from HTTP examples |
-| Verify a client | `.evidence/acceptance/interaction-acceptance.json` and `.evidence/acceptance/client-binding.example.json` | Credentials or selectors in the model |
 | Client requests, service rules or acceptance obligations | `.evidence/delivery/implementation/manifest.json` → one `slices/<sliceKey>.json` | All capability cards at once |
 | Scope incremental implementation changes (C ∪ D) | Compare `slices[].semanticDigest` and follow reverse `dependsOn` in both versions; use `evidence diff` for API compatibility | Full Bruno on every edit |
 | Run Bruno or trace a failed assertion | `.evidence/acceptance/README.md` → `.evidence/delivery/implementation/triage.json` | Guessing protocol error codes |
 | Inspect model rules or domain stories | `.evidence/model/` and `.evidence/stories/` (published story reports) | `.evidence/cache/` |
 
-Keep the client binding in the application project. Copy the template, change its kind to `ClientBinding` and supply the build, identity and locators. Recheck stable IDs and source digests after each export. The template cannot be executed.
+Run `evidence render` to restore Markdown from the published JSON and `.evidence/markdown.json`. Maintain display requirements and UI tests in the client project.
 
 ## Frontend Clients
 
@@ -27,14 +26,14 @@ Find the operation or story in `.evidence/delivery/implementation/manifest.json`
 - Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same self-contained document.
 - Use each field's `title` as its short name and `description` for its meaning. Collection summaries omit detail fields. Follow `_links.self` for the full resource.
 - When published, start at `GET /` with `Accept: application/hal+json, application/problem+json`. Follow collection links, read `_embedded` arrays and use the advertised pagination links.
-- Show an action only while its `ev:` relation is present in the current representation's `_links`. Use its `title` and `href`, and get the method and input constraints from OpenAPI.
-- For `application/problem+json`, map each `errors[].pointer` to the corresponding form field. Use its detail or code, and show the overall `detail` for errors without a field.
+- Follow available actions through `ev:` relations in the current representation's `_links`. Use the advertised `href` and the method and input constraints from OpenAPI.
+- For `application/problem+json`, use `errors[].pointer` to identify the affected input and `detail` for errors without a field.
 
 ## Verification Rhythm
 
 1. From the project root, follow the selected occurrence in `.evidence/acceptance/bruno-tool-binding.json` under `data.bySlice[sliceKey]` and use its command under `prefixCommands`. Check the canonical GET separately when the prefix omits it.
 2. Use the smoke or full command under `data.gates` in that same mapping.
 3. Run `evidence export --verify` for publication integrity and `evidence verify acceptance --target "$TEST_URL"` for formal HTTP acceptance.
-4. In a separate authorized test deployment, run `evidence verify client --target "$CLIENT_URL" --binding "$BINDING" --auth-profiles "$PROFILES"`. Use `--flow <id> --occurrence <id>` to authorize one scene. Check `client.json` and `acceptance.json` separately under `.evidence/reports/` after the corresponding verification gates.
+4. Check the conclusion and executed count in `.evidence/reports/acceptance.json`. This report covers service behavior only.
 
 Keep request order within each flow and reset or isolate its ledger before each independent run. For another server, add `--env-var host=http://127.0.0.1:<port>` inside the generated command's parentheses.
